@@ -184,7 +184,7 @@ export function makePlumbob(scene: Phaser.Scene): void {
   g.destroy();
 }
 
-/** Warm wood-plank floor tile, 64x64, tiles seamlessly. */
+/** Warm wood-plank floor tile, 64x64, tiles with no visible seams. */
 export function makeWoodFloor(scene: Phaser.Scene): void {
   if (scene.textures.exists('floor_wood')) return;
   const g = scene.add.graphics().setScale(TEX_SCALE);

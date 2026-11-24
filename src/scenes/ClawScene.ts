@@ -14,6 +14,7 @@ import { fitToScreen, fitZoom, setHint, setLocation, WORLD_H, WORLD_W } from '..
 import { audio } from '../audio';
 import { wallet } from '../wallet';
 import { showModal, closeModal, isModalOpen } from '../ui/modals';
+import { answer } from '../data/dialogues';
 import {
   CHUTE, DOOR, FLOOR_Y, GLASS, PASTELS, QR_BOX, RAIL_Y,
   PlushKind, drawCabinetBack, drawCabinetFront, drawPlush, drawQR, drawRoom, drawSparkle,
@@ -31,9 +32,6 @@ const MAX_X = GLASS.x + GLASS.w - 22;
 const MOVE_SPEED = 120;
 const GRAPH_SECONDS = 11;
 
-const XIAO_MEI_1 = "We spent 100 yuan chasing a Sanrio plush that sells for 15 yuan on Taobao. But we weren't really buying a toy. We were buying those ten seconds, when the claw lifts the prize, it wobbles, and it almost slips.";
-const XIAO_MEI_2 = "Every machine has a QR code on it. You scan it with WeChat Pay, and 6 yuan gets you two tries. You never have to hand over real cash, so it doesn't feel like spending.";
-const LIU = 'Claw machines run on payout settings. The technician sets a ratio, say one win in 18 tries. The claw lifts with a full grip, then the power drops by half at the top, so the toy falls. It only holds all the way to the chute once the count is reached.';
 
 type State = 'idle' | 'aim' | 'busy' | 'ending';
 
@@ -449,18 +447,18 @@ export class ClawScene extends Phaser.Scene {
       tech.add(t);
       return t;
     };
-    row(194, 'Payout ratio', '1 : 18', HEX.gold);
+    row(194, 'How often it lets you win', '1 in 18', HEX.gold);
     this.techCount = row(220, 'This machine', '', HEX.white);
     this.techBar = this.add.graphics();
     tech.add(this.techBar);
     this.techGrip = row(262, 'Grip at the top', '50%', HEX.red);
-    tech.add(this.add.text(x + 16, 292, 'GRIP POWER, THIS TRY', { fontFamily: FONT.mono, fontSize: '12px', color: HEX.amber }));
+    tech.add(this.add.text(x + 16, 292, 'CLAW GRIP, THIS TRY', { fontFamily: FONT.mono, fontSize: '12px', color: HEX.amber }));
     this.graph = this.add.graphics();
     tech.add(this.graph);
     // Graph guide labels (graph box: x 622..882, y 310..406, value v at y 398 - 0.8v)
     tech.add(this.add.text(876, 317, 'FULL GRIP 100%', { fontFamily: FONT.mono, fontSize: '12px', color: HEX.green }).setOrigin(1, 1));
-    tech.add(this.add.text(876, 357, 'TOP OF LIFT 50%', { fontFamily: FONT.mono, fontSize: '12px', color: HEX.red }).setOrigin(1, 1));
-    tech.add(this.add.text(x + 16, 420, 'Only try 18 holds all the way to the chute. Every other try drops to 50% at the top.', {
+    tech.add(this.add.text(876, 357, 'AT THE TOP 50%', { fontFamily: FONT.mono, fontSize: '12px', color: HEX.red }).setOrigin(1, 1));
+    tech.add(this.add.text(x + 16, 420, 'Only try 18 holds on all the way. On every other try, the grip drops to 50% at the top.', {
       fontFamily: FONT.ui, fontSize: '12px', color: HEX.white, wordWrap: { width: w - 32 }, lineSpacing: 2,
     }));
     this.tech = tech;
@@ -546,7 +544,7 @@ export class ClawScene extends Phaser.Scene {
     if (!target) {
       await this.tween({ targets: c, y: TOP_Y, duration: 1100, ease: 'Sine.inOut' });
       if (this.gone()) return;
-      this.setCaption('Missed. Line the claw up over a plush.');
+      this.setCaption('You missed. Move the claw over a plush first.');
       await this.returnHome(false);
       return;
     }
@@ -555,7 +553,7 @@ export class ClawScene extends Phaser.Scene {
     this.held = target;
     target.c.setDepth(48);
     this.wob.amp = 0.06; this.wob.slip = 0; this.wob.swing = 0;
-    this.setCaption(target.kind === 'hero' ? 'You got the kitten! Lifting...' : 'Got one! Lifting...');
+    this.setCaption(target.kind === 'hero' ? 'The claw has the kitten! Going up...' : 'The claw has one! Going up...');
     await this.tween({ targets: c, y: TOP_Y, duration: 1500, ease: 'Sine.inOut' });
     if (this.gone()) return;
 
@@ -592,7 +590,7 @@ export class ClawScene extends Phaser.Scene {
     this.tween({ targets: c, open: 0.7, duration: 200 });
     this.time.delayedCall(560, () => { burst(this, p.home.x, p.home.y, C.pink, 14, 90); impact(this, 0.004, 120); });
     this.flash('SO CLOSE!', HEX.gold);
-    this.setCaption(this.nearMisses === 1 ? 'So close! It slipped right at the top.' : 'It slipped again. Same spot, same moment.');
+    this.setCaption(this.nearMisses === 1 ? 'So close! It slipped right at the top.' : 'It slipped again, at the same spot as before.');
     this.tweens.add({
       targets: this.camFocus, x: WORLD_W / 2, y: WORLD_H / 2, z: 1, duration: 800, ease: 'Sine.inOut',
       onComplete: () => { this.camFocus = null; this.resetCamera(); },
@@ -603,7 +601,7 @@ export class ClawScene extends Phaser.Scene {
 
     if (this.nearMisses === 1 && !this.techSeen) {
       this.promptedTech = true;
-      this.setCaption('Press T to see what the technician sees.');
+      this.setCaption('Press T to see the hidden settings of this machine.');
       audio.sfx('click');
       this.pulseTechButton();
     }
@@ -612,7 +610,7 @@ export class ClawScene extends Phaser.Scene {
 
   private async carryAndWin(p: Plush): Promise<void> {
     const c = this.claw;
-    this.setCaption('It is holding...');
+    this.setCaption('It is still holding on...');
     this.heartbeat(2);
     await this.tween({ targets: c, x: REST_X, duration: 400 + (c.x - REST_X) * 7, ease: 'Sine.inOut' });
     if (this.gone()) return;
@@ -633,7 +631,7 @@ export class ClawScene extends Phaser.Scene {
     this.confetti();
     burst(this, DOOR.x + DOOR.w / 2, DOOR.y + 20, C.gold, 22, 160);
     this.flash('YOU WON!', HEX.gold);
-    this.setCaption(`You won! The counter reached its payout: try 18 of 18.`);
+    this.setCaption('You won! This was try 18 of 18, so the machine let you win.');
     this.tracing = false;
     this.refresh();
     this.tween({ targets: c, open: 0.35, duration: 300 });
@@ -656,7 +654,7 @@ export class ClawScene extends Phaser.Scene {
       if (this.gone() || this.state !== 'idle') return;
       this.startTry();
     } else {
-      if (!(this.promptedTech && !this.techSeen)) this.setCaption('Out of tries. Scan again: ¥6 for 2 more.');
+      if (!(this.promptedTech && !this.techSeen)) this.setCaption('No tries left. Scan again to get 2 more for ¥6.');
       this.refresh();
     }
   }
@@ -672,7 +670,7 @@ export class ClawScene extends Phaser.Scene {
       this.techSeen = true;
       if (this.promptedTech) {
         this.setCaption(this.nearMisses > 0
-          ? 'The grip was cut to half at the top. That slip was set by the technician.'
+          ? 'At the top, the grip dropped to half. The technician set it up to slip.'
           : 'The grip is set to drop to half power at the top.');
       }
     }
@@ -708,15 +706,13 @@ export class ClawScene extends Phaser.Scene {
 
   private showSummary(): void {
     const spent = this.spent;
-    const ratio = spent / ONLINE_PRICE;
-    const priceLine = spent > ONLINE_PRICE
-      ? ` That is ${ratio.toFixed(1)} times the online price.`
-      : '';
+    const ratio = (spent / ONLINE_PRICE).toFixed(1);
+    const over = spent > ONLINE_PRICE;
     const felt = this.won
-      ? `You paid ¥${spent} for a plush that costs ¥15 online.${priceLine} Every payment was one tap.`
-      : `You paid ¥${spent} and left with nothing. The plush costs ¥15 online.${priceLine} Every payment was one tap.`;
+      ? `You paid ¥${spent} for a plush that costs ¥15 online.${over ? ` That is ${ratio} times the online price.` : ''}`
+      : `You spent ¥${spent} and won nothing. This plush costs ¥15 online${over ? `, so you spent ${ratio} times its price` : ''}.`;
     const miss = this.nearMisses > 0
-      ? ` The claw almost had it ${this.nearMisses === 1 ? 'once' : `${this.nearMisses} times`}, and each slip was set in advance.`
+      ? ` The claw almost held it ${this.nearMisses === 1 ? 'once' : `${this.nearMisses} times`}, but the machine was set to drop it.`
       : '';
     const stat = (v: string, l: string) => `<div class="debrief-stat"><div class="v">${v}</div><div class="l">${l}</div></div>`;
     showModal({
@@ -733,18 +729,18 @@ export class ClawScene extends Phaser.Scene {
               ${stat(`¥${spent}`, 'YOU SPENT')}
               ${stat('¥15', 'PLUSH ONLINE')}
               ${stat(String(this.tries), 'TRIES')}
-              ${stat(String(this.nearMisses), 'NEAR-MISSES')}
+              ${stat(String(this.nearMisses), 'ALMOST WON')}
             </div>
             <p class="debrief-felt" style="font-size:16px">${felt}${miss}</p>
-            <p class="debrief-point"><b>The point:</b> The machine sells the near-miss, not the toy, and one-tap QR payment makes each new try feel painless.</p>
+            <p class="debrief-point"><b>The point:</b> People pay for the moment when they almost win. Paying with one tap makes it easy to try again.</p>
           </div>
           <div class="debrief-col">
             <h4>In the field</h4>
-            <p class="debrief-quote" style="font-size:14px;line-height:1.45">“${XIAO_MEI_1}”</p>
-            <p class="debrief-quote" style="font-size:14px;line-height:1.45;margin-top:6px">“${XIAO_MEI_2}”</p>
+            <p class="debrief-quote" style="font-size:14px;line-height:1.45">“${answer('xiao-mei-1').a}”</p>
+            <p class="debrief-quote" style="font-size:14px;line-height:1.45;margin-top:6px">“${answer('xiao-mei-2').a}”</p>
             <p class="debrief-who">XIAO MEI · VISITOR, FENGYUN ZAIQI, SHANGHAI</p>
-            <p class="debrief-quote" style="font-size:14px;line-height:1.45;margin-top:12px">“${LIU}”</p>
-            <p class="debrief-who">MANAGER LIU · FLOOR TECHNICIAN</p>
+            <p class="debrief-quote" style="font-size:14px;line-height:1.45;margin-top:12px">“${answer('manager-liu-2').a}”</p>
+            <p class="debrief-who">MANAGER LIU · LOOKS AFTER THE MACHINES</p>
           </div>
         </div>
       `,
@@ -971,7 +967,7 @@ export class ClawScene extends Phaser.Scene {
       tb.fillStyle(col, i < n || i === PAYOUT - 1 ? 1 : 0.8).fillRect(bx + i * seg + 1, by, seg - 2, 8);
     }
     const payoutNow = this.machineCount >= PAYOUT && this.state !== 'idle';
-    this.techGrip.setText(payoutNow ? '100%  PAYOUT' : '50%');
+    this.techGrip.setText(payoutNow ? '100%  WIN' : '50%');
     this.techGrip.setColor(payoutNow ? HEX.green : HEX.red);
 
     // Pay prompt pulses only when out of credits

@@ -100,7 +100,7 @@ export interface InterviewOptions {
   accent?: Accent;
   /** Data URL of the character portrait. */
   portrait?: string;
-  questions: { q: string; a: string; takeaway?: string; codes?: string[] }[];
+  questions: { id?: string; q: string; a: string; takeaway?: string; codes?: string[] }[];
   onClose?: () => void;
 }
 
@@ -116,7 +116,7 @@ export function showDialogue(opts: InterviewOptions): void {
     </div>
     <div class="dialogue-body">
       <div class="dialogue-questions">
-        <div class="dialogue-section-title">ASK · PRESS 1–${opts.questions.length}</div>
+        <div class="dialogue-section-title">ASK A QUESTION · PRESS 1 TO ${opts.questions.length}</div>
         <div class="question-list">
           ${opts.questions.map((item, i) => `
             <button class="question-btn" data-idx="${i}">
@@ -126,7 +126,7 @@ export function showDialogue(opts: InterviewOptions): void {
         </div>
       </div>
       <div class="dialogue-response">
-        <p class="response-prompt" id="response-text">Pick a question to hear ${opts.name.split(' ')[0]}'s answer.</p>
+        <p class="response-prompt" id="response-text">Pick a question to hear what ${opts.name} said.</p>
         <div id="response-extra"></div>
         <div class="dialogue-footer">
           ${speech.supported() ? `<button class="voice-toggle" id="voice-toggle" type="button"></button>` : '<span></span>'}
@@ -185,10 +185,21 @@ export function showDialogue(opts: InterviewOptions): void {
           if (item.codes?.length) extra.innerHTML += `<div class="code-tags">${item.codes.map(c => `<span class="code-tag">${c}</span>`).join('')}</div>`;
         };
 
-        const speaking = speech.enabled();
-        const msPerWord = speaking ? 330 : 28;
-        revealTimer = window.setInterval(() => { showUpTo(shown + 1); if (shown >= spans.length) finish(); }, msPerWord);
-        if (speaking) speech.speak(item.a, opts.name, { onEnd: finish });
+        const startReveal = (msPerWord: number) => {
+          if (revealTimer) window.clearInterval(revealTimer);
+          revealTimer = window.setInterval(() => { showUpTo(shown + 1); if (shown >= spans.length) finish(); }, msPerWord);
+        };
+        if (speech.enabled()) {
+          startReveal(330);
+          // A recorded clip tells us its length, so the words keep pace with it
+          speech.speak(item.a, opts.name, {
+            id: item.id,
+            onStart: (ms) => { if (ms) startReveal(Math.max(80, (ms * 0.92) / spans.length)); },
+            onEnd: finish,
+          });
+        } else {
+          startReveal(28);
+        }
       };
 
       btns.forEach((btn, i) => btn.addEventListener('click', () => ask(i)));
@@ -277,14 +288,14 @@ export function showGameIntro(intro: GameIntro, onStart: () => void, onCancel?: 
           ${intro.controls.map(([k, v]) => `<div class="control-row"><kbd>${k}</kbd><span>${v}</span></div>`).join('')}
         </div>
         <div class="intro-box">
-          <h4>Goal</h4>
+          <h4>How to win</h4>
           <p>${intro.goal}</p>
         </div>
       </div>
     `,
     actions: [
       { label: 'Back', kind: 'ghost', key: 'Esc', onClick: closeModal },
-      { label: 'Insert coin ▶', key: 'Enter', onClick: () => { onCloseCb = null; closeModal(); onStart(); } },
+      { label: 'Start ▶', key: 'Enter', onClick: () => { onCloseCb = null; closeModal(); onStart(); } },
     ],
   });
 }
@@ -319,14 +330,14 @@ export function showDebrief(d: Debrief): void {
     body: `
       <div class="debrief-grid">
         <div class="debrief-col">
-          <h4>Your run</h4>
+          <h4>How you did</h4>
           <div class="debrief-stats">
             ${d.stats.map(s => `<div class="debrief-stat"><div class="v">${s.value}</div><div class="l">${s.label}</div></div>`).join('')}
           </div>
           <p class="debrief-felt">${d.felt}</p>
         </div>
         <div class="debrief-col">
-          <h4>In the field</h4>
+          <h4>What I found in my research</h4>
           <p class="debrief-quote">“${d.finding.quote}”</p>
           <p class="debrief-who">${d.finding.who}</p>
           <p class="debrief-point">${d.finding.point}</p>

@@ -1,6 +1,6 @@
 /**
  * Museum layout and wall text. Every number here comes from the fieldwork
- * (see dialogues.ts and the original exhibit notes); nothing is invented.
+ * (see dialogues.ts and the original exhibit notes). Nothing is made up.
  */
 import type { Accent } from '../ui/modals';
 
@@ -34,28 +34,28 @@ export const WINGS: Wing[] = [
   {
     id: 'skill', x0: 760, x1: 1640, accent: 'gold', color: 0xffb347,
     tag: 'WING A', word: 'SKILL',
-    headline: 'At the fighting cabinets, money buys a turn. On the phone, it buys an edge.',
+    headline: 'At the arcade, money buys you a turn. On the phone, it can also buy you an edge.',
     venue: { name: 'Street Jiliehuo', zh: '街机烈火', city: 'Shanghai' },
     pair: 'Honor of Kings',
   },
   {
     id: 'time', x0: 1640, x1: 2520, accent: 'violet', color: 0xa47bff,
     tag: 'WING B', word: 'TIME',
-    headline: 'Parents buy their kids minutes. RPG players buy a world that remembers them.',
+    headline: 'Parents pay for minutes. RPG players pay for a world that keeps their progress.',
     venue: { name: 'Castle in the Sky', zh: '天空之城', city: 'Nanjing' },
     pair: 'phone RPGs',
   },
   {
     id: 'speed', x0: 2520, x1: 3400, accent: 'pink', color: 0xff4fd8,
     tag: 'WING C', word: 'SPEED',
-    headline: 'The faster you can pay, the less it feels like paying.',
+    headline: 'When paying is fast and easy, people spend more.',
     venue: { name: 'Fengyun Zaiqi', zh: '风云再起', city: 'Shanghai' },
     pair: 'strategy games',
   },
   {
     id: 'backstage', x0: 3400, x1: 3960, accent: 'teal', color: 0x2de2b0,
     tag: 'BACKSTAGE', word: 'RULES',
-    headline: 'Someone sets the odds, and someone else waits for permission to sell.',
+    headline: 'Arcade owners set the odds. Game makers wait for a license to sell.',
   },
   {
     id: 'exit', x0: 3960, x1: HALL_W, accent: 'gold', color: 0xffd078,
@@ -81,14 +81,14 @@ export const NPC_PLACES: Record<string, { wing: WingId; x: number; y: number }> 
 
 export const ENTRANCE = {
   title: 'THREE SPACES,\nONE ARCADE',
-  kicker: 'A WALK-THROUGH OF MY FIELDWORK ON GAMES IN CHINA',
-  thesis: 'I visited three arcades in Shanghai and Nanjing and interviewed the people who play there and on their phones. Each place sells something different.',
+  kicker: 'MY RESEARCH ON GAMES IN CHINA',
+  thesis: 'I visited three arcades in Shanghai and Nanjing. I talked to the people who play there, and to people who play on their phones. Each place sells something different.',
   teaser: [
     { word: 'SKILL', color: 0xffb347, line: 'a fair fight' },
-    { word: 'TIME', color: 0xa47bff, line: 'minutes, and years' },
-    { word: 'SPEED', color: 0xff4fd8, line: 'no more waiting' },
+    { word: 'TIME', color: 0xa47bff, line: 'minutes and years' },
+    { word: 'SPEED', color: 0xff4fd8, line: 'no waiting' },
   ],
-  how: 'Walk right. Press E at anything that glows. Play the cabinets, talk to people, and get your receipt at the exit.',
+  how: 'Walk to the right. Press E at anything that glows. Play the games, talk to people, and get your receipt at the end.',
 };
 
 /* ------------------------------------------------------------------ */
@@ -106,69 +106,69 @@ const venueCard = (kicker: string, title: string, desc: string, stats: [string, 
   </div>`;
 
 export const VENUES = {
-  skill: venueCard('WING A · FIGHTING-GAME ARCADE · SHANGHAI', 'Street Jiliehuo (街机烈火)',
-    'One of the last places in Shanghai built around competitive fighting games. Players line up, put a coin on the glass to claim the next game, and the winner stays on.', [
-      ['AVERAGE SPEND', '≈ ¥54', true], ['HARDWARE', 'CRT cabinets, Sanwa sticks'],
-      ['PAYMENT', 'Physical tokens only'], ['ONE GAME LASTS', '5 to 25 min, depending on skill'],
+  skill: venueCard('WING A · FIGHTING GAME ARCADE · SHANGHAI', 'Street Jiliehuo (街机烈火)',
+    'One of the last arcades in Shanghai for fighting games. Players wait in line and put a coin on the screen to play next. The winner keeps playing.', [
+      ['AVERAGE SPEND', '≈ ¥54', true], ['MACHINES', 'Old screens, Sanwa buttons'],
+      ['HOW YOU PAY', 'Tokens only'], ['ONE GAME LASTS', '5 to 25 minutes, if you are good'],
     ]),
   time: venueCard('WING B · FAMILY ARCADE IN A MALL · NANJING', 'Castle in the Sky (天空之城)',
-    'A family arcade anchoring a mall in Aqua City. Two currencies: tokens for quick simulators, and marbles for pusher machines that keep a child busy for most of an hour.', [
-      ['AVERAGE SPEND', '≈ ¥67', true], ['HARDWARE', 'Marble pushers, ride simulators'],
-      ['PAYMENT', 'Tokens and marbles'], ['ONE GAME LASTS', 'Short and fast, or very long'],
+    'A family arcade in a big mall in Aqua City. There are two kinds of money. Tokens are for short ride games. Marbles are for pusher machines, and they can keep a child busy for most of an hour.', [
+      ['AVERAGE SPEND', '≈ ¥67', true], ['MACHINES', 'Marble pushers, ride games'],
+      ['HOW YOU PAY', 'Tokens and marbles'], ['ONE GAME LASTS', 'A few minutes, or most of an hour'],
     ]),
-  speed: venueCard('WING C · METRO CONCOURSE ARCADE · SHANGHAI', 'Fengyun Zaiqi (风云再起)',
-    'A busy arcade in the concourse under People\'s Square. Rows of claw machines and dance stages, each with a QR code on the glass.', [
-      ['AVERAGE SPEND', '≈ ¥105', true], ['HARDWARE', 'Claw machines, dance stages'],
-      ['PAYMENT', 'WeChat QR code on every machine'], ['ONE GAME LASTS', '15 to 30 seconds'],
+  speed: venueCard('WING C · ARCADE IN A METRO STATION · SHANGHAI', 'Fengyun Zaiqi (风云再起)',
+    'A busy arcade under People\'s Square metro station. It is full of claw machines and dance games. Every machine has a QR code on the glass.', [
+      ['AVERAGE SPEND', '≈ ¥105', true], ['MACHINES', 'Claw machines, dance games'],
+      ['HOW YOU PAY', 'Scan a WeChat QR code'], ['ONE GAME LASTS', '15 to 30 seconds'],
     ]),
 };
 
 /** Wing A data station: can you buy a win? */
 export const BUY_A_WIN = `
   <table class="compare">
-    <thead><tr><th></th><th>Fighting cabinet<br><small>Street Jiliehuo</small></th><th>Honor of Kings<br><small>phone MOBA</small></th></tr></thead>
+    <thead><tr><th></th><th>Fighting game<br><small>at Street Jiliehuo</small></th><th>Honor of Kings<br><small>on the phone</small></th></tr></thead>
     <tbody>
-      <tr><td>What money buys</td><td>A turn. “You can't buy an advantage.”</td><td>Skins. Some top skins “react a few frames faster than the default.”</td></tr>
-      <tr><td>What skill buys</td><td>Time. Winner stays on, so one token can last 20 minutes.</td><td>Rank, which friends ask about the moment you swap WeChat.</td></tr>
-      <tr><td>What keeps you there</td><td>The next challenger’s coin on the glass.</td><td>A win rate held near 50 percent, and “ladder anxiety” at 2 AM.</td></tr>
+      <tr><td>What money gets you</td><td>A turn. “Nobody can pay to beat you.”</td><td>Skins. Some of the best ones make your moves come out faster.</td></tr>
+      <tr><td>What skill gets you</td><td>More time. The winner keeps playing, so one token can last 20 minutes.</td><td>A higher rank. Friends ask about it as soon as you add them on WeChat.</td></tr>
+      <tr><td>What keeps you there</td><td>The next player’s coin on the screen.</td><td>You win about half the time, so you keep playing to get your rank back, even at 2 AM.</td></tr>
     </tbody>
   </table>
-  <p class="exhibit-point">Both feel like skill games. Only one of them sells part of the skill.</p>`;
+  <p class="exhibit-point">Both games are about skill. On the phone, you can also pay for a small edge.</p>`;
 
 /** Wing B data station: the price of a minute. */
 export const PRICE_OF_A_MINUTE = `
-  <p>How long the same money lasts depends on what the machine is built to sell.</p>
+  <p>The same money lasts a very different amount of time, depending on the machine.</p>
   <div class="bars">
     <div class="bar-row"><span class="bar-label">Marble pusher</span><span class="bar" style="--w:100%;--c:var(--violet)"></span><span class="bar-val">¥20 → 45 min</span></div>
     <div class="bar-row"><span class="bar-label">Claw machine</span><span class="bar" style="--w:7%;--c:var(--pink)"></span><span class="bar-val">¥100 → 15 min</span></div>
   </div>
-  <p class="bar-note">Per yuan, the marble pusher lasts about 15 times longer: roughly 2 minutes 15 seconds per yuan, against 9 seconds per yuan at the claw.</p>
-  <h4>The same split on phones</h4>
-  <p><strong>Slow:</strong> RPG monthly passes (¥30 Welkin card) and daily 15-minute tasks keep players coming back for years.</p>
-  <p><strong>Fast:</strong> strategy-game packs at ¥648. Top alliance spenders put ¥15,000 to 100,000 a month into speeding up.</p>
-  <p class="exhibit-point">Some games sell you more time. Others sell you less waiting.</p>`;
+  <p class="bar-note">One yuan lasts about 2 minutes 15 seconds on the marble pusher. At the claw machine it lasts about 9 seconds. That is about 15 times less.</p>
+  <h4>Phone games work the same way</h4>
+  <p><strong>Slow:</strong> RPGs sell a ¥30 monthly pass and give you small daily tasks. Players come back every day for years.</p>
+  <p><strong>Fast:</strong> strategy games sell packs for ¥648. Top players spend ¥15,000 to 100,000 a month to make things go faster.</p>
+  <p class="exhibit-point">Some games sell you more time. Other games sell you less waiting.</p>`;
 
 /** Backstage: the license wall. */
 export const LICENSE_WALL = `
-  <p>To sell a game in China, a studio needs a publishing license (an ISBN) from the NPPA.</p>
+  <p>To sell a game in China, a game maker needs a license from the government. The license is called an ISBN.</p>
   <div class="timeline">
-    <div class="tl-row"><span class="tl-label">Money left (5-person team)</span><span class="tl-bar" style="--w:40%;--c:var(--teal)">12 months</span></div>
-    <div class="tl-row"><span class="tl-label">License wait</span><span class="tl-bar" style="--w:60%;--c:var(--red)">up to 18 months</span></div>
+    <div class="tl-row"><span class="tl-label">Money left for a team of 5</span><span class="tl-bar" style="--w:40%;--c:var(--teal)">12 months</span></div>
+    <div class="tl-row"><span class="tl-label">Waiting for the license</span><span class="tl-bar" style="--w:60%;--c:var(--red)">up to 18 months</span></div>
   </div>
-  <p>So many Chinese indie studios release on <strong>Steam Global</strong>, which needs no local license. For Developer Zhang, more than 75 percent of players are in China, but the money arrives through international channels.</p>
-  <p class="exhibit-point">The biggest obstacle for a small studio is the wait for permission, more than its competitors.</p>`;
+  <p>So many small Chinese teams sell on <strong>Steam</strong> instead. Steam does not need a Chinese license. Developer Zhang says more than 75 percent of his players are in China, but the money comes in from outside.</p>
+  <p class="exhibit-point">For a small team, the wait for a license can be harder than the competition.</p>`;
 
 /** Backstage: the token tray. */
 export const TOKEN_TRAY = `
-  <p>“Fifty brass tokens clattering into a metal tray makes everyone on the floor look over. You can't copy that kind of advertising.”</p>
-  <p class="debrief-who">MANAGER LIU · ARCADE FLOOR TECHNICIAN</p>
-  <p class="exhibit-point">QR payment cut theft and staff costs. It also silenced the arcade's best advert.</p>`;
+  <p>“When fifty brass tokens fall into a metal tray, everyone on the floor turns to look. That was the best advert we had.”</p>
+  <p class="debrief-who">MANAGER LIU · LOOKS AFTER THE MACHINES</p>
+  <p class="exhibit-point">Paying by QR code saved the arcade money. It also took away the sound that brought people over.</p>`;
 
-/** How each cabinet was designed from the fieldwork. */
+/** How each game was made from the research. */
 export const DESIGN_NOTES: Record<'battle' | 'realm' | 'frontier', string> = {
-  battle: 'Built from Chen Wei (hardware, no paying to win) and Alex (skins with a hidden edge, ladder anxiety). The skin you can buy really is faster.',
-  realm: 'Built from Yuki (paying out of love for a character, worlds that remember you). Your lore pages are saved for next time.',
-  frontier: 'Built from Mr. Zhou (money turns into speed, 648 yuan alliance packs) and Xiao Mei (paying that does not feel like paying).',
+  battle: 'Made from what Chen Wei and Alex told me. You can buy a skin in this game, and it really does make you a little faster.',
+  realm: 'Made from what Yuki told me. The game saves your story pages for next time.',
+  frontier: 'Made from what Mr. Zhou and Xiao Mei told me. You can pay to skip every wait.',
 };
 
 /* ------------------------------------------------------------------ */
@@ -176,20 +176,20 @@ export const DESIGN_NOTES: Record<'battle' | 'realm' | 'frontier', string> = {
 /* ------------------------------------------------------------------ */
 
 export const CONCLUSION = {
-  title: 'What the three spaces sell',
+  title: 'What the three places sell',
   points: [
-    { word: 'SKILL', color: 'var(--gold)', text: 'In a fighting-game arcade, money buys a turn and skill decides how long it lasts. Honor of Kings keeps that feeling, then sells skins that quietly change how a hero handles, and a ladder that keeps you playing.' },
-    { word: 'TIME', color: 'var(--violet)', text: 'At a family arcade, ¥20 of marbles buys 45 minutes of a child\'s attention. RPGs sell time on a longer scale: a story and a world that remember you for years, and gear that can be resold.' },
-    { word: 'SPEED', color: 'var(--pink)', text: 'Claw machines and strategy games sell the end of waiting. One QR scan or one ¥648 pack, and paying barely feels like spending.' },
-    { word: 'RULES', color: 'var(--teal)', text: 'Behind all of it, operators set payout odds, and small studios can wait up to 18 months for a license, so many ship on Steam instead.' },
+    { word: 'SKILL', color: 'var(--gold)', text: 'At a fighting game arcade, money buys you a turn. Your skill decides how long you stay. Honor of Kings feels like a skill game too. But some of its skins make you a little faster, and its rank system keeps you playing late.' },
+    { word: 'TIME', color: 'var(--violet)', text: 'At a family arcade, ¥20 of marbles keeps a child busy for 45 minutes. RPGs sell time over years. They keep your story and your items, and some items can be sold again later.' },
+    { word: 'SPEED', color: 'var(--pink)', text: 'Claw machines and strategy games sell you less waiting. You pay with one scan or one ¥648 pack, and it hardly feels like spending.' },
+    { word: 'RULES', color: 'var(--teal)', text: 'Behind all of this, arcade owners set how often you can win. Small game makers can wait up to 18 months for a license, so many of them sell on Steam.' },
   ],
 };
 
 /** Real spending from the interviews, used on the receipt. */
 export const REAL_SPEND = [
-  { who: 'Chen Wei, one evening of fighting games', rmb: '¥50 to 60' },
-  { who: 'Zhang Ming, a family afternoon', rmb: '¥67' },
-  { who: 'Xiao Mei, chasing one ¥15 plush', rmb: '¥100' },
-  { who: 'Yuki, one piece of game gear (she calls it saving)', rmb: '¥8,000' },
+  { who: 'Chen Wei, one night of fighting games', rmb: '¥50 to 60' },
+  { who: 'Zhang Ming, one family visit', rmb: '¥67' },
+  { who: 'Xiao Mei, trying to win one ¥15 toy', rmb: '¥100' },
+  { who: 'Yuki, one item in a game (she calls it saving)', rmb: '¥8,000' },
   { who: 'Mr. Zhou, one month of a strategy game', rmb: '¥15,000 to 30,000' },
 ];

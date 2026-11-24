@@ -1,0 +1,178 @@
+[
+  {
+    "id": "chen-wei-1",
+    "speaker": "chen-wei",
+    "name": "Chen Wei",
+    "role": "Plays fighting games at Street Jiliehuo",
+    "question": "What's special about the machines here?",
+    "text": "This is a real arcade cabinet running Street Fighter III, with real Sanwa buttons. A phone can't copy how fast these buttons react, or how they feel when you press them. That's why I still come here."
+  },
+  {
+    "id": "chen-wei-2",
+    "speaker": "chen-wei",
+    "name": "Chen Wei",
+    "role": "Plays fighting games at Street Jiliehuo",
+    "question": "How much do you spend?",
+    "text": "About 50 to 60 yuan a night. If I keep winning, one token can last twenty minutes, because the winner keeps playing. Nobody talks much. If you want the next game, you put your coin on the screen."
+  },
+  {
+    "id": "chen-wei-3",
+    "speaker": "chen-wei",
+    "name": "Chen Wei",
+    "role": "Plays fighting games at Street Jiliehuo",
+    "question": "What do you think of phone games?",
+    "text": "Phone games like Honor of Kings feel like fast food to me. You log in every day and buy skins. Here, every combo comes from your own hands. Nobody can pay to beat you."
+  },
+  {
+    "id": "xiao-mei-1",
+    "speaker": "xiao-mei",
+    "name": "Xiao Mei",
+    "role": "Visitor at Fengyun Zaiqi",
+    "question": "Why do you play the claw machines?",
+    "text": "We spent 100 yuan trying to win a Sanrio toy that costs 15 yuan online. We didn't really care about the toy. We cared about those few seconds when the claw lifts it, it shakes, and it almost falls. That feeling was worth the money."
+  },
+  {
+    "id": "xiao-mei-2",
+    "speaker": "xiao-mei",
+    "name": "Xiao Mei",
+    "role": "Visitor at Fengyun Zaiqi",
+    "question": "How do you pay?",
+    "text": "Every machine has a QR code. You scan it with WeChat Pay, and 6 yuan gives you two tries. You never touch real money, so it doesn't feel like spending. It's very easy."
+  },
+  {
+    "id": "xiao-mei-3",
+    "speaker": "xiao-mei",
+    "name": "Xiao Mei",
+    "role": "Visitor at Fengyun Zaiqi",
+    "question": "Why don't you play the fighting games?",
+    "text": "The fighting games look scary. People hit the buttons really fast, and nobody explains anything. With a claw machine you know what to do right away, so people spend more there."
+  },
+  {
+    "id": "zhang-ming-1",
+    "speaker": "zhang-ming",
+    "name": "Zhang Ming",
+    "role": "Parent at Castle in the Sky",
+    "question": "How do the tokens and marbles work?",
+    "text": "Tokens go fast on the three-minute ride games. Marbles last much longer. I pay 20 yuan for 200 steel marbles, and my son plays for 45 minutes. He feels like he wins every marble himself."
+  },
+  {
+    "id": "zhang-ming-2",
+    "speaker": "zhang-ming",
+    "name": "Zhang Ming",
+    "role": "Parent at Castle in the Sky",
+    "question": "Why do you like the arcade more than phone games?",
+    "text": "I don't let him play gacha games at home. The small payments add up, and you don't notice. Here I spend 67 yuan and that's it. He runs around, uses his hands, and saves paper tickets for an eraser worth two yuan. I can see where the money goes."
+  },
+  {
+    "id": "mr-zhou-1",
+    "speaker": "mr-zhou",
+    "name": "Mr. Zhou",
+    "role": "Spends ¥15,000 to 30,000 a month on a strategy game",
+    "question": "How much do you spend on games?",
+    "text": "Between 15,000 and 30,000 yuan a month. In big castle battles, the top players in my alliance spend 100,000. My hands aren't fast enough for games like Honor of Kings. What I have is money. In a strategy game, money makes your army faster and stronger, and it gets you more land."
+  },
+  {
+    "id": "mr-zhou-2",
+    "speaker": "mr-zhou",
+    "name": "Mr. Zhou",
+    "role": "Spends ¥15,000 to 30,000 a month on a strategy game",
+    "question": "How does your alliance work?",
+    "text": "When I buy a 648 yuan pack, all 200 people in my alliance get a gift chest. The free players give us numbers. They guard and they scout. The big spenders give the power, and pay for everyone. It feels like running a company on my phone."
+  },
+  {
+    "id": "alex-1",
+    "speaker": "alex",
+    "name": "Alex",
+    "role": "Plays Honor of Kings",
+    "question": "Why is Honor of Kings so popular?",
+    "text": "When you meet someone new, you add each other on WeChat. Soon someone asks, what's your rank in Kings? Let's play together. Everybody plays it. As long as Tencent owns WeChat, I don't see anything replacing it."
+  },
+  {
+    "id": "alex-2",
+    "speaker": "alex",
+    "name": "Alex",
+    "role": "Plays Honor of Kings",
+    "question": "Do skins make you stronger?",
+    "text": "On paper, a skin only adds a little, like 10 attack. But some of the best skins also make your moves come out faster. Han Xin's Street Haunter skin feels lighter, and it reacts a bit quicker than the normal look. So you pay for an edge, even though they sell it as a look."
+  },
+  {
+    "id": "alex-3",
+    "speaker": "alex",
+    "name": "Alex",
+    "role": "Plays Honor of Kings",
+    "question": "What keeps you playing?",
+    "text": "The game matches you so you win about half the time. After a few losses you feel stressed, and you don't want to go to bed after losing a star. So at 2 AM you're still playing, trying to get your rank back."
+  },
+  {
+    "id": "yuki-1",
+    "speaker": "yuki",
+    "name": "Yuki",
+    "role": "Plays Genshin Impact and Fantasy Westward Journey",
+    "question": "Why do you like Genshin Impact?",
+    "text": "Genshin is where I go to relax and look at beautiful things. I spend money on a character because I love their story. HoYoverse spends six weeks on each character's music and story. By the day they come out, I already want them, even if they're weak in battle."
+  },
+  {
+    "id": "yuki-2",
+    "speaker": "yuki",
+    "name": "Yuki",
+    "role": "Plays Genshin Impact and Fantasy Westward Journey",
+    "question": "What about Fantasy Westward Journey?",
+    "text": "Fantasy Westward Journey is more like a market. When I buy top gear on NetEase's trading site for 8,000 yuan, I think of it as saving. Two years later, I can sell it again."
+  },
+  {
+    "id": "yuki-3",
+    "speaker": "yuki",
+    "name": "Yuki",
+    "role": "Plays Genshin Impact and Fantasy Westward Journey",
+    "question": "How are arcades different?",
+    "text": "At an arcade, nothing stays with you. When your credits run out, the machine starts over. I want a world that keeps my story and my items for years."
+  },
+  {
+    "id": "manager-liu-1",
+    "speaker": "manager-liu",
+    "name": "Manager Liu",
+    "role": "Looks after the machines at a Shanghai arcade",
+    "question": "Do the old fighting machines make money?",
+    "text": "Not much. A good player can stay on Street Fighter for an hour with three tokens. We keep those machines mostly because they make the place feel like a real arcade."
+  },
+  {
+    "id": "manager-liu-2",
+    "speaker": "manager-liu",
+    "name": "Manager Liu",
+    "role": "Looks after the machines at a Shanghai arcade",
+    "question": "How do claw machines really work?",
+    "text": "Claw machines have a payout setting. The technician picks a number, for example one win in 18 tries. The claw grabs with full power. Then at the top, the power drops by half, so the toy falls. Only when the count is reached does the claw hold on all the way."
+  },
+  {
+    "id": "manager-liu-3",
+    "speaker": "manager-liu",
+    "name": "Manager Liu",
+    "role": "Looks after the machines at a Shanghai arcade",
+    "question": "Has phone payment changed the arcade?",
+    "text": "Scanning to pay means less stealing and fewer staff. But we lost the sound. When fifty brass tokens fall into a metal tray, everyone on the floor turns to look. That was the best advert we had."
+  },
+  {
+    "id": "dev-zhang-1",
+    "speaker": "dev-zhang",
+    "name": "Developer Zhang",
+    "role": "Makes small games in Shanghai",
+    "question": "What is the hardest part of making games in China?",
+    "text": "Getting a license to sell the game. The government office that gives them out checks everything, and it can take eighteen months. A team of five with money for twelve months can run out before the license comes."
+  },
+  {
+    "id": "dev-zhang-2",
+    "speaker": "dev-zhang",
+    "name": "Developer Zhang",
+    "role": "Makes small games in Shanghai",
+    "question": "How do small teams sell games without a license?",
+    "text": "Most of us use Steam. It sells games all over the world, and it doesn't need a Chinese license. More than 75 percent of our players are in China, but the money comes in from outside."
+  },
+  {
+    "id": "dev-zhang-3",
+    "speaker": "dev-zhang",
+    "name": "Developer Zhang",
+    "role": "Makes small games in Shanghai",
+    "question": "How is AI changing your work?",
+    "text": "We use AI for quick drawings and for translating text. It saves us about 40 percent of the time. But AI can't make a fight feel fair or fun. And investors now only want games that keep selling things every week."
+  }
+]

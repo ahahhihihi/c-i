@@ -57,10 +57,10 @@ export class RealmHud extends Phaser.Scene {
     glassPanel(this, 14, 12, 238, 92, C.violet, { alpha: 0.72 });
     neonText(this, 26, 30, 'LOST REALM', { size: 15, color: HEX.violet, blur: 8 }).setOrigin(0, 0.5);
     this.timerText = label(this, 240, 30, '0:00', { font: FONT.mono, size: 13, color: HEX.white }).setOrigin(1, 0.5);
-    label(this, 26, 50, 'HP', { font: FONT.mono, size: 12, color: HEX.muted }).setOrigin(0, 0.5);
-    label(this, 26, 68, 'STAMINA', { font: FONT.mono, size: 12, color: HEX.muted }).setOrigin(0, 0.5);
+    label(this, 26, 50, 'HEALTH', { font: FONT.mono, size: 12, color: HEX.muted }).setOrigin(0, 0.5);
+    label(this, 26, 68, 'ENERGY', { font: FONT.mono, size: 12, color: HEX.muted }).setOrigin(0, 0.5);
     this.bars = this.add.graphics();
-    label(this, 26, 89, 'SHARDS', { font: FONT.mono, size: 12, color: HEX.muted }).setOrigin(0, 0.5);
+    label(this, 26, 89, 'PIECES', { font: FONT.mono, size: 12, color: HEX.muted }).setOrigin(0, 0.5);
     for (let i = 0; i < 3; i++) {
       const g = this.add.graphics({ x: 104 + i * 22, y: 89 }).setScale(0.42);
       this.shardIcons.push(g);
@@ -148,7 +148,7 @@ export class RealmHud extends Phaser.Scene {
     this.tweens.add({ targets: halo, scale: 0.75, alpha: 0.35, duration: 1200, yoyo: true, repeat: -1 });
 
     const left = -w / 2 + 100;
-    const kicker = label(this, left, -h / 2 + 24, `LORE PAGE ${page.numeral} OF IV  ·  ${tag}`, { font: FONT.mono, size: 12, color: toHex(color) });
+    const kicker = label(this, left, -h / 2 + 24, `STORY PAGE ${page.numeral} OF 4  ·  ${tag}`, { font: FONT.mono, size: 12, color: toHex(color) });
     const title = this.add.text(left, -h / 2 + 46, page.title.toUpperCase(), {
       fontFamily: FONT.display, fontSize: '24px', color: '#ffffff',
     }).setShadow(0, 0, toHex(color), 12, true, true);

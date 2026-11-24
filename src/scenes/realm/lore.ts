@@ -3,40 +3,40 @@
  * Everything is stored under localStorage keys that start with 'realm-'.
  */
 
-export const GUARDIAN_NAME = 'YUE, THE MOONWARDEN';
+export const GUARDIAN_NAME = 'YUE, THE MOON GUARDIAN';
 
 export interface LorePage { numeral: string; title: string; line: string }
 
 /** Pages are read in the order the shards are found, then the last one on victory. */
 export const PAGES: LorePage[] = [
   {
-    numeral: 'I',
-    title: 'The Lantern-Keeper',
-    line: 'Long ago, Yue carried a lantern through these woods every night, so that no traveller would ever walk home in the dark.',
+    numeral: '1',
+    title: 'The Lantern Keeper',
+    line: 'Long ago, Yue walked through these woods every night with a lantern. That way, no one had to walk home in the dark.',
   },
   {
-    numeral: 'II',
+    numeral: '2',
     title: 'The Long Winter',
-    line: 'When a winter came that would not end, Yue poured its own warmth into the stones to keep the village alive. It became stone too.',
+    line: 'One winter, the cold did not stop. Yue gave all of its warmth to the stones to keep the village alive. Then Yue turned to stone too.',
   },
   {
-    numeral: 'III',
+    numeral: '3',
     title: 'The Broken Heart',
-    line: 'Afraid of what the cold had made it, Yue split its heart into three shards and hid them. Then it waited alone, for a very long time.',
+    line: 'The cold had changed Yue, and Yue was scared. So Yue broke its heart into three pieces and hid them. Then Yue waited alone for a very long time.',
   },
   {
-    numeral: 'IV',
+    numeral: '4',
     title: 'Home',
-    line: 'Yue was never guarding the realm from you. It was waiting for someone to bring its heart home. The lantern is lit again.',
+    line: 'All this time, Yue was waiting for a friend to bring its heart home. Now you have done that, and the lantern is lit again.',
   },
 ];
 
 export type AreaId = 'frost' | 'ruin' | 'ember';
 
 export const AREA_INFO: Record<AreaId, { name: string; color: number; hex: string }> = {
-  frost: { name: 'Frozen Grove', color: 0x7fe7ff, hex: '#7fe7ff' },
-  ruin: { name: 'Overgrown Ruin', color: 0x6dff9e, hex: '#6dff9e' },
-  ember: { name: 'Ember Canyon', color: 0xff9a4d, hex: '#ff9a4d' },
+  frost: { name: 'Frozen Forest', color: 0x7fe7ff, hex: '#7fe7ff' },
+  ruin: { name: 'Green Ruins', color: 0x6dff9e, hex: '#6dff9e' },
+  ember: { name: 'Fire Canyon', color: 0xff9a4d, hex: '#ff9a4d' },
 };
 
 /* ------------------------------------------------------------------ */
@@ -60,7 +60,7 @@ export const save = {
   pages(): number[] { return read<number[]>('realm-pages', []).filter(n => n >= 0 && n < PAGES.length); },
   hasPage(i: number): boolean { return this.pages().includes(i); },
   /** Returns true if the page is new. */
-  unlockPage(i: number): boolean {
+  savePage(i: number): boolean {
     const p = this.pages();
     if (p.includes(i)) return false;
     p.push(i);

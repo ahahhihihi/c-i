@@ -11,7 +11,7 @@ import { spawnSim, makePlumbob } from '../sims';
 import { FONT, HEX, C, cinematicCamera, floatText as themeFloat, burst as themeBurst, impact, label, toHex } from '../theme';
 import { showModal, closeModal, showDebrief, isModalOpen, type GameIntro } from '../ui/modals';
 import { wallet } from '../wallet';
-import { NPCS } from '../data/dialogues';
+import { answer, speakerOf } from '../data/dialogues';
 import { RealmHud, type HudState } from './realm/RealmHud';
 import {
   makeRealmTextures, drawShard, drawIceCluster, drawFrostTree, drawGlowTree, drawPillar, drawWall,
@@ -23,11 +23,11 @@ export const INTRO: GameIntro = {
   number: '02',
   genre: 'RPG',
   title: 'Lost Realm',
-  realWorld: 'Modelled on Genshin Impact and Fantasy Westward Journey',
-  pitch: 'Find the three pieces of a lonely guardian\'s heart and learn its story, then see why a world that remembers you feels different from a machine that resets at zero credits.',
-  controls: [['WASD', 'Move'], ['SPACE / Click', 'Attack'], ['SHIFT', 'Dodge roll'], ['E', 'Talk, pick up'], ['ESC', 'Pause']],
+  realWorld: 'Based on Genshin Impact and Fantasy Westward Journey',
+  pitch: 'Find three pieces of a lonely guardian\'s heart and learn its story. This game saves your progress. See how that feels next to an arcade machine that starts over at zero credits.',
+  controls: [['WASD', 'Move'], ['SPACE / Click', 'Attack'], ['SHIFT', 'Roll out of the way'], ['E', 'Talk or pick up'], ['ESC', 'Pause']],
   accent: 'violet',
-  goal: 'Clear the wisps, collect the three heart shards, break the Guardian\'s shield and set it free. Your lore pages and best time are saved.',
+  goal: 'Beat the spirits and collect the three heart pieces. Then break Yue\'s shield and set Yue free. The game saves your story pages and your best time.',
 };
 
 const W = 2400, H = 1500;
@@ -58,7 +58,7 @@ function burst(scene: Phaser.Scene, x: number, y: number, color: number, count?:
   lift(scene, () => themeBurst(scene, x, y, color, count, speed));
 }
 
-const DEFAULT_HINT = '<kbd>WASD</kbd> Move <kbd>SPACE</kbd> Attack <kbd>SHIFT</kbd> Dodge <kbd>ESC</kbd> Pause';
+const DEFAULT_HINT = '<kbd>WASD</kbd> Move <kbd>SPACE</kbd> Attack <kbd>SHIFT</kbd> Roll <kbd>ESC</kbd> Pause';
 
 type WispState = 'idle' | 'chase' | 'windup' | 'lunge' | 'stun';
 interface Wisp {
@@ -197,7 +197,7 @@ export class RealmScene extends Phaser.Scene {
     this.time.delayedCall(900, () => {
       const returning = this.visits > 1 && this.pagesAtStart > 0;
       this.hud.banner('LOST REALM', HEX.violet, returning
-        ? `Welcome back. ${this.pagesAtStart} of 4 lore pages are still here.`
+        ? `Welcome back. ${this.pagesAtStart} of 4 story pages are still here.`
         : 'Elder Chen is waiting for you.');
     });
   }
@@ -426,7 +426,7 @@ export class RealmScene extends Phaser.Scene {
       this.groundSoft(x, y - s * 0.4, 0x7fe7ff, s / 45, 0.4);
     }
     for (const [x, y] of [[330, 470], [560, 300], [180, 540], [430, 680]] as const) this.plant(x, y, 0x7fe7ff, 0.9);
-    this.areaLabel(430, 90, 'FROZEN GROVE', AREA_INFO.frost.hex);
+    this.areaLabel(430, 90, 'FROZEN FOREST', AREA_INFO.frost.hex);
   }
 
   private buildEmberCanyon(): void {
@@ -457,7 +457,7 @@ export class RealmScene extends Phaser.Scene {
     const spires: [number, number, number][] = [[1820, 170, 90], [1960, 150, 110], [2250, 180, 100], [2300, 430, 80], [1790, 420, 70], [2160, 600, 95], [1870, 620, 85], [2130, 200, 64], [2320, 700, 90], [1700, 560, 60]];
     for (const [x, y, h] of spires) this.prop(`spire_${h}`, x, y, { w: 70, h: h + 22, base: 10 }, (gg) => drawSpire(gg, h), { w: 46, h: 16 });
     for (const [x, y] of [[1950, 300], [2200, 380], [1920, 500]] as const) this.plant(x, y, 0xff9a4d, 0.85);
-    this.areaLabel(1980, 90, 'EMBER CANYON', AREA_INFO.ember.hex);
+    this.areaLabel(1980, 90, 'FIRE CANYON', AREA_INFO.ember.hex);
   }
 
   private buildRuin(): void {
@@ -483,7 +483,7 @@ export class RealmScene extends Phaser.Scene {
       this.prop(`gtree_g_${s}`, x, y, { w: 90 * s, h: 130 * s, base: 12 }, (gg) => drawGlowTree(gg, s, 0x6dff9e), { w: 20, h: 14 });
     }
     for (const [x, y] of [[260, 1250], [400, 1260], [560, 1180], [330, 1390], [620, 1080], [90, 1200]] as const) this.plant(x, y, 0x6dff9e, 1);
-    this.areaLabel(420, 885, 'OVERGROWN RUIN', AREA_INFO.ruin.hex);
+    this.areaLabel(420, 885, 'GREEN RUINS', AREA_INFO.ruin.hex);
   }
 
   private buildPond(): void {
@@ -776,7 +776,7 @@ export class RealmScene extends Phaser.Scene {
     if (this.stamina < cost) {
       if (this.time.now > this.tiredShown + 700) {
         this.tiredShown = this.time.now;
-        floatText(this, this.player.x, this.player.y - 40, 'OUT OF BREATH', HEX.amber, 13);
+        floatText(this, this.player.x, this.player.y - 40, 'TOO TIRED', HEX.amber, 13);
         audio.sfx('error');
       }
       return false;
@@ -852,7 +852,7 @@ export class RealmScene extends Phaser.Scene {
       this.tweens.add({ targets: shard.seal, scale: 2, alpha: 0, duration: 500, onComplete: () => shard.seal.destroy() });
       burst(this, shard.x, shard.y - 14, color, 24, 160);
       audio.sfx('special');
-      this.hud.banner('THE SHARD IS FREE', AREA_INFO[w.area].hex, `${AREA_INFO[w.area].name} is quiet now.`);
+      this.hud.banner('THE HEART PIECE IS FREE', AREA_INFO[w.area].hex, `${AREA_INFO[w.area].name} is calm now.`);
     }
   }
 
@@ -912,7 +912,7 @@ export class RealmScene extends Phaser.Scene {
       }
       this.cameras.main.fadeIn(650, 7, 6, 15);
       this.dead = false;
-      this.hud.banner('THE SHRINE CARRIES YOU BACK', HEX.cyan, 'Your shards and lore pages are safe.');
+      this.hud.banner('YOU WAKE UP AT THE SHRINE', HEX.cyan, 'Your heart pieces and story pages are safe.');
     });
   }
 
@@ -933,7 +933,7 @@ export class RealmScene extends Phaser.Scene {
     if (s) {
       if (s.sealed) {
         const n = this.wisps.filter(w => w.area === s.area && !w.dead).length;
-        floatText(this, s.x, s.y - 50, `${n} WISP${n === 1 ? '' : 'S'} STILL GUARD IT`, AREA_INFO[s.area].hex, 14);
+        floatText(this, s.x, s.y - 50, `${n} SPIRIT${n === 1 ? ' STILL GUARDS' : 'S STILL GUARD'} IT`, AREA_INFO[s.area].hex, 14);
         audio.sfx('error');
       } else this.collectShard(s);
       return;
@@ -946,7 +946,7 @@ export class RealmScene extends Phaser.Scene {
     s.collected = true;
     const order = this.shardOrder.length;
     this.shardOrder.push(this.shards.indexOf(s));
-    const isNew = save.unlockPage(order);
+    const isNew = save.savePage(order);
     audio.sfx('collect');
     s.sparkle.stop();
     this.time.delayedCall(1000, () => s.sparkle.destroy());
@@ -965,12 +965,12 @@ export class RealmScene extends Phaser.Scene {
 
     this.time.delayedCall(800, () => {
       this.cutscene = false;
-      this.openStory(order, s.color, isNew ? 'NEW PAGE SAVED' : 'ALREADY IN YOUR JOURNAL', () => {
+      this.openStory(order, s.color, isNew ? 'NEW PAGE SAVED' : 'YOU ALREADY HAVE THIS PAGE', () => {
         if (this.shardOrder.length === 3) {
-          this.hud.banner('THE HEART IS WHOLE', HEX.violet, 'Carry it to the Sanctum in the north.');
+          this.hud.banner('THE HEART IS WHOLE AGAIN', HEX.violet, 'Take it to the Moon Temple in the north.');
           audio.sfx('special');
         } else {
-          this.hud.banner(`SHARD ${this.shardOrder.length} OF 3`, toHex(s.color));
+          this.hud.banner(`HEART PIECE ${this.shardOrder.length} OF 3`, toHex(s.color));
         }
       });
     });
@@ -1013,28 +1013,28 @@ export class RealmScene extends Phaser.Scene {
     const best = save.best();
     let greet = '';
     if (this.visits > 1 && pages > 0) {
-      greet = `<p><b>Welcome back. You've already read ${pages} of ${PAGES.length} pages.</b>${best !== null ? ` Your best time freeing Yue is ${fmtTime(best)}.` : ''} The realm kept them for you.</p>`;
+      greet = `<p><b>Welcome back. You have read ${pages} of ${PAGES.length} story pages.</b>${best !== null ? ` Your best time to free Yue is ${fmtTime(best)}.` : ''} I kept your pages safe for you.</p>`;
     } else if (this.visits > 1) {
-      greet = '<p><b>Welcome back, traveller.</b> I remember your face.</p>';
+      greet = '<p><b>Welcome back, friend.</b> I remember your face.</p>';
     }
     let body: string;
     if (n === 0) {
-      body = `<p>The Guardian of this realm sleeps in the Sanctum to the north. Its name is Yue. Long ago its heart broke into three shards.</p>
-        <p>One lies in the <b>Frozen Grove</b> to the northwest, one in the <b>Ember Canyon</b> to the northeast, and one in the <b>Overgrown Ruin</b> to the southwest. Wisps guard each one. Bring all three to the Sanctum.</p>`;
+      body = `<p>Yue, the Moon Guardian, sleeps in the Moon Temple to the north. Long ago, Yue's heart broke into three pieces.</p>
+        <p>One piece is in the <b>Frozen Forest</b> to the northwest. One is in the <b>Fire Canyon</b> to the northeast. One is in the <b>Green Ruins</b> to the southwest. Little spirits guard each piece. Bring all three to the Moon Temple.</p>`;
     } else if (n < 3) {
-      body = `<p>You carry ${n} of 3 shards. Listen to them. Each one remembers something about Yue.</p>`;
+      body = `<p>You have ${n} of 3 heart pieces. Each piece tells part of Yue's story.</p>`;
     } else {
-      body = '<p>The heart is whole. Take it to the Sanctum in the north. Yue will fight you at first. It has been alone so long that it has forgotten what a friend looks like.</p>';
+      body = '<p>The heart is whole again. Take it to the Moon Temple in the north. Yue will fight you at first. Yue has been alone for so long that it forgot what a friend looks like.</p>';
     }
-    const tip = '<p style="opacity:.75">Shrines heal you, and if you fall you wake at the last one you lit.</p>';
-    this.openModal({ kicker: 'ELDER CHEN', title: n === 3 ? 'Go to Yue' : 'The Lost Realm', body: greet + body + tip });
+    const tip = '<p style="opacity:.75">Shrines heal you. If you fall, you wake up at the last shrine you lit.</p>';
+    this.openModal({ kicker: 'ELDER CHEN', title: n === 3 ? 'Go to Yue' : 'Welcome to Lost Realm', body: greet + body + tip });
   }
 
   private openWish(): void {
     if (save.hasLantern()) {
       this.openModal({
-        kicker: 'WISHING LANTERN', title: "Yue's Lantern is yours",
-        body: '<p>The little lantern from page I follows you now. It stays saved on this machine, even after you leave.</p>',
+        kicker: 'WISHING LANTERN', title: "You have Yue's lantern",
+        body: '<p>The little lantern from story page 1 follows you now. The game saves it on this machine, even after you leave.</p>',
       });
       return;
     }
@@ -1050,21 +1050,21 @@ export class RealmScene extends Phaser.Scene {
       if (got) { save.setLantern(); this.spawnCompanion(); }
       this.openModal({
         kicker: `WISH · RMB ${rmb}`,
-        title: got ? "You found Yue's Lantern" : 'Only fireflies this time',
+        title: got ? "You got Yue's lantern" : 'Only fireflies this time',
         body: got
-          ? '<p>A small paper lantern drifts down and follows you. It is the one Yue carried through the woods. It gives no power. It is here because the story makes you want it.</p>'
-          : '<p>A handful of fireflies drift up and away. The featured lantern has a 30% chance on a single wish. You can try again, or pay RMB 30 for a sure thing.</p>',
+          ? '<p>A small paper lantern floats down and follows you. Yue carried this lantern through the woods. It gives you no power. You want it because you know its story.</p>'
+          : '<p>Some fireflies fly up and away. Each wish has a 30% chance to give you the lantern. You can try again, or pay RMB 30 to get it for sure.</p>',
       });
     };
     this.openModal({
-      kicker: 'WISHING LANTERN · FEATURED',
-      title: "Yue's Lantern",
-      body: `<p>A tiny lantern companion that follows you through the realm. It is the lantern from Yue's story. Purely cosmetic: it does not make you stronger, and you never need it to win.</p>
-        <p style="opacity:.75">Simulated money. Single wish RMB 6 (30% chance), or RMB 30 for a guaranteed lantern.</p>`,
+      kicker: 'WISHING LANTERN · PAID LUCKY DRAW',
+      title: "Yue's lantern",
+      body: `<p>A tiny lantern that follows you around. It is the lantern from Yue's story. It only changes how you look. It does not make you stronger, and you never need it to win.</p>
+        <p style="opacity:.75">This is pretend money. One wish costs RMB 6 and has a 30% chance. RMB 30 gets you the lantern for sure.</p>`,
       actions: [
         { label: 'Not now', kind: 'ghost', onClick: () => closeModal() },
-        { label: 'Wish · RMB 6', kind: 'ghost', onClick: () => wish(6, false) },
-        { label: 'Guaranteed · RMB 30', onClick: () => wish(30, true) },
+        { label: 'One wish · RMB 6', kind: 'ghost', onClick: () => wish(6, false) },
+        { label: 'Get it for sure · RMB 30', onClick: () => wish(30, true) },
       ],
     });
   }
@@ -1091,10 +1091,10 @@ export class RealmScene extends Phaser.Scene {
     const n = this.shardOrder.length;
     this.openModal({
       kicker: 'PAUSED', title: 'Lost Realm',
-      body: `<p>Shards ${n} of 3 · Lore pages ${save.pages().length} of ${PAGES.length} · ${fmtTime(this.elapsed)}</p><p style="opacity:.75">Your lore pages are already saved.</p>`,
+      body: `<p>Heart pieces ${n} of 3 · Story pages ${save.pages().length} of ${PAGES.length} · Time ${fmtTime(this.elapsed)}</p><p style="opacity:.75">The game has already saved your story pages.</p>`,
       actions: [
-        { label: 'Quit to museum', kind: 'ghost', onClick: () => { this.quitting = true; closeModal(); this.quit(); } },
-        { label: 'Resume', onClick: () => closeModal() },
+        { label: 'Back to the museum', kind: 'ghost', onClick: () => { this.quitting = true; closeModal(); this.quit(); } },
+        { label: 'Keep playing', onClick: () => closeModal() },
       ],
     });
   }
@@ -1106,10 +1106,10 @@ export class RealmScene extends Phaser.Scene {
     const pages = save.pages().length;
     showDebrief({
       outcome: 'lose',
-      kicker: 'LOST REALM · LEFT THE REALM',
-      title: 'The realm will wait',
+      kicker: 'LOST REALM · YOU LEFT EARLY',
+      title: 'Yue will wait for you',
       stats: this.stats(pages),
-      felt: `You found ${n} of 3 shards${this.deaths ? ` and fell ${this.deaths} time${this.deaths === 1 ? '' : 's'}` : ''}. Your ${pages} lore page${pages === 1 ? '' : 's'} stay saved here, so next time Elder Chen picks up where you left off. An arcade machine would have reset you to zero.`,
+      felt: `You found ${n} of 3 heart pieces${this.deaths ? ` and fell ${this.deaths} time${this.deaths === 1 ? '' : 's'}` : ''}. The game saved your ${pages} story page${pages === 1 ? '' : 's'}, so Elder Chen will remember you next time. An arcade machine would have sent you back to zero.`,
       finding: this.finding(),
       onReplay: () => this.scene.restart(),
       onExit: () => this.scene.start('Arcade', { from: 'realm' }),
@@ -1119,8 +1119,8 @@ export class RealmScene extends Phaser.Scene {
   private stats(pages: number): { label: string; value: string }[] {
     return [
       { label: 'Time', value: fmtTime(this.elapsed) },
-      { label: 'Shards', value: `${this.shardOrder.length}/3` },
-      { label: 'Lore pages kept', value: `${pages}/${PAGES.length}` },
+      { label: 'Heart pieces', value: `${this.shardOrder.length}/3` },
+      { label: 'Story pages saved', value: `${pages}/${PAGES.length}` },
       { label: 'Damage taken', value: `${this.damageTaken}` },
       { label: 'Visits', value: `${this.visits}` },
       { label: 'Best time', value: save.best() !== null ? fmtTime(save.best()!) : 'None yet' },
@@ -1128,13 +1128,11 @@ export class RealmScene extends Phaser.Scene {
   }
 
   private finding(): { quote: string; who: string; point: string } {
-    const yuki = NPCS.find(n => n.id === 'yuki');
-    const quote = yuki?.questions.find(q => q.q.startsWith('How do arcades'))?.a
-      ?? "Arcades don't give you anything that lasts. When your credits hit zero, the machine just resets. I want a persistent world, where my story and my items build up over years.";
+    const yuki = speakerOf('yuki-3');
     return {
-      quote,
-      who: `${yuki?.name ?? 'Yuki'} · ${yuki?.role ?? 'RPG Enthusiast · Genshin / FWJ'}`,
-      point: 'Arcades sell minutes that vanish at zero credits. Open-world RPGs sell a story you care about and progress that stays, which is why players like Yuki keep coming back and keep paying.',
+      quote: answer('yuki-3').a,
+      who: `${yuki.name} · ${yuki.role}`,
+      point: 'An arcade sells you time, and it ends when your credits run out. Games like Genshin Impact keep your story and your items for years. That is why players like Yuki keep coming back and keep paying.',
     };
   }
 
@@ -1181,7 +1179,7 @@ export class RealmScene extends Phaser.Scene {
       this.guardian.clearTint();
       this.tweens.add({ targets: this.gAura, alpha: 0.55, scale: 2.2, duration: 600 });
       this.tweens.add({ targets: this.gHeart, alpha: 1, scale: 0.55, duration: 600 });
-      this.hud.banner('THE SHIELD SHATTERS', HEX.violet, 'Yue awakens, confused and afraid.');
+      this.hud.banner('THE SHIELD BREAKS', HEX.violet, 'Yue wakes up. Yue is confused and scared.');
     });
     this.time.delayedCall(3300, () => {
       cam.startFollow(this.player, true, 0.09, 0.09, 0, 10);
@@ -1195,12 +1193,12 @@ export class RealmScene extends Phaser.Scene {
   private hitGuardian(): void {
     const gx = this.guardian.x, gy = this.guardian.y + 20;
     if (!this.awake) {
-      floatText(this, gx, gy - 90, this.shardOrder.length === 3 ? 'COME CLOSER' : 'SHIELDED', HEX.violet, 16);
+      floatText(this, gx, gy - 90, this.shardOrder.length === 3 ? 'COME CLOSER' : 'THE SHIELD IS UP', HEX.violet, 16);
       audio.sfx('error');
       if (this.shieldGlow) { this.shieldGlow.setAlpha(0.6); }
       return;
     }
-    if (this.time.now < this.bossInvulnUntil) { floatText(this, gx, gy - 90, 'IMMUNE', HEX.muted, 13); return; }
+    if (this.time.now < this.bossInvulnUntil) { floatText(this, gx, gy - 90, 'NO DAMAGE', HEX.muted, 13); return; }
     const { dmg, crit } = this.rollDamage(14);
     this.bossHp = Math.max(0, this.bossHp - dmg);
     audio.sfx(crit ? 'crit' : 'hit');
@@ -1223,7 +1221,7 @@ export class RealmScene extends Phaser.Scene {
     burst(this, this.guardian.x, this.guardian.y, 0xbfe8ff, 30, 240);
     this.guardian.setTint(0xbfe8ff);
     this.gAura.setTint(0x6fc8ff);
-    this.hud.banner('YUE REMEMBERS THE WINTER', '#8fd8ff', 'Its attacks come faster now. Keep moving.');
+    this.hud.banner('YUE REMEMBERS THE LONG WINTER', '#8fd8ff', 'Yue attacks faster now. Keep moving.');
   }
 
   private clearAttacks(): void {
@@ -1368,8 +1366,8 @@ export class RealmScene extends Phaser.Scene {
     });
     this.time.delayedCall(3600, () => {
       this.cutscene = false;
-      const isNew = save.unlockPage(3);
-      this.openStory(3, 0xffd6f5, isNew ? 'NEW PAGE SAVED' : 'ALREADY IN YOUR JOURNAL', () => this.finishRun());
+      const isNew = save.savePage(3);
+      this.openStory(3, 0xffd6f5, isNew ? 'NEW PAGE SAVED' : 'YOU ALREADY HAVE THIS PAGE', () => this.finishRun());
     });
   }
 
@@ -1380,9 +1378,9 @@ export class RealmScene extends Phaser.Scene {
     const pages = save.pages().length;
     const returning = this.pagesAtStart > 0;
     const best = save.best();
-    let felt = `You freed Yue in ${fmtTime(this.elapsed)}${this.newBest ? ', a new best' : best !== null ? ` (best ${fmtTime(best)})` : ''}. `;
-    felt += `${pages} of ${PAGES.length} lore pages are saved on this machine${returning ? ', added to what you found on an earlier visit' : ''}, and Elder Chen will remember them next time.`;
-    if (this.wishSpent > 0) felt += ` You spent RMB ${this.wishSpent} on a wish. It changed how your run looked, not how hard it was.`;
+    let felt = `You freed Yue in ${fmtTime(this.elapsed)}${this.newBest ? '. That is your best time yet' : best !== null ? `. Your best time is ${fmtTime(best)}` : ''}. `;
+    felt += `The game saved ${pages} of ${PAGES.length} story pages on this machine${returning ? ', together with the ones from your last visit' : ''}.`;
+    if (this.wishSpent > 0) felt += ` You spent RMB ${this.wishSpent} on a wish. It changed how you looked, but it did not make the game easier.`;
     showDebrief({
       outcome: 'win',
       kicker: 'LOST REALM · YUE IS FREE',
@@ -1534,11 +1532,11 @@ export class RealmScene extends Phaser.Scene {
     let objective = '';
     let target: { x: number; y: number } | null = null;
     if (this.bossDead) objective = 'Yue is free';
-    else if (this.awake) objective = 'Free Yue, the Moonwarden';
-    else if (n === 3) { objective = 'Bring the heart to the Sanctum (north)'; target = { x: GUARD_HOME.x, y: GUARD_HOME.y + G_FEET }; }
+    else if (this.awake) objective = 'Free Yue, the Moon Guardian';
+    else if (n === 3) { objective = 'Take the heart to the Moon Temple (north)'; target = { x: GUARD_HOME.x, y: GUARD_HOME.y + G_FEET }; }
     else if (!this.talked && n === 0) { objective = 'Talk to Elder Chen'; target = ELDER; }
     else {
-      objective = `Find the heart shards  ${n}/3`;
+      objective = `Find the heart pieces  ${n}/3`;
       let best = Infinity;
       for (const s of this.shards) {
         if (s.collected) continue;
@@ -1564,11 +1562,11 @@ export class RealmScene extends Phaser.Scene {
     else if (this.cutscene || this.over) hint = '';
     else {
       const s = this.nearShard();
-      if (s) hint = s.sealed ? 'Defeat the wisps to free the shard' : '<kbd>E</kbd> Pick up shard';
+      if (s) hint = s.sealed ? 'Beat the spirits to free the heart piece' : '<kbd>E</kbd> Pick up the heart piece';
       else if (this.nearElder()) hint = '<kbd>E</kbd> Talk to Elder Chen';
       else if (this.nearWish()) hint = '<kbd>E</kbd> Make a wish';
-      else if (!this.awake && n < 3 && Phaser.Math.Distance.Between(this.player.x, this.player.y, GUARD_HOME.x, GUARD_HOME.y) < 260) hint = 'The shield holds. Bring all three shards.';
-      else if (this.awake && !this.bossDead) hint = '<kbd>SPACE</kbd> Attack <kbd>SHIFT</kbd> Dodge through pink circles and light orbs';
+      else if (!this.awake && n < 3 && Phaser.Math.Distance.Between(this.player.x, this.player.y, GUARD_HOME.x, GUARD_HOME.y) < 260) hint = 'The shield is still up. Bring all three heart pieces.';
+      else if (this.awake && !this.bossDead) hint = '<kbd>SPACE</kbd> Attack <kbd>SHIFT</kbd> Roll through pink circles and balls of light';
     }
     if (hint !== this.lastHint) { this.lastHint = hint; setHint(hint); }
   }

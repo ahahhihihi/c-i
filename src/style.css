@@ -31,7 +31,7 @@ body { font-family: var(--font-ui); color: var(--fg); -webkit-font-smoothing: an
 /* HUD bits that live outside the canvas */
 .hud-hint {
   position: absolute;
-  left: 50%;
+  left: 58%;
   bottom: clamp(14px, 2.4vh, 32px);
   transform: translateX(-50%);
   font: 500 clamp(14px, 1.2vw, 24px) var(--font-ui);
@@ -415,3 +415,16 @@ body { font-family: var(--font-ui); color: var(--fg); -webkit-font-smoothing: an
 .r-note { margin: 8px 0 0 !important; padding: 8px 10px; background: #1d1a260d; border-radius: 4px; color: #1d1a26; font-size: 13px; }
 .r-barcode { height: 24px; margin: 10px 0 4px; background: repeating-linear-gradient(90deg, #1d1a26 0 2px, transparent 2px 4px, #1d1a26 4px 7px, transparent 7px 9px, #1d1a26 9px 10px, transparent 10px 13px); }
 .r-foot { text-align: center; font-size: 12px; letter-spacing: 0.24em; color: #6b6680; }
+
+.mm-guide {
+  display: flex; align-items: center; gap: 8px;
+  width: fit-content; margin-bottom: 6px; padding: 6px 12px;
+  font: 500 12px var(--font-mono); color: var(--fg);
+  background: #0d0b1acc; border: 1px solid #ffd07866; border-radius: 999px; cursor: pointer;
+}
+.mm-guide[hidden] { display: none; }
+.mm-guide:hover { border-color: var(--gold); color: var(--gold); }
+.mm-guide.playing { border-color: var(--gold); }
+.g-bar { display: none; width: 80px; height: 4px; background: #ffffff22; border-radius: 2px; overflow: hidden; }
+.mm-guide.playing .g-bar { display: block; }
+.g-bar i { display: block; height: 100%; width: 0; background: var(--gold); }

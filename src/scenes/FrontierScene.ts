@@ -18,15 +18,16 @@ import {
   type Res, type BuildKind,
 } from './frontier/art';
 import { Btn } from './frontier/ui';
+import { answer } from '../data/dialogues';
 
 export const INTRO: GameIntro = {
   number: '03',
   genre: 'SLG · STRATEGY',
   title: 'Frontier',
-  realWorld: 'Modelled on Rise of Kingdoms and other alliance strategy games',
-  pitch: 'Grow a settlement against the clock and survive three raids, while a one-click price tag offers to make every wait disappear.',
-  controls: [['Mouse', 'Assign workers, build, buy'], ['+ / −', 'Move a worker to a job'], ['Esc', 'Pause']],
-  goal: 'Keep the town standing through 3 raids. Feed your workers, build palisades and towers, and post guards.',
+  realWorld: 'Based on Rise of Kingdoms and other phone strategy games where players form teams',
+  pitch: 'Build a small town and keep it safe from three raids. Every timer has a button that lets you pay to skip the wait.',
+  controls: [['Mouse', 'Give jobs, build and buy'], ['+ / −', 'Move a worker to a job'], ['Esc', 'Pause']],
+  goal: 'Keep your town safe through 3 raids. Build walls and towers, and put workers on guard. Make sure everyone has food.',
   accent: 'cyan',
 };
 
@@ -41,8 +42,8 @@ const EAT = 0.1;
 const FARM_FOOD = 0.6;
 const BUILD: Record<BuildKind, { name: string; cost: Partial<Record<Res, number>>; time: number; effect: string; color: number; pref: number[] }> = {
   farm:     { name: 'Farm',       cost: { wood: 8 },            time: 10, effect: '+0.6 food/s',     color: C.gold,   pref: [4, 2, 7, 0, 6, 1, 3, 5] },
-  palisade: { name: 'Palisade',   cost: { wood: 6, stone: 8 },  time: 14, effect: '+8 defence',      color: C.cyan,   pref: [3, 5, 1, 7, 6, 0, 2, 4] },
-  tower:    { name: 'Watchtower', cost: { wood: 10, stone: 6 }, time: 12, effect: '+5 def +1/guard', color: C.violet, pref: [1, 3, 5, 6, 0, 7, 2, 4] },
+  palisade: { name: 'Wall',        cost: { wood: 6, stone: 8 },  time: 14, effect: '+8 defence',      color: C.cyan,   pref: [3, 5, 1, 7, 6, 0, 2, 4] },
+  tower:    { name: 'Watchtower', cost: { wood: 10, stone: 6 }, time: 12, effect: '+5 def, guards +1', color: C.violet, pref: [1, 3, 5, 6, 0, 7, 2, 4] },
 };
 const RECRUIT = { cost: { food: 10 } as Partial<Record<Res, number>>, time: 8 };
 const RAID_STRENGTH = [14, 26, 48];
@@ -179,7 +180,7 @@ export class FrontierScene extends Phaser.Scene {
     ensureFrontierArt(this);
     audio.setMode('frontier');
     setLocation('CABINET 03 · FRONTIER');
-    setHint('Use <kbd>+</kbd> and <kbd>−</kbd> to move workers. Build before the raid. <kbd>Esc</kbd> Pause');
+    setHint('Press <kbd>+</kbd> and <kbd>−</kbd> to give workers jobs. Build before the raid comes. <kbd>Esc</kbd> Pause');
     cinematicCamera(this, { bloom: 0.9, vignette: 0.9 });
 
     const map = drawMap(this);
@@ -198,7 +199,7 @@ export class FrontierScene extends Phaser.Scene {
     const start: Job[] = ['wood', 'wood', 'food', 'food', 'stone', 'stone'];
     start.forEach((j, i) => this.addWorker(j, MAP.drop.x - 30 + i * 12, MAP.drop.y + 10));
 
-    this.showPill('Survive 3 raids. Build defences, post guards, keep everyone fed.', 6, HEX.cyan);
+    this.showPill('Keep your town safe from 3 raids. Build walls and put guards at the gate.', 6, HEX.cyan);
 
     const onPause = () => this.openPause();
     this.input.keyboard!.on('keydown-ESC', onPause);
@@ -287,7 +288,7 @@ export class FrontierScene extends Phaser.Scene {
     this.cards = {} as any;
     const defs: { id: BuildKind | 'recruit'; name: string; effect: string; cost: Partial<Record<Res, number>>; time: number; color: number }[] = [
       ...(['farm', 'palisade', 'tower'] as BuildKind[]).map(k => ({ id: k, ...BUILD[k] })),
-      { id: 'recruit', name: 'Recruit', effect: '+1 worker', cost: RECRUIT.cost, time: RECRUIT.time, color: C.green },
+      { id: 'recruit', name: 'Hire', effect: '+1 worker', cost: RECRUIT.cost, time: RECRUIT.time, color: C.green },
     ];
     defs.forEach((d, i) => {
       const cx = 515 + i * 112;
@@ -364,7 +365,7 @@ export class FrontierScene extends Phaser.Scene {
     const def = this.defence();
     const str = RAID_STRENGTH[this.round - 1];
     tc(this.defText.setText(`DEFENCE ${def}`), def >= str ? HEX.green : HEX.cyan);
-    this.raidText.setText(`RAID ${str}`);
+    this.raidText.setText(`RAIDERS ${str}`);
 
     const can = this.phase === 'wait';
     this.skipBtn.setEnabled(can);
@@ -383,10 +384,10 @@ export class FrontierScene extends Phaser.Scene {
     this.jobRate.food.setText(`${(RATE.food * mult).toFixed(1)}/s each`);
     this.jobRate.stone.setText(`${(RATE.stone * mult).toFixed(1)}/s each`);
     this.jobRate.guard.setText(`+${this.guardValue(towers)} def each`);
-    this.workerHeader.setText(`WORKERS ${this.workers.length}/${MAX_WORKERS}${this.starving ? '   STARVING: OUTPUT −50%' : ''}`);
+    this.workerHeader.setText(`WORKERS ${this.workers.length}/${MAX_WORKERS}${this.starving ? '   NO FOOD: HALF SPEED' : ''}`);
     tc(this.workerHeader, this.starving ? HEX.red : HEX.cyan);
     const idle = n('idle');
-    tc(this.idleText.setText(idle ? `IDLE ${idle}` : 'IDLE 0'), idle ? HEX.gold : HEX.muted);
+    tc(this.idleText.setText(idle ? `NO JOB ${idle}` : 'NO JOB 0'), idle ? HEX.gold : HEX.muted);
 
     this.refreshCards();
   }
@@ -395,13 +396,13 @@ export class FrontierScene extends Phaser.Scene {
     for (const k of ['farm', 'palisade', 'tower'] as BuildKind[]) {
       const c = this.cards[k];
       const why = this.build ? 'BUILDER BUSY'
-        : this.freePlot(k) < 0 ? 'NO FREE PLOT'
+        : this.freePlot(k) < 0 ? 'NO SPACE LEFT'
         : this.missing(BUILD[k].cost);
       this.setCard(c, why);
     }
     const c = this.cards.recruit;
     const why = this.training ? 'TRAINING'
-      : this.workers.length >= MAX_WORKERS ? `MAX ${MAX_WORKERS}`
+      : this.workers.length >= MAX_WORKERS ? `FULL (${MAX_WORKERS})`
       : this.missing(RECRUIT.cost);
     this.setCard(c, why);
   }
@@ -693,7 +694,7 @@ export class FrontierScene extends Phaser.Scene {
     burst(this, w.x, w.y - 12, C.green, 12, 90);
     audio.sfx('collect');
     floatText(this, MAP.town.x, MAP.town.y - 20, 'NEW WORKER', HEX.green, 14);
-    this.showPill('New worker is idle at the fire. Press + on a job.', 4, HEX.gold);
+    this.showPill('A new worker is waiting by the fire. Press + on a job to use them.', 4, HEX.gold);
     this.refreshHud();
   }
 
@@ -713,7 +714,7 @@ export class FrontierScene extends Phaser.Scene {
   private startRaid(): void {
     this.phase = 'march';
     audio.sfx('alert');
-    this.showPill(`Raid ${this.round} is here! Strength ${RAID_STRENGTH[this.round - 1]} vs your defence ${this.defence()}`, 5, HEX.red);
+    this.showPill(`Raid ${this.round} is here! Raiders ${RAID_STRENGTH[this.round - 1]}, your defence ${this.defence()}.`, 5, HEX.red);
     const n = 4 + this.round * 3;
     for (let i = 0; i < n; i++) {
       const sx = WORLD_W + 30 + Math.random() * 90;
@@ -759,18 +760,18 @@ export class FrontierScene extends Phaser.Scene {
     // Upkeep: the troops eat before every raid
     const upkeep = this.workers.length;
     this.res.food -= upkeep;
-    lines.push(`Upkeep: ${upkeep} food`);
+    lines.push(`Your workers ate ${upkeep} food.`);
     if (this.res.food <= 0) {
       this.res.food = 0;
       this.setStarving(true);
-      lines.push('Food ran out. Starving!');
+      lines.push('You ran out of food.');
     }
 
     let title: string; let color: string;
     if (def >= str) {
-      title = 'RAID REPELLED';
+      title = 'RAID STOPPED';
       color = HEX.green;
-      lines.unshift(`Your defence (${def}) beat the raiders (${str}).`, 'No losses.');
+      lines.unshift(`Your defence (${def}) beat the raiders (${str}).`, 'Nobody was hurt.');
       audio.sfx('collect');
       for (const r of this.raiders) {
         r.spr.setFlipX(false);
@@ -789,8 +790,8 @@ export class FrontierScene extends Phaser.Scene {
       const dead = Math.min(this.workers.length, Math.floor(d / 8));
       const order = [...this.workers].sort((a, b) => (a.job === 'guard' ? 0 : 1) - (b.job === 'guard' ? 0 : 1));
       for (let i = 0; i < dead; i++) this.killWorker(order[i]);
-      lines.unshift(`Raiders (${str}) broke through your defence (${def}).`, `Town took ${d} damage.${dead ? ` ${dead} worker${dead > 1 ? 's' : ''} lost.` : ''}`);
-      if (lost.length) lines.splice(2, 0, `Looted: ${lost.join(', ')}`);
+      lines.unshift(`The raiders (${str}) beat your defence (${def}).`, `The town took ${d} damage.${dead ? ` You lost ${dead} worker${dead > 1 ? 's' : ''}.` : ''}`);
+      if (lost.length) lines.splice(2, 0, `They took ${lost.join(', ')}.`);
       impact(this, 0.016, 400);
       audio.sfx('hit');
       for (const r of this.raiders) {
@@ -848,9 +849,9 @@ export class FrontierScene extends Phaser.Scene {
     this.starving = on;
     if (on) {
       audio.sfx('error');
-      this.showPill('STARVING: workers are weak. Output and guards at 50%.', 6, HEX.red);
+      this.showPill('No food! Workers are weak and only do half as much.', 6, HEX.red);
     } else {
-      this.showPill('Fed again. Workers back to full strength.', 3, HEX.green);
+      this.showPill('There is food again. Workers are back to full strength.', 3, HEX.green);
     }
     this.refreshHud();
   }
@@ -865,12 +866,13 @@ export class FrontierScene extends Phaser.Scene {
     this.scene.pause();
     showModal({
       kicker: 'ALLIANCE CHAT',
-      title: 'The last raid is the biggest yet',
+      title: 'The last raid is the biggest one',
       accent: 'cyan',
       body: `
-        <p>Raid strength <b>${RAID_STRENGTH[2]}</b>. Your defence right now: <b>${this.defence()}</b>.</p>
-        <p>Your alliance leader is selling the <b>Alliance Pack</b>. Buy it and all 200 members get a chest,
-        and allied troops march in to hold your gate (+${ALLY_DEF} defence).</p>
+        <p>The raiders have strength <b>${RAID_STRENGTH[2]}</b>. Your defence is <b>${this.defence()}</b>.</p>
+        <p>An alliance is a team of players. Your alliance leader is selling the <b>Alliance Pack</b>.
+        If you buy it, all 200 players in your alliance get a chest.
+        Friendly troops also come to guard your gate (+${ALLY_DEF} defence).</p>
       `,
       actions: [
         { label: 'No thanks', kind: 'ghost', key: 'Esc', onClick: () => closeModal() },
@@ -926,7 +928,7 @@ export class FrontierScene extends Phaser.Scene {
         onComplete: () => a.setDepth(ty),
       });
     }
-    this.showPill(`Allies hold the gate: +${ALLY_DEF} defence, +20 of every resource`, 5, HEX.cyan);
+    this.showPill(`Friendly troops are at your gate. +${ALLY_DEF} defence, and +20 wood, food and stone.`, 5, HEX.cyan);
     this.refreshHud();
   }
 
@@ -942,10 +944,10 @@ export class FrontierScene extends Phaser.Scene {
       kicker: 'PAUSED',
       title: 'Frontier',
       accent: 'cyan',
-      body: '<p>The timers are frozen. Nobody is charging you for this wait.</p>',
+      body: '<p>The timers have stopped. You don\'t have to pay to skip this wait.</p>',
       actions: [
-        { label: 'Quit to museum', kind: 'ghost', onClick: () => { quit = true; closeModal(); } },
-        { label: 'Resume', key: 'Enter', onClick: () => closeModal() },
+        { label: 'Back to the museum', kind: 'ghost', onClick: () => { quit = true; closeModal(); } },
+        { label: 'Keep playing', key: 'Enter', onClick: () => closeModal() },
       ],
       onClose: () => {
         this.scene.resume();
@@ -976,48 +978,49 @@ export class FrontierScene extends Phaser.Scene {
 
     let felt: string;
     if (spent > 0) {
-      felt = `You paid ¥${spent} in ${this.purchases} tap${this.purchases > 1 ? 's' : ''}`
+      felt = `You spent ¥${spent} in ${this.purchases} tap${this.purchases > 1 ? 's' : ''}`
         + (skipped > 0 ? ` and skipped ${skipped} seconds of waiting.` : '.')
         + (this.allyBought ? ` The alliance pack alone was ¥${ALLY_PRICE}.` : '')
-        + ' Each tap was one click with no confirm, so the relief arrived before the cost registered.';
+        + ' Nothing asked "Are you sure?", so the wait was gone before you thought about the cost.';
     } else {
-      felt = `You paid nothing and sat through ${waited} seconds of build and training timers. `
-        + 'The pink price tag sat next to every one of them, one click away.';
+      felt = `You paid nothing and waited ${waited} seconds for buildings and workers. `
+        + 'A pink price tag sat next to every timer the whole time.';
     }
 
     let finding: { quote: string; who: string; point: string };
-    const zhou = 'Mr. Zhou, SLG player, spends ¥15,000 to ¥30,000 a month';
+    const zhou = 'Mr. Zhou, strategy game player, spends ¥15,000 to ¥30,000 a month';
     if (this.allyBought) {
       finding = {
-        quote: 'When I buy a 648 yuan pack, all 200 alliance members get a chest. The free players bring the numbers for garrisons and scouting. The paying leaders bring the firepower and keep the economy going.',
+        quote: answer('mr-zhou-2').a,
         who: zhou,
-        point: `Your ¥${spent} is ${Math.max(1, Math.round(spent / 150))}% of his cheapest month. One whale's pack keeps 200 free players playing, and they make his alliance big enough to matter.`,
+        point: `Your ¥${spent} is ${Math.max(1, Math.round(spent / 150))}% of his cheapest month. When a big spender buys one pack, 200 free players get gifts and keep playing. Those players make his alliance big and strong.`,
       };
     } else if (this.purchases >= 3) {
       finding = {
-        quote: "You never have to hand over real cash, so it doesn't feel like spending. It's super easy.",
+        quote: answer('xiao-mei-2').a,
         who: 'Xiao Mei, visitor at Fengyun Zaiqi arcade, Shanghai',
-        point: `Your ${this.purchases} one-click payments added up to ¥${spent} in one short game. Strategy games use the same frictionless pay as her QR-code claw machines, and Mr. Zhou spends ¥15,000 to ¥30,000 a month that way.`,
+        point: `Your ${this.purchases} one-tap payments added up to ¥${spent} in one short game. Strategy games make paying as easy as her QR code claw machines. Mr. Zhou spends ¥15,000 to ¥30,000 a month this way.`,
       };
     } else {
+      const why = 'Mr. Zhou says money makes your army faster in these games. The timers are made to feel slow, so paying to skip them feels worth it.';
       finding = {
-        quote: 'In a strategy game, money turns straight into faster marches, stronger troops, and more territory.',
+        quote: answer('mr-zhou-1').a,
         who: zhou,
         point: spent > 0
-          ? `Your ¥${spent} bought ${skipped} seconds. In SLGs the timer is the product: it is built to be uncomfortable so that skipping it feels worth paying for.`
-          : 'You played on patience alone. In SLGs the timer is the product: it is built to be uncomfortable so that skipping it feels worth paying for.',
+          ? `Your ¥${spent} bought ${skipped} seconds. ${why}`
+          : `You played without paying. ${why}`,
       };
     }
 
     showDebrief({
       outcome: won ? 'win' : 'lose',
-      kicker: `FRONTIER · ${won ? 'SURVIVED' : 'FALLEN'}`,
-      title: won ? (this.allyBought ? 'Saved by the alliance' : 'The settlement held!') : 'The town fell',
+      kicker: `FRONTIER · ${won ? 'YOU WON' : 'YOU LOST'}`,
+      title: won ? (this.allyBought ? 'Your alliance saved you' : 'Your town made it!') : 'Your town was destroyed',
       stats: [
         { label: 'Raids survived', value: `${this.raidsSurvived}/3` },
         { label: 'Buildings', value: `${built}` },
         { label: 'Workers', value: `${this.workers.length}` },
-        { label: 'Simulated spend', value: `¥${spent}` },
+        { label: 'Spent (not real)', value: `¥${spent}` },
         { label: 'Seconds skipped', value: `${skipped}s` },
       ],
       felt,
@@ -1068,7 +1071,7 @@ export class FrontierScene extends Phaser.Scene {
         if ((s === 10 || s === 5) && !this.alerted.has(s)) {
           this.alerted.add(s);
           audio.sfx('alert');
-          if (s === 10) this.showPill('Raiders sighted on the road!', 3, HEX.red);
+          if (s === 10) this.showPill('Raiders are coming down the road!', 3, HEX.red);
         }
         if (this.countdown <= 0) { this.countdown = 0; this.startRaid(); }
       }

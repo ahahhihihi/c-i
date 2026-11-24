@@ -21,15 +21,16 @@ import {
   LANE_L, LANE_R, LANE_CX, BLUE, RED, BLUE_HEX, RED_HEX,
 } from './battle/art';
 import { ladder, tierOf, clockText, STARS_PER_TIER } from './battle/rank';
+import { answer } from '../data/dialogues';
 
 export const INTRO: GameIntro = {
   number: '01',
   genre: 'MOBA',
   title: 'Battle Arena',
-  realWorld: "Modelled on Honor of Kings, China's most-played mobile game",
-  pitch: 'Push one lane with your minions, land the killing blows for gold, and win a star on the ranked ladder.',
-  controls: [['WASD', 'Move'], ['Space', 'Attack (hold)'], ['J', 'Slam (area hit)'], ['Esc', 'Pause']],
-  goal: 'Destroy the red tower before the enemy destroys yours.',
+  realWorld: 'Based on Honor of Kings, the most played phone game in China',
+  pitch: 'Walk up one road with your small soldiers, called minions. Land the final hit on enemy minions to get gold. Win to get a star for your rank.',
+  controls: [['WASD', 'Move'], ['Space', 'Attack (hold it down)'], ['J', 'Slam (hits everyone near you)'], ['Esc', 'Pause']],
+  goal: 'Break the red tower before the other team breaks yours.',
   accent: 'gold',
 };
 
@@ -75,8 +76,6 @@ const SPECIAL_CD = 7000;
 const SPECIAL_R = 95;
 const LEVEL_AT = [0, 120, 280, 480, 720, 1000];
 
-const QUOTE_SKIN = "On paper, skins give a small bonus, like plus 10 attack. But the top skins also change how fast your animations cancel. Han Xin's Street Haunter feels lighter and reacts a few frames faster than the default. It's a gameplay edge disguised as a cosmetic.";
-const QUOTE_LADDER = "The matchmaking keeps your win rate close to 50 percent. After a few losses you get ladder anxiety, and you don't want to end the night on a lost star. So you're still logged in at 2 AM, trying to win your rank back.";
 
 export class BattleScene extends Phaser.Scene {
   private keys!: {
@@ -199,7 +198,7 @@ export class BattleScene extends Phaser.Scene {
 
     this.buildInput();
     this.buildHud();
-    this.coach('start', 'Your minions march up the lane. Hit enemy minions as they die: only the killing blow earns gold.');
+    this.coach('start', 'Your minions walk up the road. Only the final hit on an enemy minion gives you gold. So wait until its health is low, then hit it.');
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => { setHint(''); });
   }
@@ -308,7 +307,7 @@ export class BattleScene extends Phaser.Scene {
     this.hud = this.add.graphics().setDepth(D + 1);
 
     // Rank
-    t('rankK', 32, 28, 'RANKED · SOLO LANE', { font: FONT.mono, size: 12, color: HEX.muted });
+    t('rankK', 32, 28, 'YOUR RANK', { font: FONT.mono, size: 12, color: HEX.muted });
     t('tier', 32, 46, '', { font: FONT.display, size: 22, color: HEX.gold });
     t('clock', 32, 120, '', { font: FONT.mono, size: 13, color: HEX.muted });
 
@@ -322,16 +321,16 @@ export class BattleScene extends Phaser.Scene {
     t('skin', 170, 248, '', { font: FONT.ui, size: 15, color: HEX.white, bold: true });
 
     // Special
-    t('spK', 32, 334, 'SPECIAL', { font: FONT.mono, size: 12, color: HEX.muted });
+    t('spK', 32, 334, 'SPECIAL MOVE', { font: FONT.mono, size: 12, color: HEX.muted });
     neonText(this, 90, 422, 'J', { size: 30, color: HEX.gold }).setDepth(D + 2);
     t('spName', 158, 372, 'SLAM', { font: FONT.display, size: 20, color: HEX.gold });
-    t('spDesc', 158, 402, 'Hits everything\naround you and\nknocks it back.', { font: FONT.ui, size: 13, color: HEX.muted });
+    t('spDesc', 158, 402, 'Hits everyone\nnear you and\npushes them back.', { font: FONT.ui, size: 13, color: HEX.muted });
     t('spState', 158, 462, '', { font: FONT.mono, size: 15, color: HEX.green });
 
     // Match
     t('timeK', 630, 28, 'MATCH TIME', { font: FONT.mono, size: 12, color: HEX.muted });
     t('time', 630, 44, '', { font: FONT.display, size: 30, color: HEX.white });
-    t('lhK', 630, 92, 'LAST HITS', { font: FONT.mono, size: 12, color: HEX.muted });
+    t('lhK', 630, 92, 'FINAL HITS', { font: FONT.mono, size: 12, color: HEX.muted });
     t('lh', 630, 108, '', { font: FONT.display, size: 20, color: HEX.gold });
     t('kdK', 770, 92, 'KILLS / DEATHS', { font: FONT.mono, size: 12, color: HEX.muted });
     t('kd', 770, 108, '', { font: FONT.display, size: 20, color: HEX.white });
@@ -343,7 +342,7 @@ export class BattleScene extends Phaser.Scene {
     t('bt', 888, 238, '', { font: FONT.mono, size: 14, color: HEX.white }).setOrigin(1, 0);
 
     // Coach
-    t('coachK', 630, 334, 'COACH', { font: FONT.mono, size: 12, color: HEX.teal });
+    t('coachK', 630, 334, 'TIPS', { font: FONT.mono, size: 12, color: HEX.teal });
     this.coachText = t('coach', 630, 356, '', { font: FONT.ui, size: 15, color: HEX.white, wrap: 258 });
     this.coachFlash = this.add.image(759, 413, 'bt_glow').setTint(C.teal).setScale(2.6, 1.6).setAlpha(0)
       .setBlendMode(Phaser.BlendModes.ADD).setDepth(D + 1);
@@ -406,9 +405,9 @@ export class BattleScene extends Phaser.Scene {
     g.fillStyle(hpPct > 0.35 ? BLUE : C.red, 1).fillRoundedRect(32, 194, Math.max(6, 258 * hpPct), 20, 5);
     g.fillStyle(0xffffff, 0.18).fillRect(36, 196, Math.max(0, 258 * hpPct - 8), 5);
     for (let i = 100; i < p.maxHp; i += 100) g.fillStyle(0x000000, 0.4).fillRect(32 + (258 * i) / p.maxHp, 194, 2, 20);
-    this.setT('hp', p.alive ? `${Math.ceil(p.hp)} / ${p.maxHp}` : 'RESPAWNING');
+    this.setT('hp', p.alive ? `${Math.ceil(p.hp)} / ${p.maxHp}` : 'COMING BACK');
     this.setT('gold', `${this.gold}`);
-    this.setT('skin', ladder.skinOwned ? 'Neon Haunter' : 'Default', ladder.skinOwned ? HEX.pink : HEX.white);
+    this.setT('skin', ladder.skinOwned ? 'Neon Haunter' : 'Normal', ladder.skinOwned ? HEX.pink : HEX.white);
 
     // Special radial
     const cx = 90, cy = 422, R = 44;
@@ -491,7 +490,7 @@ export class BattleScene extends Phaser.Scene {
     }
     if (!p.alive) {
       const left = Math.ceil((this.respawnAt - this.elapsed) / 1000);
-      this.respawnText.setVisible(true).setText(`RESPAWN IN ${Math.max(0, left)}`);
+      this.respawnText.setVisible(true).setText(`BACK IN ${Math.max(0, left)}`);
       if (this.elapsed >= this.respawnAt) this.respawnPlayer();
       return;
     }
@@ -624,7 +623,7 @@ export class BattleScene extends Phaser.Scene {
         this.tweens.add({ targets: e.sprite, alpha: 1, duration: 300 });
         burst(this, e.x, e.y - 20, RED, 16, 150);
         this.enemyState = 'push';
-        if (this.kills === 0 && this.deaths === 0) this.coach('enemy', 'The enemy hero has joined. Trade hits, but watch your HP. Your base heals you.');
+        if (this.kills === 0 && this.deaths === 0) this.coach('enemy', 'The enemy hero is here. Fight them, but watch your health. Go back to your base to heal.');
       }
       return;
     }
@@ -633,8 +632,8 @@ export class BattleScene extends Phaser.Scene {
 
     if (this.enemyState === 'push' && pct < 0.3) {
       this.enemyState = 'retreat';
-      floatText(this, e.x, e.y - 70, 'RETREATING', RED_HEX, 13);
-      this.coach('retreat', 'Their hero is low and running home. Push the tower while it is gone.');
+      floatText(this, e.x, e.y - 70, 'RUNNING HOME', RED_HEX, 13);
+      this.coach('retreat', 'Their hero is hurt and running home. Attack their tower while they are away.');
     }
     if (this.enemyState === 'retreat') {
       this.moveToward(e, LANE_CX, 24, dt);
@@ -793,8 +792,8 @@ export class BattleScene extends Phaser.Scene {
       tower.atkT = Math.min(tower.atkT, 250);
       if (attacker === this.player) {
         audio.sfx('alert');
-        floatText(this, attacker.x, attacker.y - 76, 'TOWER AGGRO', RED_HEX, 15);
-        this.coach('aggro', 'Tower aggro! You hit their hero inside its tower range, so the tower now shoots you. Step back out of the red ring.', true);
+        floatText(this, attacker.x, attacker.y - 76, 'TOWER IS SHOOTING YOU', RED_HEX, 15);
+        this.coach('aggro', 'The tower is shooting you! You hit their hero inside the red ring. Step back out of the ring.', true);
       }
     }
   }
@@ -891,7 +890,7 @@ export class BattleScene extends Phaser.Scene {
         this.respawnAt = this.elapsed + PLAYER_RESPAWN;
         this.specialWind = 0;
         audio.sfx('lose');
-        this.coach('death', 'You fell. Heroes respawn at base after a short timer. Stay near your minions so towers shoot them first.', true);
+        this.coach('death', 'You were knocked out. You will come back at your base soon. Stay near your minions. Towers shoot minions first.', true);
       } else {
         this.enemyTag.setVisible(false);
         this.enemyRespawnAt = this.elapsed + ENEMY_RESPAWN;
@@ -899,7 +898,7 @@ export class BattleScene extends Phaser.Scene {
         const g = src === this.player ? 150 : 60;
         if (src === this.player) this.kills++;
         this.addGold(g, t.x, t.y);
-        floatText(this, t.x, t.y - 64, src === this.player ? 'HERO DOWN' : 'ASSIST', HEX.cyan, 18);
+        floatText(this, t.x, t.y - 64, src === this.player ? 'YOU BEAT THEIR HERO' : 'THEIR HERO FELL', HEX.cyan, 18);
       }
       return;
     }
@@ -911,7 +910,7 @@ export class BattleScene extends Phaser.Scene {
       this.lastHits++;
       audio.sfx('coin');
       this.addGold(t.kind === 'melee' ? 24 : 30, t.x, t.y);
-      if (this.lastHits === 1) this.coach('lh', 'Last hit! Gold only goes to whoever lands the killing blow. Watch for low HP bars.');
+      if (this.lastHits === 1) this.coach('lh', 'Nice, a final hit! Only the hero who lands the final hit gets the gold. A health bar turns gold when one hit will finish it.');
     }
     this.units = this.units.filter(u => u !== t);
   }
@@ -1063,20 +1062,20 @@ export class BattleScene extends Phaser.Scene {
 
   private checkTips(): void {
     const p = this.player;
-    if (this.elapsed > 14000) this.coach('keys', 'Hold SPACE to keep swinging. Press J for a slam that hits everything around you.');
+    if (this.elapsed > 14000) this.coach('keys', 'Hold SPACE to keep attacking. Press J to slam everyone around you.');
     if (p.alive && this.redTower.alive) {
       const inRed = Phaser.Math.Distance.Between(p.x, p.y, this.redTower.x, this.redTower.y) <= TOWER_RANGE + 20;
       if (inRed) {
         if (this.enemy.alive && Phaser.Math.Distance.Between(p.x, p.y, this.enemy.x, this.enemy.y) < 140) {
-          this.coach('rule', 'Tower rule: if you hit their hero while inside the red ring, the tower switches to you.');
+          this.coach('rule', 'Be careful. If you hit their hero inside the red ring, the tower will start shooting you.');
         }
         const shield = this.units.some(u => u.alive && u.team === 'blue' && u.kind !== 'hero' &&
           Phaser.Math.Distance.Between(u.x, u.y, this.redTower.x, this.redTower.y) < TOWER_RANGE);
-        if (!shield) this.coach('tank', 'The red tower shoots heroes when none of your minions are in its ring. Let your minions walk in first.');
+        if (!shield) this.coach('tank', 'The red tower shoots heroes when none of your minions are in its ring. Let your minions go in first.');
       }
     }
-    if (this.redTower.hp < TOWER_HP * 0.5) this.coach('redhalf', 'Their tower is at half HP. Keep pushing with your minions in front.');
-    if (this.blueTower.hp < TOWER_HP * 0.5) this.coach('bluehalf', 'Your tower is at half HP. Go back and clear the red minions.');
+    if (this.redTower.hp < TOWER_HP * 0.5) this.coach('redhalf', 'Their tower is at half health. Keep going, and keep your minions in front.');
+    if (this.blueTower.hp < TOWER_HP * 0.5) this.coach('bluehalf', 'Your tower is at half health. Go back and stop the red minions.');
   }
 
   /* ------------------------------------------------------------------ */
@@ -1105,13 +1104,13 @@ export class BattleScene extends Phaser.Scene {
       dismissable: false,
       body: `
         <div style="display:flex;gap:22px;align-items:center">
-          ${img(before, 'DEFAULT', '#5cb8ff')}
+          ${img(before, 'NORMAL', '#5cb8ff')}
           ${before ? '<div style="font-size:26px;color:var(--muted)">→</div>' : ''}
           ${img(after, 'NEON HAUNTER', '#ff4fd8')}
           <div style="flex:1">
-            <p>A brand new look for your hero: gold armour, pink hair, and a neon trail.</p>
-            <p><strong>Cosmetic. RMB ${SKIN_PRICE}.</strong></p>
-            <p style="font-size:14px;color:var(--muted)">Match gold can't buy skins. Real money only.</p>
+            <p>A skin is a new look for your hero. This one has gold armour and pink hair, and you leave a neon trail.</p>
+            <p><strong>For looks only. RMB ${SKIN_PRICE}.</strong></p>
+            <p style="font-size:14px;color:var(--muted)">You can't buy skins with gold from the match. You pay with real money.</p>
           </div>
         </div>`,
       actions: [
@@ -1135,7 +1134,7 @@ export class BattleScene extends Phaser.Scene {
       burst(this, p.x, p.y - 20, C.gold, 16, 120);
       floatText(this, p.x, p.y - 84, 'NEW SKIN', HEX.pink, 16);
     });
-    this.coach('skin', 'Skin equipped. Looks good! Purely cosmetic, says the shop.');
+    this.coach('skin', 'Your new skin is on. It looks great! The shop says it only changes how you look.');
   }
 
   /* ------------------------------------------------------------------ */
@@ -1149,10 +1148,10 @@ export class BattleScene extends Phaser.Scene {
     showModal({
       kicker: 'PAUSED',
       title: 'Battle Arena',
-      body: '<p>The match is paused. The other team is waiting.</p>',
+      body: '<p>The game is paused. The other team is waiting for you.</p>',
       actions: [
-        { label: 'Quit to museum', kind: 'ghost', key: 'Q', onClick: () => { this.quitting = true; closeModal(); this.scene.start('Arcade', { from: 'battle' }); } },
-        { label: 'Resume', key: 'Enter', onClick: () => closeModal() },
+        { label: 'Back to the museum', kind: 'ghost', key: 'Q', onClick: () => { this.quitting = true; closeModal(); this.scene.start('Arcade', { from: 'battle' }); } },
+        { label: 'Keep playing', key: 'Enter', onClick: () => closeModal() },
       ],
       onClose: () => {
         if (this.quitting) return;
@@ -1184,8 +1183,8 @@ export class BattleScene extends Phaser.Scene {
       this.tweens.add({ targets: part, alpha: 0, y: '+=18', duration: 900, ease: 'Cubic.in' });
     }
 
-    const banner = neonText(this, LANE_CX, 220, won ? 'VICTORY' : 'DEFEAT', {
-      size: 62, color: won ? HEX.teal : RED_HEX, blur: 22,
+    const banner = neonText(this, LANE_CX, 220, won ? 'YOU WIN' : 'YOU LOSE', {
+      size: 50, color: won ? HEX.teal : RED_HEX, blur: 22,
     }).setDepth(3000).setScale(2.4).setAlpha(0);
     this.tweens.add({ targets: banner, scale: 1, alpha: 1, duration: 420, ease: 'Back.out' });
 
@@ -1224,7 +1223,7 @@ export class BattleScene extends Phaser.Scene {
         onComplete: () => {
           audio.sfx('coin');
           burst(this, st.x, st.y, C.gold, 18, 150);
-          if (!sameTier) { title.setText(`PROMOTED TO ${after.name.toUpperCase()}`); }
+          if (!sameTier) { title.setText(`UP TO ${after.name.toUpperCase()}`); }
         },
       });
       note.setText('+1 STAR');
@@ -1241,7 +1240,7 @@ export class BattleScene extends Phaser.Scene {
       } else if (ladder.total !== this.starsBefore) {
         this.time.delayedCall(400, () => {
           audio.sfx('error');
-          title.setText(`DEMOTED TO ${after.name.toUpperCase()}`);
+          title.setText(`DOWN TO ${after.name.toUpperCase()}`);
           g.clear();
           this.drawStars(g, sx, sy, after.stars, 14, gap);
         });
@@ -1255,39 +1254,43 @@ export class BattleScene extends Phaser.Scene {
     const secs = Math.floor(this.elapsed / 1000);
     const time = `${Math.floor(secs / 60)}:${(secs % 60).toString().padStart(2, '0')}`;
     const after = tierOf(ladder.total);
-    const skinVal = { bought: `RMB ${SKIN_PRICE}`, owned: 'OWNED', skipped: 'SKIPPED', none: 'NOT OFFERED' }[this.skinChoice];
+    const skinVal = { bought: `RMB ${SKIN_PRICE}`, owned: 'ALREADY HAD IT', skipped: 'DID NOT BUY', none: 'NOT SHOWN' }[this.skinChoice];
     const hasSkin = ladder.skinOwned;
     const extra = Math.max(1, Math.round(this.attacks * (1 - SKIN_REC / BASE_REC)));
 
     let felt = won
-      ? `You took the tower in ${time} with ${this.lastHits} last hits. `
-      : `Your tower fell after ${time}. `;
-    felt += hasSkin
-      ? `The RMB ${SKIN_PRICE} skin was sold as a new look. It also made every attack ${SKIN_PCT} percent faster, which gave you about ${extra} extra hits this match. `
-      : `You skipped the RMB ${SKIN_PRICE} skin. The shop called it cosmetic, but it makes every attack ${SKIN_PCT} percent faster. `;
-    felt += won
-      ? `You won a star: ${after.name}, ${after.stars} of ${STARS_PER_TIER}.`
-      : `You lost a star. It is now ${clockText(ladder.matches)}. One more match would win it back.`;
+      ? `You broke their tower in ${time} and won a star. `
+      : `Your tower fell after ${time}, and you lost a star. `;
+    if (won) {
+      felt += hasSkin
+        ? `The RMB ${SKIN_PRICE} skin was sold as a new look, but it also made your attacks ${SKIN_PCT} percent faster. That gave you about ${extra} extra hits this match.`
+        : `You did not buy the RMB ${SKIN_PRICE} skin. The shop said it only changes the look, but it makes attacks ${SKIN_PCT} percent faster.`;
+    } else {
+      felt += hasSkin
+        ? `Your RMB ${SKIN_PRICE} skin made your attacks ${SKIN_PCT} percent faster, even though it was sold as a new look. `
+        : `You skipped the RMB ${SKIN_PRICE} skin, which makes attacks ${SKIN_PCT} percent faster. `;
+      felt += `It is now ${clockText(ladder.matches)}, and one more match could win it back.`;
+    }
 
     const finding = won
       ? {
-        quote: QUOTE_SKIN,
+        quote: answer('alex-2').a,
         who: 'ALEX · HONOR OF KINGS PLAYER',
-        point: `<b>A paid edge, labelled cosmetic.</b> The advantage is small, hidden, and sold for real money. At Jiliehuo, Chen Wei's arcade, the rule is the opposite: you can't buy an advantage there.`,
+        point: `<b>Some skins sold as looks also help you win.</b> The help is small and hidden, and it costs real money. At Street Jiliehuo, the arcade where Chen Wei plays, you can't pay to get ahead.`,
       }
       : {
-        quote: QUOTE_LADDER,
+        quote: answer('alex-3').a,
         who: 'ALEX · HONOR OF KINGS PLAYER',
-        point: `<b>Losing is built to feel fixable.</b> Matchmaking keeps wins and losses near even, so a lost star always seems one match away from coming back. That pull keeps players logged in.`,
+        point: `<b>The game makes a loss feel easy to fix.</b> It matches you so you win about half the time. So a lost star always feels one game away, and players keep going late into the night.`,
       };
 
     showDebrief({
       outcome: won ? 'win' : 'lose',
-      kicker: `BATTLE ARENA · ${won ? 'VICTORY' : 'DEFEAT'}`,
-      title: won ? 'Tower down!' : 'Your tower fell',
+      kicker: `BATTLE ARENA · ${won ? 'YOU WIN' : 'YOU LOSE'}`,
+      title: won ? 'You broke their tower!' : 'Your tower fell',
       stats: [
         { label: 'MATCH TIME', value: time },
-        { label: 'LAST HITS', value: `${this.lastHits}` },
+        { label: 'FINAL HITS', value: `${this.lastHits}` },
         { label: 'GOLD EARNED', value: `${this.goldEarned}` },
         { label: 'DEATHS', value: `${this.deaths}` },
         { label: 'SKIN', value: skinVal },

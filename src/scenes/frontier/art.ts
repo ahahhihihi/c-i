@@ -282,7 +282,7 @@ export function drawMap(scene: Phaser.Scene): { torches: Phaser.GameObjects.Imag
   };
   sign(178, 178, 'FOREST');
   sign(260, 292, 'FIELDS');
-  sign(770, 86, 'QUARRY');
+  sign(770, 86, 'STONE PIT');
   sign(800, 360, 'RAIDER ROAD');
 
   return { torches, fire };

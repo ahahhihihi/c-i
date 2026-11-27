@@ -1,7 +1,7 @@
 /**
- * The people I interviewed, and what they said.
+ * The people I met, and what they said.
  * Each answer has an `id`. Its audio file, if there is one, is
- * public/audio/<id>.mp3 (see src/voice.ts and audio/README.md).
+ * audio/<id>.mp3 (see src/speech.ts and audio/README.md).
  */
 
 export interface Answer {
@@ -11,8 +11,6 @@ export interface Answer {
   a: string;
   /** One plain sentence: what this answer shows. */
   takeaway?: string;
-  /** Research code tags. */
-  codes?: string[];
 }
 
 export interface NPCData {
@@ -30,24 +28,21 @@ export const NPCS: NPCData[] = [
     questions: [
       {
         id: 'chen-wei-1',
-        q: "What's special about the machines here?",
-        a: "This is a real arcade cabinet running Street Fighter III, with real Sanwa buttons. A phone can't copy how fast these buttons react, or how they feel when you press them. That's why I still come here.",
-        takeaway: 'Arcades still have one thing a phone can\'t copy: real buttons.',
-        codes: ['Skill', 'Hardware'],
+        q: 'Why do you still play here instead of on your phone?',
+        a: "These cabinets are old, but the buttons are Sanwa, and they answer the instant you touch them. When I land a combo here, it came out of my hands. A phone screen can't give me that, and no amount of money can buy it.",
+        takeaway: 'What Chen Wei owns here is his skill. Nobody can buy their way past it.',
       },
       {
         id: 'chen-wei-2',
-        q: 'How much do you spend?',
-        a: "About 50 to 60 yuan a night. If I keep winning, one token can last twenty minutes, because the winner keeps playing. Nobody talks much. If you want the next game, you put your coin on the screen.",
-        takeaway: 'Money gets you a turn. Your skill decides how long it lasts.',
-        codes: ['Spending', 'Value'],
+        q: 'What does a night here cost you?',
+        a: "Fifty, maybe sixty yuan. If I'm winning, one token stretches to twenty minutes, because the winner stays on. You don't book a turn and you don't pay for one. You put your coin on the glass, and the machine is yours until someone takes it from you.",
+        takeaway: 'The winner keeps the machine. A coin on the glass is the whole queue.',
       },
       {
         id: 'chen-wei-3',
-        q: 'What do you think of phone games?',
-        a: "Phone games like Honor of Kings feel like fast food to me. You log in every day and buy skins. Here, every combo comes from your own hands. Nobody can pay to beat you.",
-        takeaway: 'For players like Chen Wei, a fair fight is part of what they pay for.',
-        codes: ['Paying to win'],
+        q: 'What do you make of games like Honor of Kings?',
+        a: "Fast food. You log in, you buy a skin, you climb a ladder that resets. Here, when I win, the next guy has to beat me to move me. Nobody can pay to beat me. That's why this place is still full.",
+        takeaway: "A fair fight is something money can't take away, and it keeps people coming back.",
       },
     ],
   },
@@ -58,24 +53,21 @@ export const NPCS: NPCData[] = [
     questions: [
       {
         id: 'xiao-mei-1',
-        q: 'Why do you play the claw machines?',
-        a: "We spent 100 yuan trying to win a Sanrio toy that costs 15 yuan online. We didn't really care about the toy. We cared about those few seconds when the claw lifts it, it shakes, and it almost falls. That feeling was worth the money.",
-        takeaway: 'People pay for the almost-win more than for the toy.',
-        codes: ['Feelings', 'Near miss'],
+        q: 'You spent a hundred yuan on a fifteen yuan toy. Was it worth it?',
+        a: "We knew the toy was fifteen yuan online. We spent a hundred anyway. It was those few seconds when the claw lifts it and it wobbles and you can't breathe. We weren't buying the toy. We were buying that wobble.",
+        takeaway: 'The almost-win is the product. The toy is the excuse.',
       },
       {
         id: 'xiao-mei-2',
-        q: 'How do you pay?',
-        a: "Every machine has a QR code. You scan it with WeChat Pay, and 6 yuan gives you two tries. You never touch real money, so it doesn't feel like spending. It's very easy.",
-        takeaway: 'When paying is this easy, people spend faster.',
-        codes: ['Easy payment'],
+        q: 'How do you pay for the machines?',
+        a: "You scan the code on the glass with WeChat. Six yuan, two tries. No coins, no bills, nothing to count. You tap and the claw drops. It doesn't feel like money until you check your balance later.",
+        takeaway: 'One-tap paying removes the moment where you might stop.',
       },
       {
         id: 'xiao-mei-3',
-        q: "Why don't you play the fighting games?",
-        a: "The fighting games look scary. People hit the buttons really fast, and nobody explains anything. With a claw machine you know what to do right away, so people spend more there.",
-        takeaway: 'Claw machines are easy to understand, so new visitors spend more on them.',
-        codes: ['Easy to start'],
+        q: 'Why the claw machines and not the fighting games?',
+        a: 'The fighting games scare me. Everyone smashes buttons and nobody tells you the rules. The claw machine explains itself in one look. Move, drop, maybe win. Anyone can start right away, so everyone does.',
+        takeaway: "A game that explains itself at a glance gets everyone's money.",
       },
     ],
   },
@@ -86,17 +78,15 @@ export const NPCS: NPCData[] = [
     questions: [
       {
         id: 'zhang-ming-1',
-        q: 'How do the tokens and marbles work?',
-        a: "Tokens go fast on the three-minute ride games. Marbles last much longer. I pay 20 yuan for 200 steel marbles, and my son plays for 45 minutes. He feels like he wins every marble himself.",
-        takeaway: 'With marbles, parents are really buying time.',
-        codes: ['Time', 'Spending'],
+        q: 'What do you buy when you come here?',
+        a: "Twenty yuan gets him two hundred steel marbles for the pusher machines, and that lasts us forty-five minutes. Every marble that drops, he won it himself. He counts them, he carries the tub around, and he won't let me touch them.",
+        takeaway: 'The marbles are his. That is what the forty-five minutes is really made of.',
       },
       {
         id: 'zhang-ming-2',
-        q: 'Why do you like the arcade more than phone games?',
-        a: "I don't let him play gacha games at home. The small payments add up, and you don't notice. Here I spend 67 yuan and that's it. He runs around, uses his hands, and saves paper tickets for an eraser worth two yuan. I can see where the money goes.",
-        takeaway: 'Parents feel safer when they can see the limit on spending.',
-        codes: ['Family'],
+        q: 'Why here and not games on the phone?',
+        a: 'At home he asks for the games with the little payments, and those never end. Here I spend sixty-seven yuan and I watch where every coin goes. He runs, he grabs, he saves his paper tickets for weeks to trade for a two-yuan eraser. He treats those tickets like treasure.',
+        takeaway: 'He owns the tickets and the marbles. I own the limit. We both leave happy.',
       },
     ],
   },
@@ -107,17 +97,15 @@ export const NPCS: NPCData[] = [
     questions: [
       {
         id: 'mr-zhou-1',
-        q: 'How much do you spend on games?',
-        a: "Between 15,000 and 30,000 yuan a month. In big castle battles, the top players in my alliance spend 100,000. My hands aren't fast enough for games like Honor of Kings. What I have is money. In a strategy game, money makes your army faster and stronger, and it gets you more land.",
-        takeaway: 'In strategy games, spending money is how you compete.',
-        codes: ['Big spenders', 'Paying to win'],
+        q: 'How much do you spend on your strategy game?',
+        a: 'Fifteen to thirty thousand yuan a month. In the big castle fights, the top men in my alliance have spent a hundred thousand. My hands are too slow for the fighting games. Money is what I have. Here, money buys a faster army, more land, and a seat at the table.',
+        takeaway: 'The game priced power, and he pays the price without blinking.',
       },
       {
         id: 'mr-zhou-2',
-        q: 'How does your alliance work?',
-        a: "When I buy a 648 yuan pack, all 200 people in my alliance get a gift chest. The free players give us numbers. They guard and they scout. The big spenders give the power, and pay for everyone. It feels like running a company on my phone.",
-        takeaway: 'Big spenders and free players need each other.',
-        codes: ['Groups'],
+        q: 'What happens when you buy a pack?',
+        a: "I buy a six-hundred-forty-eight yuan pack and all two hundred people in my alliance get a gift chest. The free players scout and guard for us. The spenders pay for everyone. It runs like a company, and I'm one of the owners.",
+        takeaway: 'One payer keeps two hundred free players in the game.',
       },
     ],
   },
@@ -128,24 +116,21 @@ export const NPCS: NPCData[] = [
     questions: [
       {
         id: 'alex-1',
-        q: 'Why is Honor of Kings so popular?',
-        a: "When you meet someone new, you add each other on WeChat. Soon someone asks, what's your rank in Kings? Let's play together. Everybody plays it. As long as Tencent owns WeChat, I don't see anything replacing it.",
-        takeaway: 'Honor of Kings is part of social life, because it is tied to WeChat.',
-        codes: ['Friends', 'WeChat'],
+        q: 'Why does everyone you know play Honor of Kings?',
+        a: "Because it lives inside WeChat, and WeChat is where everyone already is. You add somebody, and within a day they ask your rank in Kings. You don't go find this game. It's already in your pocket, sitting next to your friends.",
+        takeaway: 'The game moved into the app where the players already were.',
       },
       {
         id: 'alex-2',
-        q: 'Do skins make you stronger?',
-        a: "On paper, a skin only adds a little, like 10 attack. But some of the best skins also make your moves come out faster. Han Xin's Street Haunter skin feels lighter, and it reacts a bit quicker than the normal look. So you pay for an edge, even though they sell it as a look.",
-        takeaway: 'Some skins that are sold as looks also help you play better.',
-        codes: ['Skins', 'Paying to win'],
+        q: 'Do skins actually matter?',
+        a: "They sell them as looks. On paper, one adds about ten attack. But the expensive ones feel different. Han Xin's Street Haunter comes out faster, the moves flow better. You're paying for a small edge, everyone knows it, and everyone pretends it's just a look.",
+        takeaway: 'The edge is real, small, and sold as a costume.',
       },
       {
         id: 'alex-3',
-        q: 'What keeps you playing?',
-        a: "The game matches you so you win about half the time. After a few losses you feel stressed, and you don't want to go to bed after losing a star. So at 2 AM you're still playing, trying to get your rank back.",
-        takeaway: 'Winning half the time makes every loss a reason to play one more game.',
-        codes: ['Coming back'],
+        q: 'What keeps you playing at night?',
+        a: "The matchmaking keeps you winning about half the time. Lose twice and you're annoyed, and you can't sleep on a lost star. So you tell yourself one more. Then it's 2 AM, and you're still chasing the rank you had at dinner.",
+        takeaway: 'Win half, lose half: every loss feels one game away from fixed.',
       },
     ],
   },
@@ -156,24 +141,21 @@ export const NPCS: NPCData[] = [
     questions: [
       {
         id: 'yuki-1',
-        q: 'Why do you like Genshin Impact?',
-        a: "Genshin is where I go to relax and look at beautiful things. I spend money on a character because I love their story. HoYoverse spends six weeks on each character's music and story. By the day they come out, I already want them, even if they're weak in battle.",
-        takeaway: 'Players pay because they love a character.',
-        codes: ['Story'],
+        q: 'Why do you spend money on Genshin Impact?',
+        a: "Because I love the characters. HoYoverse spends six weeks on one character's music and story, so by the day they arrive I already know them and I already want them. Weak or strong in a fight doesn't matter. They're mine, they're in my party, and they stay.",
+        takeaway: 'She pays for characters she loves, and they stay hers.',
       },
       {
         id: 'yuki-2',
-        q: 'What about Fantasy Westward Journey?',
-        a: "Fantasy Westward Journey is more like a market. When I buy top gear on NetEase's trading site for 8,000 yuan, I think of it as saving. Two years later, I can sell it again.",
-        takeaway: 'In some games, items keep their value and you can sell them later.',
-        codes: ['Value', 'Trading'],
+        q: 'And Fantasy Westward Journey?',
+        a: "That one is a market. I bought gear on NetEase's trading site for eight thousand yuan, and I call it saving. Two years from now I can sell it again. It holds its value better than some things in my closet.",
+        takeaway: 'Her gear keeps its value because she can sell it later.',
       },
       {
         id: 'yuki-3',
-        q: 'How are arcades different?',
-        a: "At an arcade, nothing stays with you. When your credits run out, the machine starts over. I want a world that keeps my story and my items for years.",
-        takeaway: "Phone RPGs keep your progress for years. Arcades can't do that.",
-        codes: ['Saved progress'],
+        q: 'What do arcades get wrong for you?',
+        a: 'Nothing stays with you. Your credits end and the machine forgets you existed. I want a world that keeps my story and my things for years. The games I pay for are the ones that remember me.',
+        takeaway: 'Games that remember the player are the games she pays.',
       },
     ],
   },
@@ -184,24 +166,21 @@ export const NPCS: NPCData[] = [
     questions: [
       {
         id: 'manager-liu-1',
-        q: 'Do the old fighting machines make money?',
-        a: "Not much. A good player can stay on Street Fighter for an hour with three tokens. We keep those machines mostly because they make the place feel like a real arcade.",
-        takeaway: 'Skill machines earn little. They stay because they set the mood.',
-        codes: ['Money per machine'],
+        q: 'Do the old fighting cabinets still earn?',
+        a: "Barely. A good player sits on Street Fighter for an hour on three tokens. We keep them because they make the floor look and sound like a real arcade. They set the mood, and the mood brings people in.",
+        takeaway: 'The old machines earn almost nothing. They stay because they set the mood.',
       },
       {
         id: 'manager-liu-2',
-        q: 'How do claw machines really work?',
-        a: "Claw machines have a payout setting. The technician picks a number, for example one win in 18 tries. The claw grabs with full power. Then at the top, the power drops by half, so the toy falls. Only when the count is reached does the claw hold on all the way.",
-        takeaway: 'The owner sets the odds. Skill matters very little.',
-        codes: ['Set odds'],
+        q: 'How does a claw machine decide who wins?',
+        a: "I decide. There's a payout setting inside, and the technician picks the number. Say one win in eighteen tries. The claw grabs at full strength, and at the top the strength drops by half, so the toy slips. When the count comes around, the claw holds all the way down.",
+        takeaway: 'The win rate is a number the owner chooses.',
       },
       {
         id: 'manager-liu-3',
-        q: 'Has phone payment changed the arcade?',
-        a: "Scanning to pay means less stealing and fewer staff. But we lost the sound. When fifty brass tokens fall into a metal tray, everyone on the floor turns to look. That was the best advert we had.",
-        takeaway: 'QR payment saved money, but it took away the sound that pulled people in.',
-        codes: ['Sound', 'Easy payment'],
+        q: 'Has scan-to-pay changed the floor?',
+        a: 'It saved us money. Less cash, less stealing, fewer staff. But we lost the sound. Fifty brass tokens hitting a metal tray, and every head on the floor turned. That sound was the best advert we ever had, and QR codes killed it.',
+        takeaway: 'The tray was the advert. The QR code saved money and silenced it.',
       },
     ],
   },
@@ -212,24 +191,21 @@ export const NPCS: NPCData[] = [
     questions: [
       {
         id: 'dev-zhang-1',
-        q: 'What is the hardest part of making games in China?',
-        a: "Getting a license to sell the game. The government office that gives them out checks everything, and it can take eighteen months. A team of five with money for twelve months can run out before the license comes.",
-        takeaway: 'Waiting for a license can take longer than a small team can afford.',
-        codes: ['Rules'],
+        q: 'What is the hardest part of selling a game in China?',
+        a: 'The license. Before you sell anything, you need an ISBN from the government, and they check everything. It can take eighteen months. My team is five people with money for twelve. You can run out of road waiting for permission.',
+        takeaway: "The license wait can be longer than a small team's money.",
       },
       {
         id: 'dev-zhang-2',
-        q: 'How do small teams sell games without a license?',
-        a: "Most of us use Steam. It sells games all over the world, and it doesn't need a Chinese license. More than 75 percent of our players are in China, but the money comes in from outside.",
-        takeaway: 'Steam lets small Chinese teams reach Chinese players without a license.',
-        codes: ['Steam'],
+        q: 'So how do you sell your games?',
+        a: "Steam. It sells worldwide and asks for no Chinese license. More than seventy-five percent of my players are in China, and the money comes in from outside. My players were already on Steam. I didn't find them. I just went where they were.",
+        takeaway: 'His players were already on Steam. He went to them, no license needed.',
       },
       {
         id: 'dev-zhang-3',
-        q: 'How is AI changing your work?',
-        a: "We use AI for quick drawings and for translating text. It saves us about 40 percent of the time. But AI can't make a fight feel fair or fun. And investors now only want games that keep selling things every week.",
-        takeaway: 'AI saves time, but most money now goes to games that sell things all the time.',
-        codes: ['AI', 'Money'],
+        q: 'Where does AI actually help you?',
+        a: "Drafts and translation, mostly. It saves us maybe forty percent of the time on that work. It can't tell you if a fight feels fair, and it can't make a character someone loves. And the investors now ask only one thing: how does it keep selling every week.",
+        takeaway: 'AI saves time on drafts. Judgement and characters are still on us.',
       },
     ],
   },

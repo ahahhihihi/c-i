@@ -24,8 +24,8 @@ export const INTRO: GameIntro = {
   number: '03',
   genre: 'SLG · STRATEGY',
   title: 'Frontier',
-  realWorld: 'Based on Rise of Kingdoms and other phone strategy games where players form teams',
-  pitch: 'Build a small town and keep it safe from three raids. Every timer has a button that lets you pay to skip the wait.',
+  realWorld: 'Based on Rise of Kingdoms and the strategy games where the price of power holds',
+  pitch: 'Build a town and keep it safe through three raids. Every timer has a pink button that skips the wait for a price, and nothing will ever ask if you are sure.',
   controls: [['Mouse', 'Give jobs, build and buy'], ['+ / −', 'Move a worker to a job'], ['Esc', 'Pause']],
   goal: 'Keep your town safe through 3 raids. Build walls and towers, and put workers on guard. Make sure everyone has food.',
   accent: 'cyan',
@@ -981,28 +981,28 @@ export class FrontierScene extends Phaser.Scene {
       felt = `You spent ¥${spent} in ${this.purchases} tap${this.purchases > 1 ? 's' : ''}`
         + (skipped > 0 ? ` and skipped ${skipped} seconds of waiting.` : '.')
         + (this.allyBought ? ` The alliance pack alone was ¥${ALLY_PRICE}.` : '')
-        + ' Nothing asked "Are you sure?", so the wait was gone before you thought about the cost.';
+        + ' Nothing asked "are you sure?", so the wait was gone before you felt the cost.';
     } else {
       felt = `You paid nothing and waited ${waited} seconds for buildings and workers. `
         + 'A pink price tag sat next to every timer the whole time.';
     }
 
     let finding: { quote: string; who: string; point: string };
-    const zhou = 'Mr. Zhou, strategy game player, spends ¥15,000 to ¥30,000 a month';
+    const zhou = 'MR. ZHOU · STRATEGY GAME PLAYER · SPENDS ¥15,000 TO ¥30,000 A MONTH';
     if (this.allyBought) {
       finding = {
         quote: answer('mr-zhou-2').a,
         who: zhou,
-        point: `Your ¥${spent} is ${Math.max(1, Math.round(spent / 150))}% of his cheapest month. When a big spender buys one pack, 200 free players get gifts and keep playing. Those players make his alliance big and strong.`,
+        point: `Your ¥${spent} is ${Math.max(1, Math.round(spent / 150))}% of his cheapest month. When he buys one pack, 200 free players get gifts and stay. The game named its price, and he keeps paying it.`,
       };
     } else if (this.purchases >= 3) {
       finding = {
         quote: answer('xiao-mei-2').a,
-        who: 'Xiao Mei, visitor at Fengyun Zaiqi arcade, Shanghai',
-        point: `Your ${this.purchases} one-tap payments added up to ¥${spent} in one short game. Strategy games make paying as easy as her QR code claw machines. Mr. Zhou spends ¥15,000 to ¥30,000 a month this way.`,
+        who: 'XIAO MEI · PLAYS THE CLAW MACHINES AT FENGYUN ZAIQI',
+        point: `Your ${this.purchases} one-tap payments added up to ¥${spent} in one short game. That is her QR code: paying so easy it doesn't feel like spending. Mr. Zhou spends ¥15,000 to ¥30,000 a month the same way, one pack at a time.`,
       };
     } else {
-      const why = 'Mr. Zhou says money makes your army faster in these games. The timers are made to feel slow, so paying to skip them feels worth it.';
+      const why = 'Mr. Zhou says money makes your army faster in these games. The timers are priced so that paying to skip them feels worth it.';
       finding = {
         quote: answer('mr-zhou-1').a,
         who: zhou,

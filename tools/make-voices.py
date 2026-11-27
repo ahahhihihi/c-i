@@ -25,7 +25,7 @@ VOICES = {
     'dev-zhang':   ('a', 'am_echo',    1.0),
 }
 # Spell some words the way they should sound
-SAY = {'Kings?': 'Kings.', '2 AM': 'two A M', 'HoYoverse': 'Hoyo-verse', 'NetEase': 'Net Ease', 'Sanwa': 'Sahn-wah'}
+SAY = {'Kings?': 'Kings.', '2 AM': 'two A M', 'HoYoverse': 'Hoyo-verse', 'NetEase': 'Net Ease', 'Sanwa': 'Sahn-wah', 'ISBN': 'I S B N', 'QR': 'Q R', 'AI': 'A I'}
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 lines = json.load(open(os.path.join(root, 'tools', 'lines.json')))

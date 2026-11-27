@@ -172,7 +172,7 @@ export class ArcadeScene extends Phaser.Scene {
       .setOrigin(0.5, 0).setDepth(5);
 
     ENTRANCE.teaser.forEach((t, i) => {
-      const x = cx - 150 + i * 150;
+      const x = cx - 210 + i * 180;
       neonText(this, x, 212, t.word, { size: 20, color: '#ffffff', glow: toHex(t.color), blur: 14 }).setDepth(5);
       label(this, x, 228, t.line, { size: 12, color: toHex(t.color), align: 'center', font: FONT.mono }).setOrigin(0.5, 0).setDepth(5);
     });
@@ -207,7 +207,7 @@ export class ArcadeScene extends Phaser.Scene {
       id: 'map', kind: 'exhibit', wing: 'entrance', x: mx, y: 330, px: mx, py: 128, verb: 'Look at', name: 'the map',
       color: C.gold, hit: new Phaser.Geom.Rectangle(560, 140, 170, 100),
       use: () => showExhibit({
-        kicker: '3 ARCADES · 8 PEOPLE', title: 'Where I did my research', accent: 'gold',
+        kicker: '3 ARCADES · 2 CITIES', title: 'Where I went', accent: 'gold',
         tabs: [
           { id: 'v-skill', label: 'Street Jiliehuo', content: VENUES.skill },
           { id: 'v-time', label: 'Castle in the Sky', content: VENUES.time },
@@ -228,7 +228,7 @@ export class ArcadeScene extends Phaser.Scene {
     const hex = toHex(w.color);
     label(this, cx, 34, `${w.tag}${w.pair ? '  ·  THE ARCADE AND ' + w.pair.toUpperCase() : ''}`, { font: FONT.mono, size: 12, color: hex, align: 'center' })
       .setOrigin(0.5, 0).setDepth(5).setLetterSpacing(2);
-    const word = neonText(this, cx, 72, w.word, { size: 44, color: '#ffffff', glow: hex, blur: 22 }).setDepth(5);
+    const word = neonText(this, cx, 72, w.word, { size: w.word.length > 14 ? 30 : 44, color: '#ffffff', glow: hex, blur: 22 }).setDepth(5);
     this.flicker(word, 0.4);
     label(this, cx, 100, w.headline, { size: 15, color: '#ece9ff', align: 'center', wrap: 600, bold: true })
       .setOrigin(0.5, 0).setDepth(5);
@@ -267,7 +267,7 @@ export class ArcadeScene extends Phaser.Scene {
         id: `venue-${key}`, kind: 'exhibit', wing: w.id, x: cx, y: 330, px: cx, py: 124, verb: 'Read about', name: w.venue.name,
         color: w.color, hit: new Phaser.Geom.Rectangle(fx, 138, fw, 115),
         use: () => showExhibit({
-          kicker: `${w.tag} · ${w.word} · A REAL ARCADE`, title: w.venue!.name, accent: w.accent,
+          kicker: `${w.tag} · A REAL ARCADE`, title: w.venue!.name, accent: w.accent,
           tabs: [{ id: `ven-${key}`, label: w.venue!.name, content: VENUES[key] }],
           onClose: () => this.markVisited(`venue-${key}`),
         }),
@@ -363,18 +363,18 @@ export class ArcadeScene extends Phaser.Scene {
     // Wing A monitor: can you buy a win? (frame 1430..1610, 140..232)
     {
       const cx = 1520;
-      label(this, cx, 150, 'CAN YOU BUY A WIN?', { font: FONT.display, size: 14, color: HEX.amber, align: 'center' }).setOrigin(0.5, 0).setDepth(4);
+      label(this, cx, 150, 'WHY DOES EVERYONE PLAY?', { font: FONT.display, size: 14, color: HEX.amber, align: 'center' }).setOrigin(0.5, 0).setDepth(4);
       const rowA = label(this, 1446, 178, 'ARCADE', { font: FONT.mono, size: 12, color: HEX.muted }).setDepth(4);
       const rowB = label(this, 1446, 202, 'PHONE', { font: FONT.mono, size: 12, color: HEX.muted }).setDepth(4);
-      const ansA = neonText(this, 1570, 186, 'NO', { size: 16, color: HEX.teal }).setDepth(4);
-      const ansB = neonText(this, 1570, 210, 'SORT OF', { size: 14, color: HEX.red }).setDepth(4);
+      const ansA = neonText(this, 1570, 186, 'THE CROWD', { size: 13, color: HEX.teal }).setDepth(4);
+      const ansB = neonText(this, 1570, 210, 'WECHAT', { size: 13, color: HEX.red }).setDepth(4);
       this.tweens.add({ targets: ansB, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
       void rowA; void rowB; void ansA;
       this.addStation({
-        id: 'buy-a-win', kind: 'exhibit', wing: 'skill', x: cx, y: 330, px: cx, py: 124, verb: 'Read', name: 'Can you buy a win?',
+        id: 'buy-a-win', kind: 'exhibit', wing: 'skill', x: cx, y: 330, px: cx, py: 124, verb: 'Read', name: 'Why everyone plays',
         color: C.amber, hit: new Phaser.Geom.Rectangle(1430, 140, 180, 110),
-        use: () => showExhibit({ kicker: 'WING A · SKILL · WHAT I FOUND', title: 'Can you buy a win?', accent: 'gold',
-          tabs: [{ id: 'baw', label: 'Compare', content: BUY_A_WIN }], onClose: () => this.markVisited('buy-a-win') }),
+        use: () => showExhibit({ kicker: 'LESSON 1 · WHAT I FOUND', title: 'Why does everyone play the same game?', accent: 'gold',
+          tabs: [{ id: 'baw', label: 'The pull', content: BUY_A_WIN }], onClose: () => this.markVisited('buy-a-win') }),
       });
     }
 
@@ -382,7 +382,7 @@ export class ArcadeScene extends Phaser.Scene {
     {
       const x = 2110;
       const img = this.add.image(x, WALL_LINE, 'hub_marbles').setOrigin(0.5, 1).setScale(1.0 / 3).setDepth(WALL_LINE);
-      neonText(this, x, WALL_LINE - 166, 'HOW LONG DOES ¥1 LAST?', { size: 13, color: '#ffffff', glow: HEX.violet, blur: 10 }).setDepth(WALL_LINE + 2);
+      neonText(this, x, WALL_LINE - 166, 'WHAT DO YOU GET TO KEEP?', { size: 13, color: '#ffffff', glow: HEX.violet, blur: 10 }).setDepth(WALL_LINE + 2);
       const counter = label(this, x + 31, WALL_LINE - 24, '45:00', { font: FONT.mono, size: 12, color: HEX.violet })
         .setOrigin(0.5).setDepth(WALL_LINE + 2);
       // Marbles trickle down the tiers forever
@@ -405,8 +405,8 @@ export class ArcadeScene extends Phaser.Scene {
             const m = this.add.circle(x - 40 + Math.random() * 80, WALL_LINE - 140, 2.8, 0xffffff).setDepth(WALL_LINE + 1);
             this.tweens.add({ targets: m, y: WALL_LINE - 40, x: m.x + (Math.random() * 20 - 10), duration: 700 + Math.random() * 600, delay: i * 30, ease: 'Bounce.out', onComplete: () => m.destroy() });
           }
-          this.time.delayedCall(650, () => showExhibit({ kicker: 'WING B · TIME · WHAT I FOUND', title: 'How long does one yuan last?', accent: 'violet',
-            tabs: [{ id: 'pom', label: 'Minutes per yuan', content: PRICE_OF_A_MINUTE }], onClose: () => this.markVisited('marbles') }));
+          this.time.delayedCall(650, () => showExhibit({ kicker: 'LESSON 3 · WHAT I FOUND', title: 'What do you get to keep?', accent: 'violet',
+            tabs: [{ id: 'pom', label: 'What stays', content: PRICE_OF_A_MINUTE }], onClose: () => this.markVisited('marbles') }));
         },
       });
     }
@@ -457,7 +457,7 @@ export class ArcadeScene extends Phaser.Scene {
             this.tweens.add({ targets: c, y: WALL_LINE - 78 + Math.random() * 6, x: c.x + Math.random() * 16 - 8, duration: 500, delay: i * 24, ease: 'Bounce.out',
               onComplete: () => this.tweens.add({ targets: c, alpha: 0, duration: 800, delay: 600, onComplete: () => c.destroy() }) });
           }
-          this.time.delayedCall(1500, () => showExhibit({ kicker: 'BACKSTAGE · RULES', title: 'Fifty tokens in a tray', accent: 'teal',
+          this.time.delayedCall(1500, () => showExhibit({ kicker: 'BACKSTAGE · THE RULES', title: 'Fifty tokens in a tray', accent: 'teal',
             tabs: [{ id: 'tt', label: 'Manager Liu', content: TOKEN_TRAY }], onClose: () => this.markVisited('tray') }));
         },
       });
@@ -488,7 +488,7 @@ export class ArcadeScene extends Phaser.Scene {
       this.addStation({
         id: 'license', kind: 'exhibit', wing: 'backstage', x: cx, y: 330, px: cx, py: 124, verb: 'Read', name: 'the license wall',
         color: C.teal, hit: new Phaser.Geom.Rectangle(3650, 140, 200, 110),
-        use: () => showExhibit({ kicker: 'BACKSTAGE · RULES · WHAT I FOUND', title: 'Waiting for a license', accent: 'teal',
+        use: () => showExhibit({ kicker: 'BACKSTAGE · THE DOOR', title: 'Waiting for a license', accent: 'teal',
           tabs: [{ id: 'lic', label: 'The license wait', content: LICENSE_WALL }], onClose: () => this.markVisited('license') }),
       });
     }
@@ -561,19 +561,19 @@ export class ArcadeScene extends Phaser.Scene {
   private buildExit(): void {
     // Conclusion wall text (frame 4010..4246, 132..236)
     const cx = 4133;
-    label(this, cx, 140, 'WHAT EACH PLACE SELLS', { font: FONT.display, size: 13, color: HEX.gold, align: 'center' }).setOrigin(0.5, 0).setDepth(4);
+    label(this, cx, 140, "WHAT I'D TAKE BACK", { font: FONT.display, size: 13, color: HEX.gold, align: 'center' }).setOrigin(0.5, 0).setDepth(4);
     const rows: [string, string, string][] = [
-      ['SKILL', 'a fair fight, and a paid edge', HEX.amber],
-      ['TIME', 'minutes and years', HEX.violet],
-      ['SPEED', 'no waiting', HEX.pink],
-      ['RULES', 'who decides', HEX.teal],
+      ['PLAYERS', 'go where the players are', HEX.amber],
+      ['PRICE', 'name your price, keep it', HEX.pink],
+      ['OWN IT', 'let them own something', HEX.violet],
+      ['THE DOOR', 'Steam needs no license', HEX.teal],
     ];
     rows.forEach(([w, line, col], i) => {
       neonText(this, 4056, 170 + i * 18, w, { size: 13, color: '#ffffff', glow: col, blur: 8 }).setDepth(4);
       label(this, 4090, 170 + i * 18, line, { size: 12.5, color: '#d8d4f0' }).setOrigin(0, 0.5).setDepth(4);
     });
     this.addStation({
-      id: 'conclusion', kind: 'exhibit', wing: 'exit', x: cx, y: 330, px: cx, py: 116, verb: 'Read', name: 'what I found',
+      id: 'conclusion', kind: 'exhibit', wing: 'exit', x: cx, y: 330, px: cx, py: 116, verb: 'Read', name: "what I'd take back",
       color: C.gold, hit: new Phaser.Geom.Rectangle(4002, 132, 262, 110),
       use: () => this.showConclusion(),
     });
@@ -600,7 +600,7 @@ export class ArcadeScene extends Phaser.Scene {
 
   private showConclusion(): void {
     showModal({
-      kicker: 'WHAT I FOUND', title: CONCLUSION.title, accent: 'gold', className: 'conclusion-modal',
+      kicker: "WHAT I'D TAKE BACK", title: CONCLUSION.title, accent: 'gold', className: 'conclusion-modal',
       body: `<div class="conclusion">${CONCLUSION.points.map(p => `
         <div class="c-row"><span class="c-word" style="--c:${p.color}">${p.word}</span><p>${p.text}</p></div>`).join('')}</div>`,
       actions: [{ label: 'Close', kind: 'ghost', key: 'Esc', onClick: closeModal }],
@@ -628,18 +628,18 @@ export class ArcadeScene extends Phaser.Scene {
     const perMinute = 15000 / (30 * 24 * 60);
     const mins = total / perMinute;
     const zhou = total > 0
-      ? `Mr. Zhou spends at least ¥15,000 a month. At that rate, he spends your ¥${total.toLocaleString()} in about ${mins < 90 ? `${Math.max(1, Math.round(mins))} minutes` : `${(mins / 60).toFixed(1)} hours`}.`
-      : 'Mr. Zhou spends at least ¥15,000 a month. That is about ¥21 every hour, day and night.';
+      ? `Mr. Zhou told me he spends at least ¥15,000 a month. At that rate, he burns through your ¥${total.toLocaleString()} in about ${mins < 90 ? `${Math.max(1, Math.round(mins))} minutes` : `${(mins / 60).toFixed(1)} hours`}.`
+      : 'Mr. Zhou told me he spends at least ¥15,000 a month. That is about ¥21 every hour, day and night.';
 
     showModal({
       kicker: 'EXIT · YOUR VISIT', title: '', accent: 'gold', className: 'receipt-modal',
       body: `
         <div class="receipt">
-          <div class="r-head">THREE SPACES ARCADE<small>SHANGHAI · NANJING · ${new Date().toLocaleDateString()}</small></div>
-          <div class="r-sec">WHAT YOU SPENT (PRETEND MONEY)</div>
+          <div class="r-head">LESSONS FROM CHINA<small>SHANGHAI · NANJING · ${new Date().toLocaleDateString()}</small></div>
+          <div class="r-sec">WHAT YOU SPENT (PLAY MONEY)</div>
           ${lines}
           <div class="r-total"><span>TOTAL</span><span>¥${total.toLocaleString()}</span></div>
-          <div class="r-sec">WHAT REAL PLAYERS TOLD ME THEY SPEND</div>
+          <div class="r-sec">WHAT THE PEOPLE I MET ACTUALLY SPEND</div>
           ${REAL_SPEND.map(r => `<div class="r-line"><span>${r.who}</span><span>${r.rmb}</span></div>`).join('')}
           <p class="r-note">${zhou}</p>
           <div class="r-sec">YOUR VISIT</div>
@@ -648,7 +648,7 @@ export class ArcadeScene extends Phaser.Scene {
           <div class="r-foot">THANK YOU FOR PLAYING</div>
         </div>`,
       actions: [
-        { label: 'What I found', kind: 'ghost', onClick: () => { closeModal(); this.showConclusion(); } },
+        { label: "What I'd take back", kind: 'ghost', onClick: () => { closeModal(); this.showConclusion(); } },
         { label: 'Close', key: 'Esc', onClick: closeModal },
       ],
       onClose: () => this.markVisited('receipt'),
@@ -657,9 +657,9 @@ export class ArcadeScene extends Phaser.Scene {
 
   private showGoodbye(): void {
     showModal({
-      kicker: 'THANK YOU FOR VISITING', title: 'Three spaces, one arcade', accent: 'teal',
+      kicker: 'THANK YOU FOR VISITING', title: 'Three lessons from China', accent: 'teal',
       body: `<p>${ENTRANCE.thesis}</p>
-        <p>All the quotes and numbers here come from my research. I visited Street Jiliehuo and Fengyun Zaiqi in Shanghai, and Castle in the Sky in Nanjing. I talked to players, arcade staff and a game maker.</p>`,
+        <p>Every quote and every number here comes from people I met and places I stood, in Shanghai and Nanjing.</p>`,
       actions: [
         { label: 'Your receipt', kind: 'ghost', onClick: () => { closeModal(); this.showReceipt(); } },
         { label: 'Back to the entrance', key: 'Enter', onClick: () => { closeModal(); this.teleport(200); } },
@@ -816,7 +816,7 @@ export class ArcadeScene extends Phaser.Scene {
     hud.innerHTML = `
       <div class="mm">
         ${WINGS.map(w => `<button class="mm-seg" data-x="${(w.x0 + w.x1) / 2}" style="flex:${w.x1 - w.x0};--c:${toHex(w.color)}">
-          <span>${w.word || w.tag}</span></button>`).join('')}
+          <span>${w.tag}</span></button>`).join('')}
         <div class="mm-dot"></div>
       </div>
       <div class="mm-stats"></div>
@@ -1038,7 +1038,7 @@ export class ArcadeScene extends Phaser.Scene {
     const wing = wingAt(this.player.x);
     if (wing !== this.currentWing) {
       this.currentWing = wing;
-      setLocation(wing.venue ? `${wing.tag} · ${wing.word} · ${wing.venue.name.toUpperCase()}` : wing.tag);
+      setLocation(wing.venue ? `${wing.tag} · ${wing.venue.name.toUpperCase()}` : wing.tag);
       if (wing.word && wing.id !== 'entrance') audio.sfx('whoosh');
       this.refreshGuide();
     }

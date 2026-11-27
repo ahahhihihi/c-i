@@ -145,7 +145,7 @@ export class ClawScene extends Phaser.Scene {
     // Draw above the paused hub, whatever order the scene list is in
     this.scene.bringToTop();
     fitToScreen(this);
-    setLocation('WING C · THE CLAW');
+    setLocation('LESSON 2 · THE CLAW');
     setHint('<kbd>A</kbd><kbd>D</kbd> Move <kbd>Space</kbd> Drop <kbd>T</kbd> Technician view <kbd>Esc</kbd> Leave');
     this.cameras.main.setBackgroundColor(C.night);
     cinematicCamera(this, { bloom: 0.9, vignette: 0.9 });
@@ -716,7 +716,7 @@ export class ClawScene extends Phaser.Scene {
       : '';
     const stat = (v: string, l: string) => `<div class="debrief-stat"><div class="v">${v}</div><div class="l">${l}</div></div>`;
     showModal({
-      kicker: 'WING C · THE CLAW',
+      kicker: 'LESSON 2 · THE CLAW',
       title: this.won ? 'You won the plush.' : 'The claw kept your money.',
       accent: 'pink',
       className: 'debrief-modal',
@@ -732,7 +732,7 @@ export class ClawScene extends Phaser.Scene {
               ${stat(String(this.nearMisses), 'ALMOST WON')}
             </div>
             <p class="debrief-felt" style="font-size:16px">${felt}${miss}</p>
-            <p class="debrief-point"><b>The point:</b> People pay for the moment when they almost win. Paying with one tap makes it easy to try again.</p>
+            <p class="debrief-point"><b>The point:</b> the machine prices the almost-win, one tap at a time, and the owner picked the odds before you walked in. Xiao Mei paid ¥100 for a ¥15 toy doing exactly this.</p>
           </div>
           <div class="debrief-col">
             <h4>In the field</h4>

@@ -27,8 +27,8 @@ export const INTRO: GameIntro = {
   number: '01',
   genre: 'MOBA',
   title: 'Battle Arena',
-  realWorld: 'Based on Honor of Kings, the most played phone game in China',
-  pitch: 'Walk up one road with your small soldiers, called minions. Land the final hit on enemy minions to get gold. Win to get a star for your rank.',
+  realWorld: 'Based on Honor of Kings, the game that lives inside WeChat',
+  pitch: 'Walk one lane with your minions. Last-hit enemy minions for gold, break the red tower, take a star for your rank. This is the game that moved into WeChat, where the players already were.',
   controls: [['WASD', 'Move'], ['Space', 'Attack (hold it down)'], ['J', 'Slam (hits everyone near you)'], ['Esc', 'Pause']],
   goal: 'Break the red tower before the other team breaks yours.',
   accent: 'gold',
@@ -1263,25 +1263,25 @@ export class BattleScene extends Phaser.Scene {
       : `Your tower fell after ${time}, and you lost a star. `;
     if (won) {
       felt += hasSkin
-        ? `The RMB ${SKIN_PRICE} skin was sold as a new look, but it also made your attacks ${SKIN_PCT} percent faster. That gave you about ${extra} extra hits this match.`
-        : `You did not buy the RMB ${SKIN_PRICE} skin. The shop said it only changes the look, but it makes attacks ${SKIN_PCT} percent faster.`;
+        ? `The RMB ${SKIN_PRICE} skin was sold as a look, but it made your attacks ${SKIN_PCT} percent faster. That is about ${extra} extra hits you got this match.`
+        : `You did not buy the RMB ${SKIN_PRICE} skin. The shop sells it as a look, but it makes attacks ${SKIN_PCT} percent faster.`;
     } else {
       felt += hasSkin
-        ? `Your RMB ${SKIN_PRICE} skin made your attacks ${SKIN_PCT} percent faster, even though it was sold as a new look. `
+        ? `Your RMB ${SKIN_PRICE} skin made your attacks ${SKIN_PCT} percent faster, and it was sold as a look. `
         : `You skipped the RMB ${SKIN_PRICE} skin, which makes attacks ${SKIN_PCT} percent faster. `;
-      felt += `It is now ${clockText(ladder.matches)}, and one more match could win it back.`;
+      felt += `It is now ${clockText(ladder.matches)}, and the star you lost is one match away.`;
     }
 
     const finding = won
       ? {
         quote: answer('alex-2').a,
         who: 'ALEX · HONOR OF KINGS PLAYER',
-        point: `<b>Some skins sold as looks also help you win.</b> The help is small and hidden, and it costs real money. At Street Jiliehuo, the arcade where Chen Wei plays, you can't pay to get ahead.`,
+        point: `<b>The skin did what Alex said it does.</b> A small paid edge, sold as a look. And the game sells it to millions because everyone they know is already inside, asking about rank.`,
       }
       : {
         quote: answer('alex-3').a,
         who: 'ALEX · HONOR OF KINGS PLAYER',
-        point: `<b>The game makes a loss feel easy to fix.</b> It matches you so you win about half the time. So a lost star always feels one game away, and players keep going late into the night.`,
+        point: `<b>The ladder is built to keep you.</b> Alex chases his rank until 2 AM, and he stays because all his friends are already there. The game never has to find players. It lives where they are.`,
       };
 
     showDebrief({

@@ -428,3 +428,9 @@ body { font-family: var(--font-ui); color: var(--fg); -webkit-font-smoothing: an
 .g-bar { display: none; width: 80px; height: 4px; background: #ffffff22; border-radius: 2px; overflow: hidden; }
 .mm-guide.playing .g-bar { display: block; }
 .g-bar i { display: block; height: 100%; width: 0; background: var(--gold); }
+
+/* Conclusion modal: keep the button on screen */
+.conclusion { gap: 10px; }
+.conclusion-modal .modal-body { font-size: 15px; }
+.c-row p { font-size: 15.5px; line-height: 1.5; }
+.c-word { font-size: 21px; }

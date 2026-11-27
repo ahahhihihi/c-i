@@ -337,7 +337,7 @@ export function showDebrief(d: Debrief): void {
           <p class="debrief-felt">${d.felt}</p>
         </div>
         <div class="debrief-col">
-          <h4>What I found in my research</h4>
+          <h4>What the people I met told me</h4>
           <p class="debrief-quote">“${d.finding.quote}”</p>
           <p class="debrief-who">${d.finding.who}</p>
           <p class="debrief-point">${d.finding.point}</p>

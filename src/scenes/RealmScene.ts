@@ -23,8 +23,8 @@ export const INTRO: GameIntro = {
   number: '02',
   genre: 'RPG',
   title: 'Lost Realm',
-  realWorld: 'Based on Genshin Impact and Fantasy Westward Journey',
-  pitch: 'Find three pieces of a lonely guardian\'s heart and learn its story. This game saves your progress. See how that feels next to an arcade machine that starts over at zero credits.',
+  realWorld: 'Based on Genshin Impact and Fantasy Westward Journey, where what you buy stays yours',
+  pitch: "Find three pieces of a lonely guardian's heart and learn its story. This game saves your pages and your best time. What you earn here stays yours.",
   controls: [['WASD', 'Move'], ['SPACE / Click', 'Attack'], ['SHIFT', 'Roll out of the way'], ['E', 'Talk or pick up'], ['ESC', 'Pause']],
   accent: 'violet',
   goal: 'Beat the spirits and collect the three heart pieces. Then break Yue\'s shield and set Yue free. The game saves your story pages and your best time.',
@@ -1132,7 +1132,7 @@ export class RealmScene extends Phaser.Scene {
     return {
       quote: answer('yuki-3').a,
       who: `${yuki.name} · ${yuki.role}`,
-      point: 'An arcade sells you time, and it ends when your credits run out. Games like Genshin Impact keep your story and your items for years. That is why players like Yuki keep coming back and keep paying.',
+      point: 'An arcade forgets you when your credits run out. This one saved your pages, and the games Yuki pays for keep her story and her gear for years. What players own is what brings them back.',
     };
   }
 
@@ -1380,7 +1380,7 @@ export class RealmScene extends Phaser.Scene {
     const best = save.best();
     let felt = `You freed Yue in ${fmtTime(this.elapsed)}${this.newBest ? '. That is your best time yet' : best !== null ? `. Your best time is ${fmtTime(best)}` : ''}. `;
     felt += `The game saved ${pages} of ${PAGES.length} story pages on this machine${returning ? ', together with the ones from your last visit' : ''}.`;
-    if (this.wishSpent > 0) felt += ` You spent RMB ${this.wishSpent} on a wish. It changed how you looked, but it did not make the game easier.`;
+    if (this.wishSpent > 0) felt += ` You spent RMB ${this.wishSpent} on a wish. It changed how you looked, and nothing more.`;
     showDebrief({
       outcome: 'win',
       kicker: 'LOST REALM · YUE IS FREE',

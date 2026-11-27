@@ -115,7 +115,7 @@ A mechanical, paste-ready content rebuild. The design document contains the fina
     - Fix only layout regressions revealed by the screenshots (font sizing, spacing, overlap). No new components, no copy changes beyond what the checker allows; re-run checker and build after any fix.
     - _Requirements: 7.3_
 
-- [-] 9. Final checkpoint and change report
+- [x] 9. Final checkpoint and change report
   - Run the full gate one last time: `node tools/check-content.mjs` (10/10 green) and `npm run build` (exit 0). Ensure all tests pass, ask the user if questions arise.
   - Report what changed: the 22 answers and takeaways, the museum content blocks C-01…C-09, NPC moves per C-33, scene and UI strings per C-18…C-32, the new `tools/check-content.mjs`, regenerated audio artifacts (22 clips, `source.md`, HOW-TO prompts), and the results of the grep pass and screenshot sweep.
   - _Requirements: all_

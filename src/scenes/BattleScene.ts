@@ -27,8 +27,8 @@ export const INTRO: GameIntro = {
   number: '01',
   genre: 'MOBA',
   title: 'Battle Arena',
-  realWorld: 'Based on Honor of Kings, the game people play because their friends are already on WeChat.',
-  pitch: 'Walk one lane with your minions. Break the red tower and take a star. The shop will offer a skin that is sold as a look and also makes you faster.',
+  realWorld: 'Based on Honor of Kings. Rank gives friends one simple number to compare.',
+  pitch: 'Break the red tower and earn a star that stays on your rank. The result is visible after the match, and the shop will offer a paid skin that also makes you faster.',
   controls: [['WASD', 'Move'], ['Space', 'Attack (hold it down)'], ['J', 'Slam (hits everyone near you)'], ['Esc', 'Pause']],
   goal: 'Break the red tower before the other team breaks yours.',
   accent: 'gold',
@@ -1274,14 +1274,14 @@ export class BattleScene extends Phaser.Scene {
 
     const finding = won
       ? {
-        quote: answer('alex-2').a,
+        quote: answer('alex-1').a,
         who: 'ALEX · HONOR OF KINGS PLAYER',
-        point: `<b>This is why the shop makes money.</b> The skin is sold as a look, and it also makes you faster. Alex pays for that. He is here because his friends are already here. A new friend asks his rank.`,
+        point: `<b>The mechanism is visible progress.</b> Your win became a star on a rank that friends can compare. Alex says a new friend asks that rank. The match gives people something to discuss after it ends.`,
       }
       : {
         quote: answer('alex-3').a,
         who: 'ALEX · HONOR OF KINGS PLAYER',
-        point: `<b>This is why people are still in the game at 2 AM.</b> Alex wins about half the time, so a lost star feels one match away. He also stays because his friends are already on it. The game is on WeChat.`,
+        point: `<b>The pattern is the same after a loss.</b> The missing star is visible, easy to understand, and one match away. Alex keeps playing until 2 AM to get that number back.`,
       };
 
     showDebrief({

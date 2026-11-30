@@ -96,7 +96,7 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
 
 // Feature: lessons-from-china, Property 5: no lesson labels inside answers
 {
-  const LABELS = ['WHAT PEOPLE PLAY', 'WHERE INVESTMENT GOES', 'WHAT EARNS THE MOST', 'THE ROUTE IN', 'LESSON 1', 'LESSON 2', 'LESSON 3'];
+  const LABELS = ['MAKE PROGRESS SOCIAL', 'MAKE PLAYERS CARE FIRST', 'GIVE EVERY PLAYER A ROLE', 'USE STEAM FIRST', 'LESSON 1', 'LESSON 2', 'LESSON 3'];
   let bad = [];
   for (const n of NPCS) for (const q of n.questions) {
     const t = (q.q + ' ' + q.a + ' ' + (q.takeaway ?? '')).toUpperCase();
@@ -129,9 +129,9 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
 {
   let bad = [];
   const w = Object.fromEntries(M.WINGS.map(x => [x.id, x]));
-  if (w.skill.tag !== 'LESSON 1' || w.skill.word !== 'WHAT PEOPLE PLAY') bad.push('skill');
-  if (w.time.tag !== 'LESSON 2' || w.time.word !== 'WHERE INVESTMENT GOES') bad.push('time');
-  if (w.speed.tag !== 'LESSON 3' || w.speed.word !== 'WHAT EARNS THE MOST') bad.push('speed');
+  if (w.skill.tag !== 'LESSON 1' || w.skill.word !== 'MAKE PROGRESS SOCIAL') bad.push('skill');
+  if (w.time.tag !== 'LESSON 2' || w.time.word !== 'MAKE PLAYERS CARE FIRST') bad.push('time');
+  if (w.speed.tag !== 'LESSON 3' || w.speed.word !== 'GIVE EVERY PLAYER A ROLE') bad.push('speed');
   const pts = M.CONCLUSION.points;
   if (pts.length !== 4) bad.push(`conclusion ${pts.length}`);
   const words = pts.map(p => p.word).join(',');

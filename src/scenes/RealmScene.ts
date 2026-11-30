@@ -23,8 +23,8 @@ export const INTRO: GameIntro = {
   number: '02',
   genre: 'RPG',
   title: 'Lost Realm',
-  realWorld: 'Based on Genshin Impact and Fantasy Westward Journey. Investors want games that can keep selling every week.',
-  pitch: 'Find three pieces of a heart and read the story. This game saves your pages and your best time. A saved account gives the next character, pass, or item someone to sell to.',
+  realWorld: 'Based on Genshin Impact and Fantasy Westward Journey. Players buy after the story gives them a reason to care.',
+  pitch: 'Find three pieces of a heart and read the story. Your pages and best time stay saved. Each return adds to something you already care about.',
   controls: [['WASD', 'Move'], ['SPACE / Click', 'Attack'], ['SHIFT', 'Roll out of the way'], ['E', 'Talk or pick up'], ['ESC', 'Pause']],
   accent: 'violet',
   goal: 'Beat the spirits and collect the three heart pieces. Then break Yue\'s shield and set Yue free. The game saves your story pages and your best time.',
@@ -1132,7 +1132,7 @@ export class RealmScene extends Phaser.Scene {
     return {
       quote: answer('yuki-1').a,
       who: `${yuki.name} · ${yuki.role}`,
-      point: 'The company spends 6 weeks on one character before Yuki can buy it. She already knows the music and story when the shop opens. Her saved account gives the game years to sell her the next character.',
+      point: 'The mechanism is care before the sale. The company spends 6 weeks on one character before Yuki can buy it. She already knows the music and story when the shop opens, and the character then stays in her collection.',
     };
   }
 

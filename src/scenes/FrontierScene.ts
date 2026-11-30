@@ -24,8 +24,8 @@ export const INTRO: GameIntro = {
   number: '03',
   genre: 'SLG · STRATEGY',
   title: 'Frontier',
-  realWorld: 'Based on strategy games like Rise of Kingdoms. A few players pay a high price. A lot of people play free.',
-  pitch: 'Keep your town safe through three raids. Every wait has a price. One tap skips it. One pack can also buy help for the whole group.',
+  realWorld: 'Based on strategy games like Rise of Kingdoms. Free players scout and guard. Paying players buy speed and rewards for the group.',
+  pitch: 'Keep your town safe through three raids. Give every worker a job. A paid pack can make you stronger and send a gift to all 200 people in your group.',
   controls: [['Mouse', 'Give jobs, build and buy'], ['+ / −', 'Move a worker to a job'], ['Esc', 'Pause']],
   goal: 'Keep your town safe through 3 raids. Build walls and towers, and put workers on guard. Make sure everyone has food.',
   accent: 'cyan',
@@ -993,16 +993,16 @@ export class FrontierScene extends Phaser.Scene {
       finding = {
         quote: answer('mr-zhou-2').a,
         who: zhou,
-        point: `One pack from a player like Mr. Zhou gives a gift to 200 free players. Your ¥${spent} is a small part of his cheapest month, ¥15,000. The money is in the person who pays for the group.`,
+        point: `The mechanism is a useful role for every player. Free players scout and guard. A paying player gets power and gives a gift to 200 people. Your ¥${spent} is a small part of Mr. Zhou's cheapest month, ¥15,000.`,
       };
     } else if (this.purchases >= 3) {
       finding = {
         quote: answer('xiao-mei-2').a,
         who: 'XIAO MEI · PLAYS THE CLAW MACHINES AT FENGYUN ZAIQI',
-        point: `You paid ${this.purchases} times and spent ¥${spent}. Xiao Mei does the same thing, one scan at a time, until ¥6 has become ¥100. Mr. Zhou does it with packs, until a month is ¥15,000 to ¥30,000.`,
+        point: `The pattern starts with easy payment. You paid ${this.purchases} times and spent ¥${spent}. Strategy games add a group: the purchase can make the buyer stronger and give something to everyone around them.`,
       };
     } else {
-      const why = 'Mr. Zhou pays ¥15,000 to ¥30,000 a month because money makes the army faster. The price stays high. That is the business.';
+      const why = 'Mr. Zhou pays ¥15,000 to ¥30,000 a month for speed and power. Free players give him a group to lead, protect, and help.';
       finding = {
         quote: answer('mr-zhou-1').a,
         who: zhou,

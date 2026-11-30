@@ -732,7 +732,7 @@ export class ClawScene extends Phaser.Scene {
               ${stat(String(this.nearMisses), 'ALMOST WON')}
             </div>
             <p class="debrief-felt" style="font-size:16px">${felt}${miss}</p>
-            <p class="debrief-point"><b>The point:</b> this kind of machine is why the claw arcade has the highest average spend, about ¥105. The owner set the odds before you started. Each try is one tap. Xiao Mei paid ¥100 for a ¥15 toy.</p>
+            <p class="debrief-point"><b>The evidence pattern:</b> anyone can understand the game, and each new try takes one scan. That easy start builds the crowd. Strategy games then give the crowd useful roles and let one purchase help the whole group.</p>
           </div>
           <div class="debrief-col">
             <h4>In the field</h4>

@@ -33,29 +33,29 @@ export const WINGS: Wing[] = [
   },
   {
     id: 'skill', x0: 760, x1: 1640, accent: 'gold', color: 0xffb347,
-    tag: 'LESSON 1', word: 'WHAT PEOPLE PLAY',
-    headline: 'People choose the game their friends already play.',
+    tag: 'LESSON 1', word: 'MAKE PROGRESS SOCIAL',
+    headline: 'Players spread a game when progress is easy to compare and discuss.',
     venue: { name: 'Street Jiliehuo', zh: '街机烈火', city: 'Shanghai' },
     pair: 'Honor of Kings',
   },
   {
     id: 'time', x0: 1640, x1: 2520, accent: 'violet', color: 0xa47bff,
-    tag: 'LESSON 2', word: 'WHERE INVESTMENT GOES',
-    headline: 'Investors want games that can sell something every week.',
+    tag: 'LESSON 2', word: 'MAKE PLAYERS CARE FIRST',
+    headline: 'Story creates demand before the character reaches the shop.',
     venue: { name: 'Castle in the Sky', zh: '天空之城', city: 'Nanjing' },
     pair: 'RPGs',
   },
   {
     id: 'speed', x0: 2520, x1: 3400, accent: 'pink', color: 0xff4fd8,
-    tag: 'LESSON 3', word: 'WHAT EARNS THE MOST',
-    headline: 'The largest spend I found came from strategy games.',
+    tag: 'LESSON 3', word: 'GIVE EVERY PLAYER A ROLE',
+    headline: 'One ¥648 purchase gives a gift to 200 people.',
     venue: { name: 'Fengyun Zaiqi', zh: '风云再起', city: 'Shanghai' },
     pair: 'strategy games',
   },
   {
     id: 'backstage', x0: 3400, x1: 3960, accent: 'teal', color: 0x2de2b0,
-    tag: 'BACKSTAGE', word: 'THE ROUTE IN',
-    headline: 'Steam reaches Chinese players without the 18-month license wait.',
+    tag: 'BACKSTAGE', word: 'USE STEAM FIRST',
+    headline: 'Test demand on Steam before paying for a local release.',
   },
   {
     id: 'exit', x0: 3960, x1: HALL_W, accent: 'gold', color: 0xffd078,
@@ -82,11 +82,11 @@ export const NPC_PLACES: Record<string, { wing: WingId; x: number; y: number }> 
 export const ENTRANCE = {
   title: 'THREE LESSONS\nFROM CHINA',
   kicker: 'LESSONS FOR GAME DEVELOPERS',
-  thesis: 'Three questions. Where is investment going? What are people playing, and why? Which games make the most money, and how?',
+  thesis: 'The Chinese strategy I saw is simple. Give people a game they want to play together and keep returning to. The money follows the players.',
   teaser: [
-    { word: 'LESSON 1', color: 0xffb347, line: 'what people play' },
-    { word: 'LESSON 2', color: 0xa47bff, line: 'where investment goes' },
-    { word: 'LESSON 3', color: 0xff4fd8, line: 'what earns the most' },
+    { word: 'LESSON 1', color: 0xffb347, line: 'make progress social' },
+    { word: 'LESSON 2', color: 0xa47bff, line: 'make players care first' },
+    { word: 'LESSON 3', color: 0xff4fd8, line: 'give every player a role' },
   ],
   how: 'Walk to the right. Press E on anything that glows. Play the games, talk to the people, and pick up your receipt at the end.',
 };
@@ -106,47 +106,49 @@ const venueCard = (kicker: string, title: string, desc: string, stats: [string, 
   </div>`;
 
 export const VENUES = {
-  skill: venueCard('LESSON 1 · WHAT PEOPLE PLAY', 'Street Jiliehuo (街机烈火)',
-    'A fighting game arcade. It is full because the good players are here, and other players follow them. You put a coin on the glass for the next game. The winner stays. There are no ads. Average spend is about ¥54, the lowest of the three places, because a good player can make one token last 20 minutes.', [
+  skill: venueCard('LESSON 1 · MAKE PROGRESS SOCIAL', 'Street Jiliehuo (街机烈火)',
+    'A fighting game arcade. The winner stays on the machine, so everyone can see who is good and who they need to beat. A coin on the glass puts you next in line. Skill is public. That brings players in without ads. Average spend is about ¥54 because a good player can make one token last 20 minutes.', [
       ['AVERAGE SPEND', '≈ ¥54', true], ['MACHINES', 'Old cabinets, Sanwa buttons'],
       ['HOW YOU PAY', 'Tokens only'], ['ONE TOKEN LASTS', '20 minutes if you keep winning'],
     ]),
-  time: venueCard('LESSON 2 · WHERE INVESTMENT GOES', 'Castle in the Sky (天空之城)',
-    'A family arcade in a mall. ¥20 of marbles lasts about 45 minutes. The child keeps the marbles and the tickets, so the next visit starts with something he already values. Average spend is about ¥67. Phone RPGs build a larger business from the same idea: the account keeps years of characters and gear.', [
+  time: venueCard('LESSON 2 · MAKE PLAYERS CARE FIRST', 'Castle in the Sky (天空之城)',
+    'A family arcade in a mall. ¥20 of marbles lasts about 45 minutes. The child keeps the marbles and tickets, so the next visit starts with something he already values. Phone RPGs go further. The same account keeps years of characters, story, and gear.', [
       ['AVERAGE SPEND', '≈ ¥67', true], ['MACHINES', 'Marble pushers, ride games'],
       ['HOW YOU PAY', 'Tokens and marbles'], ['¥20 OF MARBLES LASTS', '45 minutes'],
     ]),
-  speed: venueCard('LESSON 3 · WHAT EARNS THE MOST', 'Fengyun Zaiqi (风云再起)',
-    "Claw machines and dance games under a metro station. This place has the highest average spend of the three, about ¥105. The claw is easy to understand. You scan a code. ¥6 is two tries. People walk in from the trains and pay before they count it.", [
+  speed: venueCard('LESSON 3 · GIVE EVERY PLAYER A ROLE', 'Fengyun Zaiqi (风云再起)',
+    "Claw machines and dance games under a metro station. Average spend is about ¥105, the highest of the three arcades. Anyone can understand the claw, and each payment takes one scan. An easy start builds the crowd. Strategy games then give that crowd jobs, teams, and reasons to depend on each other.", [
       ['AVERAGE SPEND', '≈ ¥105', true], ['MACHINES', 'Claw machines, dance games'],
       ['HOW YOU PAY', 'Scan a WeChat QR code'], ['¥6 GETS YOU', 'Two tries'],
     ]),
 };
 
-/** Lesson 1: what people play, and why. */
+/** Lesson 1: how a game becomes the one friends choose. */
 export const BUY_A_WIN = `
+  <h4>Mechanism: make progress social</h4>
   <table class="compare">
-    <thead><tr><th></th><th>Fighting games<br><small>at Street Jiliehuo</small></th><th>Honor of Kings<br><small>on the phone</small></th></tr></thead>
+    <thead><tr><th>Evidence pattern</th><th>Fighting arcade</th><th>Honor of Kings</th></tr></thead>
     <tbody>
-      <tr><td>Who is playing</td><td>The regulars. They come because the good players are already here.</td><td>Friends. The game is on WeChat, the app people already use to talk.</td></tr>
-      <tr><td>Why they start</td><td>A coin on the glass gets you the next game. There are no ads.</td><td>A new friend asks your rank. You do not go looking for the game.</td></tr>
-      <tr><td>Why they stay</td><td>The winner keeps the machine. Money cannot buy the win.</td><td>You win about half your games, so a lost star feels close. A skin can also make you a little faster.</td></tr>
+      <tr><td>What people can see</td><td>The best player stays on the machine.</td><td>Every player has a rank.</td></tr>
+      <tr><td>What people compare</td><td>Who can beat the current winner.</td><td>One number shows how good you are.</td></tr>
+      <tr><td>How it spreads</td><td>Good players attract challengers.</td><td>A new friend asks your rank on WeChat.</td></tr>
     </tbody>
   </table>
-  <p class="exhibit-point">Start with the group. Put the game where players already talk, then give them a rank or status worth asking about. Honor of Kings puts the friends, the rank, and the shop in one app. At the arcade, skilled players make each token last longer, so average spend stays near ¥54.</p>`;
+  <p><strong>What people want:</strong> a game their group recognises, with a clear way to show progress.</p>
+  <p class="exhibit-point"><strong>Action:</strong> Make progress easy to see, compare, and talk about. Players then give other players a reason to join.</p>`;
 
-/** Lesson 3: where investment is going. */
+/** Lesson 2: why investment goes into games that keep giving players reasons to return. */
 export const PRICE_OF_A_MINUTE = `
-  <p>Developer Zhang says investors now ask one question: how will the game keep selling every week?</p>
+  <h4>Mechanism: make players care before asking them to buy</h4>
+  <p>Investors ask how the game will make another sale next week.</p>
   <div class="bars">
     <div class="bar-row"><span class="bar-label">One character</span><span class="bar" style="--w:100%;--c:var(--violet)"></span><span class="bar-val">6 weeks of story and music</span></div>
     <div class="bar-row"><span class="bar-label">Monthly pass</span><span class="bar" style="--w:50%;--c:var(--gold)"></span><span class="bar-val">¥30</span></div>
   </div>
-  <h4>Games that can sell again</h4>
-  <p><strong>Character games keep making reasons to buy.</strong> Yuki knows a character before the character reaches the shop. The company spends 6 weeks on the music and story. She buys the character because she already likes them.</p>
-  <p><strong>Player accounts hold value.</strong> Yuki paid ¥8,000 for gear she can sell later. She calls it saving. Her characters, story, and gear stay with her for years. That gives the game years to make another sale.</p>
-  <p><strong>AI cuts production time.</strong> Developer Zhang says it saves about 40 percent of the time on drafts and translation. It does not decide if a fight is fair or make a character people want.</p>
-  <p class="exhibit-point">Investors put money into games that can keep selling. A developer needs a plan for the next character, pass, or item. Saved accounts give the game years to make those sales.</p>`;
+  <h4>Evidence pattern</h4>
+  <p>Genshin spends 6 weeks on the music and story for one character. By the time that character goes on sale, Yuki already wants it. The character then stays in her collection. She also paid ¥8,000 for gear she can sell again.</p>
+  <p><strong>Where investment goes:</strong> new characters, story, saved collections, and a steady flow of reasons to return.</p>
+  <p class="exhibit-point"><strong>Action:</strong> Before release, decide what will bring players back next month and what will be worth buying when they return.</p>`;
 
 /** Backstage: a route into the Chinese market for a small team. */
 export const LICENSE_WALL = `
@@ -156,7 +158,7 @@ export const LICENSE_WALL = `
     <div class="tl-row"><span class="tl-label">Waiting for the license</span><span class="tl-bar" style="--w:60%;--c:var(--red)">up to 18 months</span></div>
   </div>
   <p>Developer Zhang sells on <strong>Steam</strong>. Steam does not ask for a Chinese license. More than 75 percent of his players are in China. The money comes in from outside China. His players were already on Steam. He put the game where they already buy games.</p>
-  <p class="exhibit-point">For a small team outside China, Steam is the practical route in. A team with 12 months of money can run out before an 18 month license arrives.</p>`;
+  <p class="exhibit-point"><strong>Action:</strong> Start on Steam and see whether Chinese players want the game. Then decide whether a local release is worth the time and cost.</p>`;
 
 /** Backstage: the token tray. The quote is exactly what Manager Liu said. */
 export const TOKEN_TRAY = `
@@ -166,9 +168,9 @@ export const TOKEN_TRAY = `
 
 /** How each cabinet was built from what people told me. */
 export const DESIGN_NOTES: Record<'battle' | 'realm' | 'frontier', string> = {
-  battle: 'I made this from what Alex told me. The skin makes you faster, and a lost star is a reason to play again. His friends were already in the game.',
-  realm: 'I made this from what Yuki and Developer Zhang told me. The saved pages keep the player here. A game that lasts can sell the next character, pass, or item.',
-  frontier: 'I made this from what Mr. Zhou and Xiao Mei told me. The wait has a price. Paying is one tap. One paid pack can carry a crowd of free players.',
+  battle: 'I made this from what Alex told me. Rank is easy to see and compare, so friends bring the game into conversation. The paid skin also makes attacks faster.',
+  realm: 'I made this from what Yuki and Developer Zhang told me. The saved pages give you a reason to return. A returning player can care about the next character, pass, or item.',
+  frontier: 'I made this from what Mr. Zhou told me. Free players scout and guard. One paying player can buy power for himself and a gift for 200 other people.',
 };
 
 /* ------------------------------------------------------------------ */
@@ -176,12 +178,12 @@ export const DESIGN_NOTES: Record<'battle' | 'realm' | 'frontier', string> = {
 /* ------------------------------------------------------------------ */
 
 export const CONCLUSION = {
-  title: 'Three answers',
+  title: 'The money follows the players',
   points: [
-    { word: 'PLAY', color: 'var(--gold)', text: 'People play the game their friends already play. Honor of Kings is on WeChat, and a new friend asks your rank. At Street Jiliehuo, good players bring other players. Skilled players make one token last 20 minutes, so average spend is about ¥54. For a developer, the job is to enter the group and give it something to talk about.' },
-    { word: 'INVEST', color: 'var(--violet)', text: 'Investors ask how the game will sell every week. A Genshin character gets 6 weeks of music and story before release. Yuki buys because she already knows the character. Her account keeps the character and her ¥8,000 gear for years. A developer needs a plan for the next character, pass, or item.' },
-    { word: 'EARN', color: 'var(--pink)', text: 'The largest spend I found came from strategy games. Mr. Zhou pays ¥15,000 to ¥30,000 a month for speed and power. One ¥648 pack gives a gift to 200 alliance members. A few high spenders support the free players. A developer can sell high-value purchases to those players and make the purchase useful to the group.' },
-    { word: 'SHIP', color: 'var(--teal)', text: 'Steam is the practical route into this market for a small team outside China. A license can take 18 months. A team of 5 may have money for 12. Steam Global does not ask for a Chinese license. More than 75 percent of Developer Zhang\'s players are in China.' },
+    { word: 'PLAY', color: 'var(--gold)', text: '<b>Mechanism:</b> visible progress starts conversation. <b>Pattern:</b> Honor of Kings has rank, and a new friend asks for it. At Street Jiliehuo, the winner stays on display. <b>People want:</b> a game their group knows and progress they can show. <b>Action:</b> make progress visible and easy to compare.' },
+    { word: 'INVEST', color: 'var(--violet)', text: "<b>Mechanism:</b> care comes before the purchase. <b>Pattern:</b> Genshin spends 6 weeks on one character's story and music, then keeps that character in the player's collection. <b>Investment goes to:</b> characters, story, saved collections, and regular new content. <b>Action:</b> plan the next reason to return before release." },
+    { word: 'EARN', color: 'var(--pink)', text: '<b>Mechanism:</b> a purchase feels worth more when the group benefits. <b>Pattern:</b> fighting arcade spend is about ¥54, claw arcade spend is about ¥105, and Mr. Zhou spends ¥15,000 to ¥30,000 a month on strategy. A ¥648 purchase rewards 200 people. <b>People fund:</b> power, status, and their group. <b>Action:</b> give free players useful roles and make large purchases help the group.' },
+    { word: 'SHIP', color: 'var(--teal)', text: "<b>Mechanism:</b> Steam lowers the cost of testing the market. <b>Pattern:</b> a team of 5 has money for 12 months, while a local license can take 18. More than 75 percent of Developer Zhang's Steam Global players are in China. <b>Action:</b> prove demand on Steam before paying for a local release." },
   ],
 };
 

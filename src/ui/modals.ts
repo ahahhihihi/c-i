@@ -259,7 +259,7 @@ export function showGameIntro(intro: GameIntro, onStart: () => void, onCancel?: 
 }
 
 /* ------------------------------------------------------------------ */
-/* Debrief: the visitor's run next to the fieldwork finding           */
+/* Debrief: the visitor's run next to the related player insight     */
 /* ------------------------------------------------------------------ */
 
 export interface Debrief {
@@ -269,8 +269,8 @@ export interface Debrief {
   stats: { label: string; value: string }[];
   /** One or two sentences about what the visitor just did, in their terms. */
   felt: string;
-  /** Fieldwork evidence that matches the feeling. */
-  finding: { quote: string; who: string; point: string };
+  /** Player quote and the lesson it supports. */
+  insight: { quote: string; who: string; point: string };
   onReplay: () => void;
   onExit: () => void;
   /** Label for the replay button. Default 'Play again'. */
@@ -296,9 +296,9 @@ export function showDebrief(d: Debrief): void {
         </div>
         <div class="debrief-col">
           <h4>What the people I met told me</h4>
-          <p class="debrief-quote">“${d.finding.quote}”</p>
-          <p class="debrief-who">${d.finding.who}</p>
-          <p class="debrief-point">${d.finding.point}</p>
+          <p class="debrief-quote">“${d.insight.quote}”</p>
+          <p class="debrief-who">${d.insight.who}</p>
+          <p class="debrief-point">${d.insight.point}</p>
         </div>
       </div>
     `,

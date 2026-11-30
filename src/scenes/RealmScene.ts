@@ -1110,7 +1110,7 @@ export class RealmScene extends Phaser.Scene {
       title: 'Yue will wait for you',
       stats: this.stats(pages),
       felt: `You found ${n} of 3 heart pieces${this.deaths ? ` and fell ${this.deaths} time${this.deaths === 1 ? '' : 's'}` : ''}. The game saved your ${pages} story page${pages === 1 ? '' : 's'}. Elder Chen will still know you next time. An arcade machine would have forgotten you.`,
-      finding: this.finding(),
+      insight: this.insight(),
       onReplay: () => this.scene.restart(),
       onExit: () => this.scene.start('Arcade', { from: 'realm' }),
     });
@@ -1127,12 +1127,12 @@ export class RealmScene extends Phaser.Scene {
     ];
   }
 
-  private finding(): { quote: string; who: string; point: string } {
+  private insight(): { quote: string; who: string; point: string } {
     const yuki = speakerOf('yuki-1');
     return {
       quote: answer('yuki-1').a,
       who: `${yuki.name} · ${yuki.role}`,
-      point: 'The mechanism is care before the sale. The company spends 6 weeks on one character before Yuki can buy it. She already knows the music and story when the shop opens, and the character then stays in her collection.',
+      point: 'The company spends 6 weeks on one character before Yuki can buy it. She already knows the music and story when the shop opens, and the character then stays in her collection.',
     };
   }
 
@@ -1387,7 +1387,7 @@ export class RealmScene extends Phaser.Scene {
       title: 'The lantern is lit again',
       stats: this.stats(pages),
       felt,
-      finding: this.finding(),
+      insight: this.insight(),
       onReplay: () => this.scene.restart(),
       onExit: () => this.scene.start('Arcade', { from: 'realm' }),
     });

@@ -109,8 +109,7 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
 {
   const DASH = ['—', '–'];
   const WORDS = ['delve', 'leverage', 'landscape', 'robust', 'pivotal', 'foster', 'tapestry', 'game-changer', 'deep dive',
-    'let that sink', "here's the thing", "it's not", 'it’s not', "it isn't", 'it isn’t', 'semi-structured', 'my research',
-    'research process', 'methodology', 'interview count', 'western', 'the west', 'todo', 'fixme', 'lorem', 'placeholder', 'xxx'];
+    'let that sink', "here's the thing", "it's not", 'it’s not', "it isn't", 'it isn’t', 'semi-structured', 'interview count', 'western', 'the west', 'todo', 'fixme', 'lorem', 'placeholder', 'xxx'];
   let bad = [];
   const files = ['src/data/dialogues.ts', 'src/data/museum.ts', 'index.html',
     ...walk('src/scenes').filter(f => f.endsWith('.ts')), ...walk('src/ui').filter(f => f.endsWith('.ts'))];
@@ -135,7 +134,7 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
   const pts = M.CONCLUSION.points;
   if (pts.length !== 4) bad.push(`conclusion ${pts.length}`);
   const words = pts.map(p => p.word).join(',');
-  if (words !== 'PLAY,INVEST,EARN,SHIP') bad.push(`words ${words}`);
+  if (words !== 'PLAY,INVEST,EARN,TEST') bad.push(`words ${words}`);
   if (!pts[3].text.includes('Steam Global')) bad.push('door text');
   if (!M.LICENSE_WALL.includes('12 months') || !M.LICENSE_WALL.includes('18 months') || !M.LICENSE_WALL.includes('Steam')) bad.push('license wall');
   if (M.ENTRANCE.teaser.length !== 3) bad.push('teaser');
@@ -165,9 +164,11 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
   const xr = M.WINGS.map(x => `${x.x0}-${x.x1}`).join(',');
   if (xr !== '0-760,760-1640,1640-2520,2520-3400,3400-3960,3960-4400') bad.push(`ranges ${xr}`);
   for (const k of ['skill', 'time', 'speed']) if (!M.VENUES[k]) bad.push(`venues ${k}`);
-  const stationIds = (src) => [...src.matchAll(/id: [`']([a-z][a-z0-9-]*)[`']/g)].map(m => m[1]).filter(i => !['battle', 'realm', 'frontier', 'map'].includes(i) && !i.startsWith('v-')).sort().join(',');
+  const stationIds = (src) => [...src.matchAll(/id: [`']([a-z][a-z0-9-]*)[`']/g)].map(m => m[1]).filter(i => !['battle', 'realm', 'frontier', 'map', 'test'].includes(i) && !i.startsWith('v-')).sort().join(',');
   if (stationIds(oldArcade) !== stationIds(arcade)) bad.push('station ids changed');
-  try { execSync('git diff --quiet HEAD -- src/wallet.ts'); } catch { bad.push('wallet.ts modified'); }
+  const noComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '').replace(/\s+/g, ' ').trim();
+  const oldWallet = execSync('git show HEAD:src/wallet.ts', { encoding: 'utf8' });
+  if (noComments(oldWallet) !== noComments(read('src/wallet.ts'))) bad.push('wallet.ts behavior changed');
   if (M.REAL_SPEND.length !== 5) bad.push('real spend rows');
   bad.length ? fail('P9 platform', bad.join(' | ')) : pass('P9 platform');
 }

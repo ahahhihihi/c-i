@@ -1,7 +1,7 @@
 /**
  * Wing C: a playable, rigged claw machine.
  *
- * Fieldwork: at Fengyun Zaiqi the machines run on payout settings. The claw
+ * At Fengyun Zaiqi, the machines run on payout settings. The claw
  * lifts with full grip, then drops to half power at the top so the prize
  * slips. Only when the try counter reaches the payout number (1 in 18) does it
  * hold all the way to the chute. Payment is one QR scan, ¥6 for two tries.
@@ -732,7 +732,7 @@ export class ClawScene extends Phaser.Scene {
               ${stat(String(this.nearMisses), 'ALMOST WON')}
             </div>
             <p class="debrief-felt" style="font-size:16px">${felt}${miss}</p>
-            <p class="debrief-point"><b>The evidence pattern:</b> anyone can understand the game, and each new try takes one scan. That easy start builds the crowd. Strategy games then give the crowd useful roles and let one purchase help the whole group.</p>
+            <p class="debrief-point">Anyone can understand the claw, and each new try takes one scan. That easy start builds the crowd. Strategy games go further by giving the crowd useful roles and letting one purchase help the whole group.</p>
           </div>
           <div class="debrief-col">
             <h4>In the field</h4>

@@ -54,8 +54,8 @@ export const WINGS: Wing[] = [
   },
   {
     id: 'backstage', x0: 3400, x1: 3960, accent: 'teal', color: 0x2de2b0,
-    tag: 'BACKSTAGE', word: 'USE STEAM FIRST',
-    headline: 'Test demand on Steam before paying for a local release.',
+    tag: 'BACKSTAGE', word: 'TEST, LEARN, REPEAT',
+    headline: 'WeChat Mini Games let small teams test ideas without an app download.',
   },
   {
     id: 'exit', x0: 3960, x1: HALL_W, accent: 'gold', color: 0xffd078,
@@ -125,30 +125,36 @@ export const VENUES = {
 
 /** Lesson 1: how a game becomes the one friends choose. */
 export const BUY_A_WIN = `
-  <h4>Mechanism: make progress social</h4>
+  <p>Honor of Kings and Street Jiliehuo use the same idea: make progress public.</p>
   <table class="compare">
-    <thead><tr><th>Evidence pattern</th><th>Fighting arcade</th><th>Honor of Kings</th></tr></thead>
+    <thead><tr><th></th><th>Fighting arcade</th><th>Honor of Kings</th></tr></thead>
     <tbody>
       <tr><td>What people can see</td><td>The best player stays on the machine.</td><td>Every player has a rank.</td></tr>
       <tr><td>What people compare</td><td>Who can beat the current winner.</td><td>One number shows how good you are.</td></tr>
       <tr><td>How it spreads</td><td>Good players attract challengers.</td><td>A new friend asks your rank on WeChat.</td></tr>
     </tbody>
   </table>
-  <p><strong>What people want:</strong> a game their group recognises, with a clear way to show progress.</p>
-  <p class="exhibit-point"><strong>Action:</strong> Make progress easy to see, compare, and talk about. Players then give other players a reason to join.</p>`;
+  <p>People want a game their group recognises and a clear way to show progress.</p>
+  <p class="exhibit-point">Make progress easy to see, compare, and talk about. Players then give other players a reason to join.</p>`;
 
-/** Lesson 2: why investment goes into games that keep giving players reasons to return. */
+/** Lesson 2: why players return and where investment goes. */
 export const PRICE_OF_A_MINUTE = `
-  <h4>Mechanism: make players care before asking them to buy</h4>
-  <p>Investors ask how the game will make another sale next week.</p>
+  <p>Players buy after they care. Investors therefore ask how the game will give them another reason to return next week.</p>
   <div class="bars">
     <div class="bar-row"><span class="bar-label">One character</span><span class="bar" style="--w:100%;--c:var(--violet)"></span><span class="bar-val">6 weeks of story and music</span></div>
     <div class="bar-row"><span class="bar-label">Monthly pass</span><span class="bar" style="--w:50%;--c:var(--gold)"></span><span class="bar-val">¥30</span></div>
   </div>
-  <h4>Evidence pattern</h4>
-  <p>Genshin spends 6 weeks on the music and story for one character. By the time that character goes on sale, Yuki already wants it. The character then stays in her collection. She also paid ¥8,000 for gear she can sell again.</p>
-  <p><strong>Where investment goes:</strong> new characters, story, saved collections, and a steady flow of reasons to return.</p>
-  <p class="exhibit-point"><strong>Action:</strong> Before release, decide what will bring players back next month and what will be worth buying when they return.</p>`;
+  <p>Genshin spends 6 weeks on the music and story for one character. By the time that character goes on sale, Yuki already wants it. The character stays in her collection. She also paid ¥8,000 for gear she can sell again.</p>
+  <p>Investment goes into new characters, story, saved collections, and a steady flow of reasons to return.</p>
+  <p class="exhibit-point">Before release, decide what will bring players back next month and what will be worth buying when they return.</p>`;
+
+/** Backstage: how small teams test combinations before scaling them. */
+export const ITERATE_LOOP = `
+  <p>WeChat Mini Games open inside WeChat. There is no app store, download, or installation between the player and the game.</p>
+  <p>The platform already supports friend lists, leaderboards, sharing, saved progress, payments, content updates, and performance data. A small game can move from approval to launch in about 2 weeks.</p>
+  <p>That makes it practical to build many small games. Each one can mix the three lessons differently: public progress, characters people care about, and useful roles inside a group.</p>
+  <p>Watch which games people share, return to, and spend in. Keep improving the combinations players choose. Expand the game only after the players show you what they want.</p>
+  <p class="exhibit-point">Build small, test with real players, keep what works, and repeat.</p>`;
 
 /** Backstage: a route into the Chinese market for a small team. */
 export const LICENSE_WALL = `
@@ -158,7 +164,7 @@ export const LICENSE_WALL = `
     <div class="tl-row"><span class="tl-label">Waiting for the license</span><span class="tl-bar" style="--w:60%;--c:var(--red)">up to 18 months</span></div>
   </div>
   <p>Developer Zhang sells on <strong>Steam</strong>. Steam does not ask for a Chinese license. More than 75 percent of his players are in China. The money comes in from outside China. His players were already on Steam. He put the game where they already buy games.</p>
-  <p class="exhibit-point"><strong>Action:</strong> Start on Steam and see whether Chinese players want the game. Then decide whether a local release is worth the time and cost.</p>`;
+  <p class="exhibit-point">Start on Steam and see whether Chinese players want the game. Then decide whether a local release is worth the time and cost.</p>`;
 
 /** Backstage: the token tray. The quote is exactly what Manager Liu said. */
 export const TOKEN_TRAY = `
@@ -180,10 +186,10 @@ export const DESIGN_NOTES: Record<'battle' | 'realm' | 'frontier', string> = {
 export const CONCLUSION = {
   title: 'The money follows the players',
   points: [
-    { word: 'PLAY', color: 'var(--gold)', text: '<b>Mechanism:</b> visible progress starts conversation. <b>Pattern:</b> Honor of Kings has rank, and a new friend asks for it. At Street Jiliehuo, the winner stays on display. <b>People want:</b> a game their group knows and progress they can show. <b>Action:</b> make progress visible and easy to compare.' },
-    { word: 'INVEST', color: 'var(--violet)', text: "<b>Mechanism:</b> care comes before the purchase. <b>Pattern:</b> Genshin spends 6 weeks on one character's story and music, then keeps that character in the player's collection. <b>Investment goes to:</b> characters, story, saved collections, and regular new content. <b>Action:</b> plan the next reason to return before release." },
-    { word: 'EARN', color: 'var(--pink)', text: '<b>Mechanism:</b> a purchase feels worth more when the group benefits. <b>Pattern:</b> fighting arcade spend is about ¥54, claw arcade spend is about ¥105, and Mr. Zhou spends ¥15,000 to ¥30,000 a month on strategy. A ¥648 purchase rewards 200 people. <b>People fund:</b> power, status, and their group. <b>Action:</b> give free players useful roles and make large purchases help the group.' },
-    { word: 'SHIP', color: 'var(--teal)', text: "<b>Mechanism:</b> Steam lowers the cost of testing the market. <b>Pattern:</b> a team of 5 has money for 12 months, while a local license can take 18. More than 75 percent of Developer Zhang's Steam Global players are in China. <b>Action:</b> prove demand on Steam before paying for a local release." },
+    { word: 'PLAY', color: 'var(--gold)', text: 'Visible progress starts conversation. Honor of Kings has rank, and a new friend asks for it. At Street Jiliehuo, the winner stays on display. People want a game their group knows and progress they can show. Make that progress visible and easy to compare.' },
+    { word: 'INVEST', color: 'var(--violet)', text: "Players buy after they care. Genshin spends 6 weeks on one character's story and music, then keeps that character in the player's collection. Investment goes into characters, story, saved collections, and regular new content. Plan the next reason to return before release." },
+    { word: 'EARN', color: 'var(--pink)', text: 'The group makes spending matter. Fighting arcade spend is about ¥54, claw arcade spend is about ¥105, and Mr. Zhou spends ¥15,000 to ¥30,000 a month on strategy. A ¥648 purchase rewards 200 people. Give every player a useful role and make large purchases help the group.' },
+    { word: 'TEST', color: 'var(--teal)', text: "WeChat Mini Games open without a download and can launch in about 2 weeks. Build many small games that mix these ideas differently. Keep the combinations players share, return to, and pay for. Steam Global can test Chinese PC demand too: more than 75 percent of Developer Zhang's players are in China." },
   ],
 };
 

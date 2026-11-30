@@ -1,7 +1,7 @@
 /**
  * Cabinet 01, Battle Arena: a one-lane Honor of Kings style push.
  *
- * Research mechanics built into play:
+ * Player behaviours built into play:
  *  - Tower aggro rule: hitting the enemy hero inside the enemy tower's range
  *    makes the tower switch to you.
  *  - A "cosmetic" skin for RMB 88 that secretly speeds up attack recovery.
@@ -1272,11 +1272,11 @@ export class BattleScene extends Phaser.Scene {
       felt += `It is now ${clockText(ladder.matches)}. The star you lost is one match away.`;
     }
 
-    const finding = won
+    const insight = won
       ? {
         quote: answer('alex-1').a,
         who: 'ALEX · HONOR OF KINGS PLAYER',
-        point: `<b>The mechanism is visible progress.</b> Your win became a star on a rank that friends can compare. Alex says a new friend asks that rank. The match gives people something to discuss after it ends.`,
+        point: `Your win became a star on a rank that friends can compare. Alex says a new friend asks that rank. The match gives people something to discuss after it ends.`,
       }
       : {
         quote: answer('alex-3').a,
@@ -1297,7 +1297,7 @@ export class BattleScene extends Phaser.Scene {
         { label: `RANK · ${after.name.toUpperCase()} ${after.stars}/${STARS_PER_TIER}`, value: won ? '+1 STAR' : '-1 STAR' },
       ],
       felt,
-      finding,
+      insight,
       onReplay: () => this.scene.restart(),
       onExit: () => this.scene.start('Arcade', { from: 'battle' }),
       replayLabel: 'One more match?',

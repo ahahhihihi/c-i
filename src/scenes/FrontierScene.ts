@@ -987,23 +987,23 @@ export class FrontierScene extends Phaser.Scene {
         + 'A pink price tag sat next to every timer the whole time.';
     }
 
-    let finding: { quote: string; who: string; point: string };
+    let insight: { quote: string; who: string; point: string };
     const zhou = 'MR. ZHOU · STRATEGY GAME PLAYER · SPENDS ¥15,000 TO ¥30,000 A MONTH';
     if (this.allyBought) {
-      finding = {
+      insight = {
         quote: answer('mr-zhou-2').a,
         who: zhou,
-        point: `The mechanism is a useful role for every player. Free players scout and guard. A paying player gets power and gives a gift to 200 people. Your ¥${spent} is a small part of Mr. Zhou's cheapest month, ¥15,000.`,
+        point: `Free players scout and guard. A paying player gets power and gives a gift to 200 people. Your ¥${spent} is a small part of Mr. Zhou's cheapest month, ¥15,000.`,
       };
     } else if (this.purchases >= 3) {
-      finding = {
+      insight = {
         quote: answer('xiao-mei-2').a,
         who: 'XIAO MEI · PLAYS THE CLAW MACHINES AT FENGYUN ZAIQI',
         point: `The pattern starts with easy payment. You paid ${this.purchases} times and spent ¥${spent}. Strategy games add a group: the purchase can make the buyer stronger and give something to everyone around them.`,
       };
     } else {
       const why = 'Mr. Zhou pays ¥15,000 to ¥30,000 a month for speed and power. Free players give him a group to lead, protect, and help.';
-      finding = {
+      insight = {
         quote: answer('mr-zhou-1').a,
         who: zhou,
         point: spent > 0
@@ -1024,7 +1024,7 @@ export class FrontierScene extends Phaser.Scene {
         { label: 'Seconds skipped', value: `${skipped}s` },
       ],
       felt,
-      finding,
+      insight,
       onReplay: () => this.scene.restart(),
       onExit: () => this.scene.start('Arcade', { from: 'frontier' }),
     });

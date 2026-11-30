@@ -16,7 +16,7 @@ import {
 import { NPCS } from '../data/dialogues';
 import {
   WINGS, HALL_W, ENTRANCE, NPC_PLACES, VENUES, BUY_A_WIN, PRICE_OF_A_MINUTE, LICENSE_WALL,
-  TOKEN_TRAY, DESIGN_NOTES, CONCLUSION, REAL_SPEND, wingAt, type Wing, type WingId,
+  TOKEN_TRAY, ITERATE_LOOP, DESIGN_NOTES, CONCLUSION, REAL_SPEND, wingAt, type Wing, type WingId,
 } from '../data/museum';
 import { INTRO as BATTLE_INTRO } from './BattleScene';
 import { INTRO as REALM_INTRO } from './RealmScene';
@@ -342,7 +342,7 @@ export class ArcadeScene extends Phaser.Scene {
         id: 'buy-a-win', kind: 'exhibit', wing: 'skill', x: cx, y: 330, px: cx, py: 124, verb: 'Read', name: 'how games spread',
         color: C.amber, hit: new Phaser.Geom.Rectangle(1430, 140, 180, 110),
         use: () => showExhibit({ kicker: 'LESSON 1 · MAKE PROGRESS SOCIAL', title: 'How does a game become the one friends choose?', accent: 'gold',
-          tabs: [{ id: 'baw', label: 'Mechanism and evidence', content: BUY_A_WIN }], onClose: () => this.markVisited('buy-a-win') }),
+          tabs: [{ id: 'baw', label: 'How it works', content: BUY_A_WIN }], onClose: () => this.markVisited('buy-a-win') }),
       });
     }
 
@@ -374,7 +374,7 @@ export class ArcadeScene extends Phaser.Scene {
             this.tweens.add({ targets: m, y: WALL_LINE - 40, x: m.x + (Math.random() * 20 - 10), duration: 700 + Math.random() * 600, delay: i * 30, ease: 'Bounce.out', onComplete: () => m.destroy() });
           }
           this.time.delayedCall(650, () => showExhibit({ kicker: 'LESSON 2 · MAKE PLAYERS CARE FIRST', title: 'What makes players want the next thing?', accent: 'violet',
-            tabs: [{ id: 'pom', label: 'Mechanism and evidence', content: PRICE_OF_A_MINUTE }], onClose: () => this.markVisited('marbles') }));
+            tabs: [{ id: 'pom', label: 'How it works', content: PRICE_OF_A_MINUTE }], onClose: () => this.markVisited('marbles') }));
         },
       });
     }
@@ -424,7 +424,7 @@ export class ArcadeScene extends Phaser.Scene {
             this.tweens.add({ targets: c, y: WALL_LINE - 78 + Math.random() * 6, x: c.x + Math.random() * 16 - 8, duration: 500, delay: i * 24, ease: 'Bounce.out',
               onComplete: () => this.tweens.add({ targets: c, alpha: 0, duration: 800, delay: 600, onComplete: () => c.destroy() }) });
           }
-          this.time.delayedCall(1500, () => showExhibit({ kicker: 'BACKSTAGE · USE STEAM FIRST', title: 'The sound that sold the room', accent: 'teal',
+          this.time.delayedCall(1500, () => showExhibit({ kicker: 'BACKSTAGE · TEST, LEARN, REPEAT', title: 'The sound that sold the room', accent: 'teal',
             tabs: [{ id: 'tt', label: 'Manager Liu', content: TOKEN_TRAY }], onClose: () => this.markVisited('tray') }));
         },
       });
@@ -433,20 +433,23 @@ export class ArcadeScene extends Phaser.Scene {
     // Backstage: the license wall (frame 3650..3850, 140..232)
     {
       const cx = 3750;
-      label(this, cx, 148, 'WAITING FOR A LICENSE', { font: FONT.display, size: 13, color: HEX.teal, align: 'center' }).setOrigin(0.5, 0).setDepth(4);
-      label(this, 3664, 172, 'MONEY LEFT', { font: FONT.mono, size: 12, color: HEX.muted }).setDepth(4);
-      label(this, 3664, 200, 'LICENSE WAIT', { font: FONT.mono, size: 12, color: HEX.muted }).setDepth(4);
+      label(this, cx, 148, 'TEST BEFORE YOU SCALE', { font: FONT.display, size: 13, color: HEX.teal, align: 'center' }).setOrigin(0.5, 0).setDepth(4);
+      label(this, 3664, 172, 'MINI GAME TEST', { font: FONT.mono, size: 12, color: HEX.muted }).setDepth(4);
+      label(this, 3664, 200, 'LOCAL RELEASE', { font: FONT.mono, size: 12, color: HEX.muted }).setDepth(4);
       const bars = this.add.graphics().setDepth(4);
       bars.fillStyle(0x1a2a2a, 1).fillRect(3664, 188, 130, 8).fillRect(3664, 216, 130, 8);
-      bars.fillStyle(C.teal, 1).fillRect(3664, 188, 130 * (12 / 18), 8);
+      bars.fillStyle(C.teal, 1).fillRect(3664, 188, 10, 8);
       bars.fillStyle(C.red, 1).fillRect(3664, 216, 130, 8);
-      label(this, 3836, 186, '12 mo', { font: FONT.mono, size: 12, color: HEX.teal }).setOrigin(1, 0).setDepth(4);
-      label(this, 3836, 214, '18 mo', { font: FONT.mono, size: 12, color: HEX.red }).setOrigin(1, 0).setDepth(4);
+      label(this, 3836, 186, '≈ 2 wk', { font: FONT.mono, size: 12, color: HEX.teal }).setOrigin(1, 0).setDepth(4);
+      label(this, 3836, 214, 'up to 18 mo', { font: FONT.mono, size: 12, color: HEX.red }).setOrigin(1, 0).setDepth(4);
       this.addStation({
         id: 'license', kind: 'exhibit', wing: 'backstage', x: cx, y: 330, px: cx, py: 124, verb: 'Read', name: 'the license wall',
         color: C.teal, hit: new Phaser.Geom.Rectangle(3650, 140, 200, 110),
-        use: () => showExhibit({ kicker: 'BACKSTAGE · USE STEAM FIRST', title: 'Test Chinese demand first', accent: 'teal',
-          tabs: [{ id: 'lic', label: 'The license wait', content: LICENSE_WALL }], onClose: () => this.markVisited('license') }),
+        use: () => showExhibit({ kicker: 'BACKSTAGE · TEST, LEARN, REPEAT', title: 'Test small games before you scale', accent: 'teal',
+          tabs: [
+            { id: 'test', label: 'Test and iterate', content: ITERATE_LOOP },
+            { id: 'lic', label: 'Routes to market', content: LICENSE_WALL },
+          ], onClose: () => this.markVisited('license') }),
       });
     }
   }
@@ -522,7 +525,7 @@ export class ArcadeScene extends Phaser.Scene {
       ['PLAY', 'make progress social', HEX.amber],
       ['INVEST', 'make players care first', HEX.violet],
       ['EARN', 'give every player a role', HEX.pink],
-      ['SHIP', 'use Steam first', HEX.teal],
+      ['TEST', 'test, learn, repeat', HEX.teal],
     ];
     rows.forEach(([w, line, col], i) => {
       neonText(this, 4056, 170 + i * 18, w, { size: 13, color: '#ffffff', glow: col, blur: 8 }).setDepth(4);

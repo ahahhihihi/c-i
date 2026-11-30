@@ -1,7 +1,7 @@
 /**
  * Simulated spending across the whole visit. Games and hub exhibits record
  * what the visitor "spent", and the exit receipt compares it with the money
- * real players spent in the fieldwork. Resets when the page reloads.
+ * the people in the museum actually spent. Resets when the page reloads.
  */
 
 export type SpendKind = 'arcade' | 'claw' | 'moba' | 'rpg' | 'slg';

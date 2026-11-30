@@ -2,7 +2,7 @@
 // Runs the 10 properties from design.md as exhaustive for-all checks.
 // Usage: node tools/check-content.mjs   (exit 0 = all pass)
 import { build } from 'esbuild';
-import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 
 function walk(dir) {
@@ -96,7 +96,7 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
 
 // Feature: lessons-from-china, Property 5: no lesson labels inside answers
 {
-  const LABELS = ['WHERE THEY ALREADY ARE', 'YOU SET THE PRICE', 'THEY KEEP THEIR STUFF', 'LESSON 1', 'LESSON 2', 'LESSON 3'];
+  const LABELS = ['WHAT PEOPLE PLAY', 'WHERE INVESTMENT GOES', 'WHAT EARNS THE MOST', 'THE ROUTE IN', 'LESSON 1', 'LESSON 2', 'LESSON 3'];
   let bad = [];
   for (const n of NPCS) for (const q of n.questions) {
     const t = (q.q + ' ' + q.a + ' ' + (q.takeaway ?? '')).toUpperCase();
@@ -129,13 +129,13 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
 {
   let bad = [];
   const w = Object.fromEntries(M.WINGS.map(x => [x.id, x]));
-  if (w.skill.tag !== 'LESSON 1' || w.skill.word !== 'WHERE THEY ALREADY ARE') bad.push('skill');
-  if (w.time.tag !== 'LESSON 3' || w.time.word !== 'THEY KEEP THEIR STUFF') bad.push('time');
-  if (w.speed.tag !== 'LESSON 2' || w.speed.word !== 'YOU SET THE PRICE') bad.push('speed');
+  if (w.skill.tag !== 'LESSON 1' || w.skill.word !== 'WHAT PEOPLE PLAY') bad.push('skill');
+  if (w.time.tag !== 'LESSON 3' || w.time.word !== 'WHERE INVESTMENT GOES') bad.push('time');
+  if (w.speed.tag !== 'LESSON 2' || w.speed.word !== 'WHAT EARNS THE MOST') bad.push('speed');
   const pts = M.CONCLUSION.points;
   if (pts.length !== 4) bad.push(`conclusion ${pts.length}`);
   const words = pts.map(p => p.word).join(',');
-  if (words !== 'WHERE,PRICE,KEEP,STEAM') bad.push(`words ${words}`);
+  if (words !== 'PLAY,INVEST,EARN,SHIP') bad.push(`words ${words}`);
   if (!pts[3].text.includes('Steam Global')) bad.push('door text');
   if (!M.LICENSE_WALL.includes('12 months') || !M.LICENSE_WALL.includes('18 months') || !M.LICENSE_WALL.includes('Steam')) bad.push('license wall');
   if (M.ENTRANCE.teaser.length !== 3) bad.push('teaser');
@@ -165,7 +165,6 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
   const xr = M.WINGS.map(x => `${x.x0}-${x.x1}`).join(',');
   if (xr !== '0-760,760-1640,1640-2520,2520-3400,3400-3960,3960-4400') bad.push(`ranges ${xr}`);
   for (const k of ['skill', 'time', 'speed']) if (!M.VENUES[k]) bad.push(`venues ${k}`);
-  for (const g of ['guide-intro', 'guide-outro', ...M.WINGS.map(x => `guide-${x.id}`)]) if (!g) bad.push('guide');
   const stationIds = (src) => [...src.matchAll(/id: [`']([a-z][a-z0-9-]*)[`']/g)].map(m => m[1]).filter(i => !['battle', 'realm', 'frontier', 'map'].includes(i) && !i.startsWith('v-')).sort().join(',');
   if (stationIds(oldArcade) !== stationIds(arcade)) bad.push('station ids changed');
   try { execSync('git diff --quiet HEAD -- src/wallet.ts'); } catch { bad.push('wallet.ts modified'); }
@@ -173,25 +172,13 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
   bad.length ? fail('P9 platform', bad.join(' | ')) : pass('P9 platform');
 }
 
-// Feature: lessons-from-china, Property 10: pipeline coverage
+// Feature: lessons-from-china, Property 10: presentation does not expose stale audio
 {
+  const modal = read('src/ui/modals.ts');
   let bad = [];
-  let lines = [];
-  try { lines = JSON.parse(read('tools/lines.json')); } catch { bad.push('lines.json missing'); }
-  const ids = NPCS.flatMap(n => n.questions.map(q => q.id));
-  for (const id of ids) {
-    if (!lines.some(l => l.id === id)) bad.push(`lines.json ${id}`);
-    const mp3 = `audio/${id}.mp3`;
-    if (!existsSync(mp3) || statSync(mp3).size < 1000) bad.push(`audio ${id}`);
-  }
-  let source = '';
-  try { source = read('audio/notebooklm/source.md'); } catch { bad.push('source.md missing'); }
-  if (source) {
-    for (const n of NPCS) for (const q of n.questions) if (!source.includes(q.a.slice(0, 40))) bad.push(`source ${q.id}`);
-    for (const w of M.WINGS) if (w.headline && !source.includes(w.headline)) bad.push(`source headline ${w.id}`);
-    for (const p of M.CONCLUSION.points) if (!source.includes(p.text.slice(0, 40))) bad.push(`source conclusion ${p.word}`);
-  }
-  bad.length ? fail('P10 pipeline', bad.slice(0, 8).join(' | ')) : pass('P10 pipeline');
+  if (/voice-toggle|speech\.|Voice on|Voice off/.test(modal)) bad.push('interview voice UI remains');
+  if (/mm-guide|toggleGuide|guideAudio|speech\./.test(arcade)) bad.push('audio guide UI remains');
+  bad.length ? fail('P10 no audio UI', bad.join(' | ')) : pass('P10 no audio UI');
 }
 
 console.log(failures ? `\n${failures} check(s) FAILED` : '\nAll content checks passed.');

@@ -27,8 +27,8 @@ export const INTRO: GameIntro = {
   number: '01',
   genre: 'MOBA',
   title: 'Battle Arena',
-  realWorld: 'Based on Honor of Kings. It is on WeChat, the app people already use.',
-  pitch: 'Walk one lane with your minions. Hit enemy minions for gold. Break the red tower and take a star for your rank. People play this kind of game because their friends are already on it.',
+  realWorld: 'Based on Honor of Kings, the game people play because their friends are already on WeChat.',
+  pitch: 'Walk one lane with your minions. Break the red tower and take a star. The shop will offer a skin that is sold as a look and also makes you faster.',
   controls: [['WASD', 'Move'], ['Space', 'Attack (hold it down)'], ['J', 'Slam (hits everyone near you)'], ['Esc', 'Pause']],
   goal: 'Break the red tower before the other team breaks yours.',
   accent: 'gold',
@@ -1276,12 +1276,12 @@ export class BattleScene extends Phaser.Scene {
       ? {
         quote: answer('alex-2').a,
         who: 'ALEX · HONOR OF KINGS PLAYER',
-        point: `<b>The skin did what Alex said.</b> You pay a little, and you attack faster. The shop still calls it a look. People buy it because their friends already play, and friends ask about rank.`,
+        point: `<b>This is why the shop makes money.</b> The skin is sold as a look, and it also makes you faster. Alex pays for that. He is here because his friends are already here. A new friend asks his rank.`,
       }
       : {
         quote: answer('alex-3').a,
         who: 'ALEX · HONOR OF KINGS PLAYER',
-        point: `<b>The rank keeps you playing.</b> Alex stays up until 2 AM after a lost star, because it feels one game away. He also stays because his friends already play. The game is on WeChat, which they already use.`,
+        point: `<b>This is why people are still in the game at 2 AM.</b> Alex wins about half the time, so a lost star feels one match away. He also stays because his friends are already on it. The game is on WeChat.`,
       };
 
     showDebrief({

@@ -23,8 +23,8 @@ export const INTRO: GameIntro = {
   number: '02',
   genre: 'RPG',
   title: 'Lost Realm',
-  realWorld: 'Based on Genshin Impact and Fantasy Westward Journey. What you buy stays with you.',
-  pitch: 'Find three pieces of a heart and read the story. This game saves your pages and your best time. They are still here when you come back.',
+  realWorld: 'Based on Genshin Impact and Fantasy Westward Journey. Investors want games that can keep selling every week.',
+  pitch: 'Find three pieces of a heart and read the story. This game saves your pages and your best time. A saved account gives the next character, pass, or item someone to sell to.',
   controls: [['WASD', 'Move'], ['SPACE / Click', 'Attack'], ['SHIFT', 'Roll out of the way'], ['E', 'Talk or pick up'], ['ESC', 'Pause']],
   accent: 'violet',
   goal: 'Beat the spirits and collect the three heart pieces. Then break Yue\'s shield and set Yue free. The game saves your story pages and your best time.',
@@ -1128,11 +1128,11 @@ export class RealmScene extends Phaser.Scene {
   }
 
   private finding(): { quote: string; who: string; point: string } {
-    const yuki = speakerOf('yuki-3');
+    const yuki = speakerOf('yuki-1');
     return {
-      quote: answer('yuki-3').a,
+      quote: answer('yuki-1').a,
       who: `${yuki.name} · ${yuki.role}`,
-      point: 'When your credits run out, an arcade machine forgets you. This game saved your pages. Yuki pays for games that keep her story and her gear for years. People come back for what is still theirs.',
+      point: 'The company spends 6 weeks on one character before Yuki can buy it. She already knows the music and story when the shop opens. Her saved account gives the game years to sell her the next character.',
     };
   }
 

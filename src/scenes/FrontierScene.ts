@@ -24,8 +24,8 @@ export const INTRO: GameIntro = {
   number: '03',
   genre: 'SLG · STRATEGY',
   title: 'Frontier',
-  realWorld: 'Based on Rise of Kingdoms and other strategy games. The price stays high, and people still pay it.',
-  pitch: 'Build a town and keep it safe through three raids. Every timer has a pink button. Pay, and the wait is skipped. The game does not ask you to confirm.',
+  realWorld: 'Based on strategy games like Rise of Kingdoms. A few players pay a high price. A lot of people play free.',
+  pitch: 'Keep your town safe through three raids. Every wait has a price. One tap skips it. One pack can also buy help for the whole group.',
   controls: [['Mouse', 'Give jobs, build and buy'], ['+ / −', 'Move a worker to a job'], ['Esc', 'Pause']],
   goal: 'Keep your town safe through 3 raids. Build walls and towers, and put workers on guard. Make sure everyone has food.',
   accent: 'cyan',
@@ -993,16 +993,16 @@ export class FrontierScene extends Phaser.Scene {
       finding = {
         quote: answer('mr-zhou-2').a,
         who: zhou,
-        point: `Your ¥${spent} is a small part of his cheapest month. When he buys one pack, 200 free players get a gift and stay in the game. The price stays high, and he keeps paying it.`,
+        point: `One pack from a player like Mr. Zhou gives a gift to 200 free players. Your ¥${spent} is a small part of his cheapest month, ¥15,000. The money is in the person who pays for the group.`,
       };
     } else if (this.purchases >= 3) {
       finding = {
         quote: answer('xiao-mei-2').a,
         who: 'XIAO MEI · PLAYS THE CLAW MACHINES AT FENGYUN ZAIQI',
-        point: `You paid ${this.purchases} times and spent ¥${spent} in one short game. Xiao Mei pays the same way: one scan, and the money is gone before she adds it up. Mr. Zhou spends ¥15,000 to ¥30,000 a month one pack at a time.`,
+        point: `You paid ${this.purchases} times and spent ¥${spent}. Xiao Mei does the same thing, one scan at a time, until ¥6 has become ¥100. Mr. Zhou does it with packs, until a month is ¥15,000 to ¥30,000.`,
       };
     } else {
-      const why = 'Mr. Zhou says money makes your army faster in these games. Each timer has a price, so skipping the wait is the normal way to play.';
+      const why = 'Mr. Zhou pays ¥15,000 to ¥30,000 a month because money makes the army faster. The price stays high. That is the business.';
       finding = {
         quote: answer('mr-zhou-1').a,
         who: zhou,

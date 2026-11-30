@@ -2,7 +2,6 @@
  * DOM pop-ups shared by every scene: generic modal, interviews, exhibits,
  * game intro cards, and the post-game debrief.
  */
-import { speech } from '../speech';
 import { audio } from '../audio';
 
 export type Accent = 'gold' | 'pink' | 'cyan' | 'violet' | 'teal' | 'red';
@@ -78,7 +77,6 @@ export function showModal(opts: ModalOptions): void {
 }
 
 export function closeModal(): void {
-  speech.stop();
   if (keyHandler) window.removeEventListener('keydown', keyHandler, true);
   keyHandler = null;
   if (current?.parentNode) current.parentNode.removeChild(current);
@@ -126,10 +124,10 @@ export function showDialogue(opts: InterviewOptions): void {
         </div>
       </div>
       <div class="dialogue-response">
-        <p class="response-prompt" id="response-text">Pick a question to hear what ${opts.name} said.</p>
+        <p class="response-prompt" id="response-text">Pick a question to read what ${opts.name} said.</p>
         <div id="response-extra"></div>
         <div class="dialogue-footer">
-          ${speech.supported() ? `<button class="voice-toggle" id="voice-toggle" type="button"></button>` : '<span></span>'}
+          <span></span>
           <button class="btn btn-ghost" id="dialogue-done">Done <kbd>ESC</kbd></button>
         </div>
       </div>
@@ -146,60 +144,20 @@ export function showDialogue(opts: InterviewOptions): void {
       const btns = Array.from(el.querySelectorAll<HTMLButtonElement>('.question-btn'));
       const responseText = el.querySelector('#response-text') as HTMLElement;
       const extra = el.querySelector('#response-extra') as HTMLElement;
-      const voiceBtn = el.querySelector('#voice-toggle') as HTMLButtonElement | null;
-      let revealTimer: number | null = null;
-      let lastIdx = -1;
-
       el.querySelector('#dialogue-done')?.addEventListener('click', closeModal);
-
-      const paintVoice = () => { if (voiceBtn) voiceBtn.textContent = speech.enabled() ? '🔊 Voice on' : '🔇 Voice off'; };
-      paintVoice();
-      voiceBtn?.addEventListener('click', () => {
-        speech.setEnabled(!speech.enabled());
-        paintVoice();
-        if (speech.enabled() && lastIdx >= 0) ask(lastIdx);
-      });
 
       const ask = (idx: number) => {
         const item = opts.questions[idx];
         if (!item) return;
-        lastIdx = idx;
         audio.sfx('click');
         btns.forEach(b => b.classList.remove('active'));
         btns[idx].classList.add('active', 'asked');
-
-        // Words fade in, roughly in step with the voice
-        const words = item.a.split(/(\s+)/);
         responseText.className = 'response-text';
-        responseText.innerHTML = '“' + words.map(w => /\s+/.test(w) ? w : `<span class="word">${w}</span>`).join('') + '”';
-        const spans = Array.from(responseText.querySelectorAll<HTMLElement>('.word'));
-        extra.innerHTML = '';
-        if (revealTimer) window.clearInterval(revealTimer);
-        let shown = 0;
-        const showUpTo = (n: number) => { for (; shown < Math.min(n, spans.length); shown++) spans[shown].classList.add('on'); };
-        const finish = () => {
-          showUpTo(spans.length);
-          if (revealTimer) window.clearInterval(revealTimer);
-          revealTimer = null;
-          if (item.takeaway) extra.innerHTML = `<div class="response-takeaway"><b>WHAT THIS SHOWS</b>${item.takeaway}</div>`;
-          if (item.codes?.length) extra.innerHTML += `<div class="code-tags">${item.codes.map(c => `<span class="code-tag">${c}</span>`).join('')}</div>`;
-        };
-
-        const startReveal = (msPerWord: number) => {
-          if (revealTimer) window.clearInterval(revealTimer);
-          revealTimer = window.setInterval(() => { showUpTo(shown + 1); if (shown >= spans.length) finish(); }, msPerWord);
-        };
-        if (speech.enabled()) {
-          startReveal(330);
-          // A recorded clip tells us its length, so the words keep pace with it
-          speech.speak(item.a, opts.name, {
-            id: item.id,
-            onStart: (ms) => { if (ms) startReveal(Math.max(80, (ms * 0.92) / spans.length)); },
-            onEnd: finish,
-          });
-        } else {
-          startReveal(28);
-        }
+        responseText.textContent = `“${item.a}”`;
+        extra.innerHTML = item.takeaway
+          ? `<div class="response-takeaway"><b>WHAT THIS SHOWS</b>${item.takeaway}</div>`
+          : '';
+        if (item.codes?.length) extra.innerHTML += `<div class="code-tags">${item.codes.map(c => `<span class="code-tag">${c}</span>`).join('')}</div>`;
       };
 
       btns.forEach((btn, i) => btn.addEventListener('click', () => ask(i)));

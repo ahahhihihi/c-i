@@ -10,7 +10,6 @@ import { setHint, setLocation } from '../view';
 import { TEX_SCALE, spawnSim } from '../sims';
 import { FONT, HEX, C, neonText, label, cinematicCamera, toHex } from '../theme';
 import { wallet } from '../wallet';
-import { speech } from '../speech';
 import {
   showModal, closeModal, showDialogue, showExhibit, showGameIntro, isModalOpen, type GameIntro,
 } from '../ui/modals';
@@ -342,7 +341,7 @@ export class ArcadeScene extends Phaser.Scene {
       this.addStation({
         id: 'buy-a-win', kind: 'exhibit', wing: 'skill', x: cx, y: 330, px: cx, py: 124, verb: 'Read', name: 'Why everyone plays',
         color: C.amber, hit: new Phaser.Geom.Rectangle(1430, 140, 180, 110),
-        use: () => showExhibit({ kicker: 'LESSON 1 · WHAT I FOUND', title: 'Why does everyone play the same game?', accent: 'gold',
+        use: () => showExhibit({ kicker: 'LESSON 1 · WHAT PEOPLE PLAY', title: 'What are people playing, and why?', accent: 'gold',
           tabs: [{ id: 'baw', label: 'Side by side', content: BUY_A_WIN }], onClose: () => this.markVisited('buy-a-win') }),
       });
     }
@@ -351,7 +350,7 @@ export class ArcadeScene extends Phaser.Scene {
     {
       const x = 2110;
       const img = this.add.image(x, WALL_LINE, 'hub_marbles').setOrigin(0.5, 1).setScale(1.0 / 3).setDepth(WALL_LINE);
-      neonText(this, x, WALL_LINE - 166, 'WHAT DO YOU GET TO KEEP?', { size: 13, color: '#ffffff', glow: HEX.violet, blur: 10 }).setDepth(WALL_LINE + 2);
+      neonText(this, x, WALL_LINE - 166, 'WHAT GETS FUNDED?', { size: 13, color: '#ffffff', glow: HEX.violet, blur: 10 }).setDepth(WALL_LINE + 2);
       const counter = label(this, x + 31, WALL_LINE - 24, '45:00', { font: FONT.mono, size: 12, color: HEX.violet })
         .setOrigin(0.5).setDepth(WALL_LINE + 2);
       // Marbles trickle down the tiers forever
@@ -374,8 +373,8 @@ export class ArcadeScene extends Phaser.Scene {
             const m = this.add.circle(x - 40 + Math.random() * 80, WALL_LINE - 140, 2.8, 0xffffff).setDepth(WALL_LINE + 1);
             this.tweens.add({ targets: m, y: WALL_LINE - 40, x: m.x + (Math.random() * 20 - 10), duration: 700 + Math.random() * 600, delay: i * 30, ease: 'Bounce.out', onComplete: () => m.destroy() });
           }
-          this.time.delayedCall(650, () => showExhibit({ kicker: 'LESSON 3 · WHAT I FOUND', title: 'What do you get to keep?', accent: 'violet',
-            tabs: [{ id: 'pom', label: 'What stays', content: PRICE_OF_A_MINUTE }], onClose: () => this.markVisited('marbles') }));
+          this.time.delayedCall(650, () => showExhibit({ kicker: 'LESSON 3 · WHERE INVESTMENT GOES', title: 'Where is investment going?', accent: 'violet',
+            tabs: [{ id: 'pom', label: 'What sells again', content: PRICE_OF_A_MINUTE }], onClose: () => this.markVisited('marbles') }));
         },
       });
     }
@@ -396,7 +395,6 @@ export class ArcadeScene extends Phaser.Scene {
         color: C.pink, hit: new Phaser.Geom.Rectangle(x - 44, WALL_LINE - 172, 88, 176), tick, sprite: img,
         use: () => {
           this.markVisited('claw');
-          this.stopGuide();
           audio.sfx('coin');
           this.hideHud(true);
           setHint('');
@@ -426,7 +424,7 @@ export class ArcadeScene extends Phaser.Scene {
             this.tweens.add({ targets: c, y: WALL_LINE - 78 + Math.random() * 6, x: c.x + Math.random() * 16 - 8, duration: 500, delay: i * 24, ease: 'Bounce.out',
               onComplete: () => this.tweens.add({ targets: c, alpha: 0, duration: 800, delay: 600, onComplete: () => c.destroy() }) });
           }
-          this.time.delayedCall(1500, () => showExhibit({ kicker: 'BACKSTAGE · THE RULES', title: 'The sound of the tokens', accent: 'teal',
+          this.time.delayedCall(1500, () => showExhibit({ kicker: 'BACKSTAGE · THE ROUTE IN', title: 'The sound that sold the room', accent: 'teal',
             tabs: [{ id: 'tt', label: 'Manager Liu', content: TOKEN_TRAY }], onClose: () => this.markVisited('tray') }));
         },
       });
@@ -447,7 +445,7 @@ export class ArcadeScene extends Phaser.Scene {
       this.addStation({
         id: 'license', kind: 'exhibit', wing: 'backstage', x: cx, y: 330, px: cx, py: 124, verb: 'Read', name: 'the license wall',
         color: C.teal, hit: new Phaser.Geom.Rectangle(3650, 140, 200, 110),
-        use: () => showExhibit({ kicker: 'BACKSTAGE · THE LICENSE', title: 'Waiting for a license', accent: 'teal',
+        use: () => showExhibit({ kicker: 'BACKSTAGE · THE ROUTE IN', title: 'A route into the Chinese market', accent: 'teal',
           tabs: [{ id: 'lic', label: 'The license wait', content: LICENSE_WALL }], onClose: () => this.markVisited('license') }),
       });
     }
@@ -487,7 +485,6 @@ export class ArcadeScene extends Phaser.Scene {
         id: `npc-${npc.id}`, kind: 'npc', wing: place.wing, x, y: y + 6, px: x, py: y - 72, verb: 'Talk to', name: npc.name,
         color: wing.color, hit: new Phaser.Geom.Rectangle(x - 22, y - 52, 44, 86), tick, sprite, extra: pb,
         use: () => {
-          this.stopGuide();
           showDialogue({
           name: npc.name, role: npc.role, where, accent: wing.accent,
           portrait: this.portrait(`sim_${npc.id}`),
@@ -520,19 +517,19 @@ export class ArcadeScene extends Phaser.Scene {
   private buildExit(): void {
     // Conclusion wall text (frame 4010..4246, 132..236)
     const cx = 4133;
-    label(this, cx, 140, "WHAT I'D TAKE BACK", { font: FONT.display, size: 13, color: HEX.gold, align: 'center' }).setOrigin(0.5, 0).setDepth(4);
+    label(this, cx, 140, 'THREE ANSWERS', { font: FONT.display, size: 13, color: HEX.gold, align: 'center' }).setOrigin(0.5, 0).setDepth(4);
     const rows: [string, string, string][] = [
-      ['WHERE', 'where they already are', HEX.amber],
-      ['PRICE', 'you set the price', HEX.pink],
-      ['KEEP', 'they keep their stuff', HEX.violet],
-      ['STEAM', 'no license on Steam', HEX.teal],
+      ['PLAY', 'what people play', HEX.amber],
+      ['INVEST', 'where investment goes', HEX.violet],
+      ['EARN', 'what earns the most', HEX.pink],
+      ['SHIP', 'put the game on Steam', HEX.teal],
     ];
     rows.forEach(([w, line, col], i) => {
       neonText(this, 4056, 170 + i * 18, w, { size: 13, color: '#ffffff', glow: col, blur: 8 }).setDepth(4);
       label(this, 4090, 170 + i * 18, line, { size: 12.5, color: '#d8d4f0' }).setOrigin(0, 0.5).setDepth(4);
     });
     this.addStation({
-      id: 'conclusion', kind: 'exhibit', wing: 'exit', x: cx, y: 330, px: cx, py: 116, verb: 'Read', name: "what I'd take back",
+      id: 'conclusion', kind: 'exhibit', wing: 'exit', x: cx, y: 330, px: cx, py: 116, verb: 'Read', name: 'three answers',
       color: C.gold, hit: new Phaser.Geom.Rectangle(4002, 132, 262, 110),
       use: () => this.showConclusion(),
     });
@@ -559,7 +556,7 @@ export class ArcadeScene extends Phaser.Scene {
 
   private showConclusion(): void {
     showModal({
-      kicker: "WHAT I'D TAKE BACK", title: CONCLUSION.title, accent: 'gold', className: 'conclusion-modal',
+      kicker: 'THREE ANSWERS', title: CONCLUSION.title, accent: 'gold', className: 'conclusion-modal',
       body: `<div class="conclusion">${CONCLUSION.points.map(p => `
         <div class="c-row"><span class="c-word" style="--c:${p.color}">${p.word}</span><p>${p.text}</p></div>`).join('')}</div>`,
       actions: [{ label: 'Close', kind: 'ghost', key: 'Esc', onClick: closeModal }],
@@ -607,7 +604,7 @@ export class ArcadeScene extends Phaser.Scene {
           <div class="r-foot">THANK YOU FOR PLAYING</div>
         </div>`,
       actions: [
-        { label: "What I'd take back", kind: 'ghost', onClick: () => { closeModal(); this.showConclusion(); } },
+        { label: 'Three answers', kind: 'ghost', onClick: () => { closeModal(); this.showConclusion(); } },
         { label: 'Close', key: 'Esc', onClick: closeModal },
       ],
       onClose: () => this.markVisited('receipt'),
@@ -733,7 +730,6 @@ export class ArcadeScene extends Phaser.Scene {
     this.keys.E.on('down', use);
     this.keys.ENTER.on('down', use);
     this.keys.SPACE.on('down', use);
-    kb.addKey('G').on('down', () => { if (!isModalOpen()) this.toggleGuide(); });
 
     this.input.on('pointerdown', (ptr: Phaser.Input.Pointer) => {
       if (isModalOpen()) return;
@@ -778,8 +774,7 @@ export class ArcadeScene extends Phaser.Scene {
           <span>${w.tag}</span></button>`).join('')}
         <div class="mm-dot"></div>
       </div>
-      <div class="mm-stats"></div>
-      <button class="mm-guide" type="button" hidden><span class="g-icon">🎧</span><span class="g-text"></span><span class="g-bar"><i></i></span></button>`;
+      <div class="mm-stats"></div>`;
     document.getElementById('app')!.appendChild(hud);
     hud.querySelectorAll<HTMLButtonElement>('.mm-seg').forEach(b => b.addEventListener('click', () => {
       if (isModalOpen()) return;
@@ -788,7 +783,6 @@ export class ArcadeScene extends Phaser.Scene {
       this.target = { x, y: Phaser.Math.Clamp(this.player.y, MIN_Y, MAX_Y) };
     }));
     this.hud = hud;
-    hud.querySelector('.mm-guide')!.addEventListener('click', () => this.toggleGuide());
     this.unsubWallet?.();
     this.unsubWallet = wallet.onChange(() => this.updateHud());
     this.updateHud();
@@ -808,60 +802,6 @@ export class ArcadeScene extends Phaser.Scene {
       <span class="spent">¥<b>${wallet.total().toLocaleString()}</b> spent</span>`;
   }
 
-  /* ---------------------------------------------------------------- */
-  /* Audio guide: audio/guide-<wing>.mp3 (made with NotebookLM)         */
-  /* ---------------------------------------------------------------- */
-
-  private guideAudio: HTMLAudioElement | null = null;
-  private guideWing: WingId | null = null;
-
-  private guideId(wing: WingId): string | null {
-    const id = wing === 'entrance' ? 'guide-intro' : wing === 'exit' ? 'guide-outro' : `guide-${wing}`;
-    if (speech.hasClip(id)) return id;
-    if (wing === 'entrance' && speech.hasClip('guide')) return 'guide';
-    return null;
-  }
-
-  private refreshGuide(): void {
-    const btn = this.hud?.querySelector<HTMLButtonElement>('.mm-guide');
-    if (!btn) return;
-    const wing = this.currentWing?.id ?? 'entrance';
-    const id = this.guideId(wing);
-    const playing = this.guideAudio && !this.guideAudio.paused;
-    btn.hidden = !id && !playing;
-    const name = wing === 'entrance' ? 'the welcome' : wing === 'exit' ? 'the ending' : `this wing`;
-    (btn.querySelector('.g-text') as HTMLElement).textContent = playing
-      ? (this.guideWing === wing ? 'Stop the audio guide  (G)' : 'Stop the audio guide  (G)')
-      : `Listen to ${name}  (G)`;
-    btn.classList.toggle('playing', !!playing);
-  }
-
-  private toggleGuide(): void {
-    if (this.guideAudio && !this.guideAudio.paused) { this.stopGuide(); return; }
-    const wing = this.currentWing?.id ?? 'entrance';
-    const id = this.guideId(wing);
-    const url = id ? speech.clipUrl(id) : undefined;
-    if (!url) return;
-    speech.stop();
-    audio.setMode('none');
-    const a = new Audio(url);
-    this.guideAudio = a;
-    this.guideWing = wing;
-    const bar = this.hud?.querySelector<HTMLElement>('.g-bar i');
-    a.ontimeupdate = () => { if (bar && a.duration) bar.style.width = `${(a.currentTime / a.duration) * 100}%`; };
-    a.onended = () => this.stopGuide();
-    a.play().catch(() => this.stopGuide());
-    this.refreshGuide();
-  }
-
-  private stopGuide(): void {
-    if (this.guideAudio) { this.guideAudio.onended = null; this.guideAudio.pause(); this.guideAudio = null; }
-    const bar = this.hud?.querySelector<HTMLElement>('.g-bar i');
-    if (bar) bar.style.width = '0%';
-    audio.setMode('arcade');
-    this.refreshGuide();
-  }
-
   private hideHud(hidden: boolean): void {
     this.hud?.classList.toggle('hidden', hidden);
   }
@@ -877,13 +817,11 @@ export class ArcadeScene extends Phaser.Scene {
 
   private onShutdown(): void {
     this.events.off(Phaser.Scenes.Events.RESUME, this.onResume, this);
-    this.stopGuide();
     this.hud?.remove();
     this.hud = null;
     this.unsubWallet?.();
     this.unsubWallet = null;
     this.input.setDefaultCursor('default');
-    speech.stop();
     setHint('');
     setLocation('');
   }
@@ -999,7 +937,6 @@ export class ArcadeScene extends Phaser.Scene {
       this.currentWing = wing;
       setLocation(wing.venue ? `${wing.tag} · ${wing.venue.name.toUpperCase()}` : wing.tag);
       if (wing.word && wing.id !== 'entrance') audio.sfx('whoosh');
-      this.refreshGuide();
     }
     if (busy) setHint('');
     else if (best) setHint(`<kbd>E</kbd> <b style="color:${toHex(best.color)}">${best.verb} ${best.name}</b>`);

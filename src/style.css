@@ -189,8 +189,6 @@ body { font-family: var(--font-ui); color: var(--fg); -webkit-font-smoothing: an
 
 .dialogue-response { padding: 22px 26px; display: flex; flex-direction: column; }
 .response-text { font: 400 20px/1.6 var(--font-ui); color: var(--fg); }
-.response-text .word { opacity: 0; transition: opacity 0.12s ease; }
-.response-text .word.on { opacity: 1; }
 .response-prompt { font-size: 17px; color: var(--muted); font-style: italic; }
 .response-takeaway {
   margin-top: 18px; padding: 12px 14px; border-left: 3px solid var(--accent);
@@ -200,12 +198,6 @@ body { font-family: var(--font-ui); color: var(--fg); -webkit-font-smoothing: an
 .code-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .code-tag { font: 500 11px var(--font-mono); background: #ffffff0a; color: var(--muted); border: 1px solid #ffffff1a; padding: 4px 8px; border-radius: 999px; }
 .dialogue-footer { margin-top: auto; padding-top: 16px; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
-
-.voice-toggle {
-  padding: 8px 14px; font: 500 13px var(--font-ui); color: var(--soft);
-  background: transparent; border: 1px solid #ffffff22; border-radius: 999px; cursor: pointer;
-}
-.voice-toggle:hover { color: var(--accent); border-color: var(--accent); }
 
 /* ---------- Exhibit ---------- */
 .exhibit-modal { max-width: 900px; }
@@ -415,19 +407,6 @@ body { font-family: var(--font-ui); color: var(--fg); -webkit-font-smoothing: an
 .r-note { margin: 8px 0 0 !important; padding: 8px 10px; background: #1d1a260d; border-radius: 4px; color: #1d1a26; font-size: 13px; }
 .r-barcode { height: 24px; margin: 10px 0 4px; background: repeating-linear-gradient(90deg, #1d1a26 0 2px, transparent 2px 4px, #1d1a26 4px 7px, transparent 7px 9px, #1d1a26 9px 10px, transparent 10px 13px); }
 .r-foot { text-align: center; font-size: 12px; letter-spacing: 0.24em; color: #6b6680; }
-
-.mm-guide {
-  display: flex; align-items: center; gap: 8px;
-  width: fit-content; margin-bottom: 6px; padding: 6px 12px;
-  font: 500 12px var(--font-mono); color: var(--fg);
-  background: #0d0b1acc; border: 1px solid #ffd07866; border-radius: 999px; cursor: pointer;
-}
-.mm-guide[hidden] { display: none; }
-.mm-guide:hover { border-color: var(--gold); color: var(--gold); }
-.mm-guide.playing { border-color: var(--gold); }
-.g-bar { display: none; width: 80px; height: 4px; background: #ffffff22; border-radius: 2px; overflow: hidden; }
-.mm-guide.playing .g-bar { display: block; }
-.g-bar i { display: block; height: 100%; width: 0; background: var(--gold); }
 
 /* Conclusion modal: keep the button on screen */
 .conclusion { gap: 10px; }

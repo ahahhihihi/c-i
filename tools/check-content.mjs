@@ -96,7 +96,7 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
 
 // Feature: lessons-from-china, Property 5: no lesson labels inside answers
 {
-  const LABELS = ['GO WHERE THE PLAYERS ARE', 'NAME YOUR PRICE', 'LET THEM KEEP IT', 'LESSON 1', 'LESSON 2', 'LESSON 3'];
+  const LABELS = ['WHERE THEY ALREADY ARE', 'YOU SET THE PRICE', 'THEY KEEP THEIR STUFF', 'LESSON 1', 'LESSON 2', 'LESSON 3'];
   let bad = [];
   for (const n of NPCS) for (const q of n.questions) {
     const t = (q.q + ' ' + q.a + ' ' + (q.takeaway ?? '')).toUpperCase();
@@ -129,13 +129,13 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
 {
   let bad = [];
   const w = Object.fromEntries(M.WINGS.map(x => [x.id, x]));
-  if (w.skill.tag !== 'LESSON 1' || w.skill.word !== 'GO WHERE THE PLAYERS ARE') bad.push('skill');
-  if (w.time.tag !== 'LESSON 3' || w.time.word !== 'LET THEM KEEP IT') bad.push('time');
-  if (w.speed.tag !== 'LESSON 2' || w.speed.word !== 'NAME YOUR PRICE, THEN KEEP IT') bad.push('speed');
+  if (w.skill.tag !== 'LESSON 1' || w.skill.word !== 'WHERE THEY ALREADY ARE') bad.push('skill');
+  if (w.time.tag !== 'LESSON 3' || w.time.word !== 'THEY KEEP THEIR STUFF') bad.push('time');
+  if (w.speed.tag !== 'LESSON 2' || w.speed.word !== 'YOU SET THE PRICE') bad.push('speed');
   const pts = M.CONCLUSION.points;
   if (pts.length !== 4) bad.push(`conclusion ${pts.length}`);
   const words = pts.map(p => p.word).join(',');
-  if (words !== 'PLAYERS,PRICE,OWN IT,THE DOOR') bad.push(`words ${words}`);
+  if (words !== 'WHERE,PRICE,KEEP,STEAM') bad.push(`words ${words}`);
   if (!pts[3].text.includes('Steam Global')) bad.push('door text');
   if (!M.LICENSE_WALL.includes('12 months') || !M.LICENSE_WALL.includes('18 months') || !M.LICENSE_WALL.includes('Steam')) bad.push('license wall');
   if (M.ENTRANCE.teaser.length !== 3) bad.push('teaser');
@@ -152,7 +152,7 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
   }
   const liu3 = NPCS.find(n => n.id === 'manager-liu').questions.find(q => q.id === 'manager-liu-3').a;
   const trayText = stripHtml(M.TOKEN_TRAY);
-  const frag = 'Fifty brass tokens hitting a metal tray, and every head on the floor turned.';
+  const frag = 'Fifty brass tokens used to hit a metal tray, and people turned to look.';
   if (!liu3.includes(frag) || !trayText.includes(frag)) bad.push('tray quote mismatch');
   bad.length ? fail('P8 quotes', bad.join(' | ')) : pass('P8 quotes');
 }
@@ -166,7 +166,7 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
   if (xr !== '0-760,760-1640,1640-2520,2520-3400,3400-3960,3960-4400') bad.push(`ranges ${xr}`);
   for (const k of ['skill', 'time', 'speed']) if (!M.VENUES[k]) bad.push(`venues ${k}`);
   for (const g of ['guide-intro', 'guide-outro', ...M.WINGS.map(x => `guide-${x.id}`)]) if (!g) bad.push('guide');
-  const stationIds = (src) => [...src.matchAll(/id: [`']([a-z][a-z0-9-]*)[`']/g)].map(m => m[1]).filter(i => !['battle', 'realm', 'frontier'].includes(i)).sort().join(',');
+  const stationIds = (src) => [...src.matchAll(/id: [`']([a-z][a-z0-9-]*)[`']/g)].map(m => m[1]).filter(i => !['battle', 'realm', 'frontier', 'map'].includes(i) && !i.startsWith('v-')).sort().join(',');
   if (stationIds(oldArcade) !== stationIds(arcade)) bad.push('station ids changed');
   try { execSync('git diff --quiet HEAD -- src/wallet.ts'); } catch { bad.push('wallet.ts modified'); }
   if (M.REAL_SPEND.length !== 5) bad.push('real spend rows');

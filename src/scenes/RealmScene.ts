@@ -23,8 +23,8 @@ export const INTRO: GameIntro = {
   number: '02',
   genre: 'RPG',
   title: 'Lost Realm',
-  realWorld: 'Based on Genshin Impact and Fantasy Westward Journey, where what you buy stays yours',
-  pitch: "Find three pieces of a lonely guardian's heart and learn its story. This game saves your pages and your best time. What you earn here stays yours.",
+  realWorld: 'Based on Genshin Impact and Fantasy Westward Journey. What you buy stays with you.',
+  pitch: 'Find three pieces of a heart and read the story. This game saves your pages and your best time. They are still here when you come back.',
   controls: [['WASD', 'Move'], ['SPACE / Click', 'Attack'], ['SHIFT', 'Roll out of the way'], ['E', 'Talk or pick up'], ['ESC', 'Pause']],
   accent: 'violet',
   goal: 'Beat the spirits and collect the three heart pieces. Then break Yue\'s shield and set Yue free. The game saves your story pages and your best time.',
@@ -1024,7 +1024,7 @@ export class RealmScene extends Phaser.Scene {
     } else if (n < 3) {
       body = `<p>You have ${n} of 3 heart pieces. Each piece tells part of Yue's story.</p>`;
     } else {
-      body = '<p>The heart is whole again. Take it to the Moon Temple in the north. Yue will fight you at first. Yue has been alone for so long that it forgot what a friend looks like.</p>';
+      body = '<p>The heart is whole again. Take it to the Moon Temple in the north. Yue may fight you at first. Yue has been alone for a long time.</p>';
     }
     const tip = '<p style="opacity:.75">Shrines heal you. If you fall, you wake up at the last shrine you lit.</p>';
     this.openModal({ kicker: 'ELDER CHEN', title: n === 3 ? 'Go to Yue' : 'Welcome to Lost Realm', body: greet + body + tip });
@@ -1052,7 +1052,7 @@ export class RealmScene extends Phaser.Scene {
         kicker: `WISH · RMB ${rmb}`,
         title: got ? "You got Yue's lantern" : 'Only fireflies this time',
         body: got
-          ? '<p>A small paper lantern floats down and follows you. Yue carried this lantern through the woods. It gives you no power. You want it because you know its story.</p>'
+          ? '<p>A small paper lantern comes down and follows you. It is the lantern from Yue\'s story. It does not make you stronger. You want it because you know the story.</p>'
           : '<p>Some fireflies fly up and away. Each wish has a 30% chance to give you the lantern. You can try again, or pay RMB 30 to get it for sure.</p>',
       });
     };
@@ -1109,7 +1109,7 @@ export class RealmScene extends Phaser.Scene {
       kicker: 'LOST REALM · YOU LEFT EARLY',
       title: 'Yue will wait for you',
       stats: this.stats(pages),
-      felt: `You found ${n} of 3 heart pieces${this.deaths ? ` and fell ${this.deaths} time${this.deaths === 1 ? '' : 's'}` : ''}. The game saved your ${pages} story page${pages === 1 ? '' : 's'}, so Elder Chen will remember you next time. An arcade machine would have sent you back to zero.`,
+      felt: `You found ${n} of 3 heart pieces${this.deaths ? ` and fell ${this.deaths} time${this.deaths === 1 ? '' : 's'}` : ''}. The game saved your ${pages} story page${pages === 1 ? '' : 's'}. Elder Chen will still know you next time. An arcade machine would have forgotten you.`,
       finding: this.finding(),
       onReplay: () => this.scene.restart(),
       onExit: () => this.scene.start('Arcade', { from: 'realm' }),
@@ -1132,7 +1132,7 @@ export class RealmScene extends Phaser.Scene {
     return {
       quote: answer('yuki-3').a,
       who: `${yuki.name} · ${yuki.role}`,
-      point: 'An arcade forgets you when your credits run out. This one saved your pages, and the games Yuki pays for keep her story and her gear for years. What players own is what brings them back.',
+      point: 'When your credits run out, an arcade machine forgets you. This game saved your pages. Yuki pays for games that keep her story and her gear for years. People come back for what is still theirs.',
     };
   }
 

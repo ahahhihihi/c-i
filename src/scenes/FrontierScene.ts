@@ -24,8 +24,8 @@ export const INTRO: GameIntro = {
   number: '03',
   genre: 'SLG · STRATEGY',
   title: 'Frontier',
-  realWorld: 'Based on Rise of Kingdoms and the strategy games where the price of power holds',
-  pitch: 'Build a town and keep it safe through three raids. Every timer has a pink button that skips the wait for a price, and nothing will ever ask if you are sure.',
+  realWorld: 'Based on Rise of Kingdoms and other strategy games. The price stays high, and people still pay it.',
+  pitch: 'Build a town and keep it safe through three raids. Every timer has a pink button. Pay, and the wait is skipped. The game does not ask you to confirm.',
   controls: [['Mouse', 'Give jobs, build and buy'], ['+ / −', 'Move a worker to a job'], ['Esc', 'Pause']],
   goal: 'Keep your town safe through 3 raids. Build walls and towers, and put workers on guard. Make sure everyone has food.',
   accent: 'cyan',
@@ -981,7 +981,7 @@ export class FrontierScene extends Phaser.Scene {
       felt = `You spent ¥${spent} in ${this.purchases} tap${this.purchases > 1 ? 's' : ''}`
         + (skipped > 0 ? ` and skipped ${skipped} seconds of waiting.` : '.')
         + (this.allyBought ? ` The alliance pack alone was ¥${ALLY_PRICE}.` : '')
-        + ' Nothing asked "are you sure?", so the wait was gone before you felt the cost.';
+        + ' No screen asked you to confirm. The wait was gone as soon as you tapped.';
     } else {
       felt = `You paid nothing and waited ${waited} seconds for buildings and workers. `
         + 'A pink price tag sat next to every timer the whole time.';
@@ -993,16 +993,16 @@ export class FrontierScene extends Phaser.Scene {
       finding = {
         quote: answer('mr-zhou-2').a,
         who: zhou,
-        point: `Your ¥${spent} is ${Math.max(1, Math.round(spent / 150))}% of his cheapest month. When he buys one pack, 200 free players get gifts and stay. The game named its price, and he keeps paying it.`,
+        point: `Your ¥${spent} is a small part of his cheapest month. When he buys one pack, 200 free players get a gift and stay in the game. The price stays high, and he keeps paying it.`,
       };
     } else if (this.purchases >= 3) {
       finding = {
         quote: answer('xiao-mei-2').a,
         who: 'XIAO MEI · PLAYS THE CLAW MACHINES AT FENGYUN ZAIQI',
-        point: `Your ${this.purchases} one-tap payments added up to ¥${spent} in one short game. That is her QR code: paying so easy it doesn't feel like spending. Mr. Zhou spends ¥15,000 to ¥30,000 a month the same way, one pack at a time.`,
+        point: `You paid ${this.purchases} times and spent ¥${spent} in one short game. Xiao Mei pays the same way: one scan, and the money is gone before she adds it up. Mr. Zhou spends ¥15,000 to ¥30,000 a month one pack at a time.`,
       };
     } else {
-      const why = 'Mr. Zhou says money makes your army faster in these games. The timers are priced so that paying to skip them feels worth it.';
+      const why = 'Mr. Zhou says money makes your army faster in these games. Each timer has a price, so skipping the wait is the normal way to play.';
       finding = {
         quote: answer('mr-zhou-1').a,
         who: zhou,

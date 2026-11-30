@@ -19,11 +19,11 @@ const byWing = { skill: [], time: [], speed: [], backstage: [] };
 for (const [id, place] of Object.entries(M.NPC_PLACES)) byWing[place.wing]?.push(NPCS.find(n => n.id === id));
 
 let md = `# Lessons from China\n\n`;
-md += `I went to China's arcades and came back with three lessons. ${M.ENTRANCE.thesis}\n\n`;
-md += `The lessons are shown as a walk-through museum that looks like a neon arcade. It has three wings and a backstage area. Each wing pairs a real arcade with a kind of phone game.\n\n`;
+md += `${M.ENTRANCE.thesis}\n\n`;
+md += `The lessons are shown as a walk-through museum. It has three wings and a backstage area. Each wing pairs an arcade with a kind of phone game.\n\n`;
 for (const w of M.WINGS.filter(w => w.word)) {
   md += `## ${w.tag}: ${w.word}\n\n**Main point:** ${w.headline}\n\n`;
-  if (w.venue) md += `**Real arcade:** ${w.venue.name} (${w.venue.zh}), ${w.venue.city}.\n\n${strip(M.VENUES[w.id])}\n\n`;
+  if (w.venue) md += `**Place:** ${w.venue.name} (${w.venue.zh}), ${w.venue.city}.\n\n${strip(M.VENUES[w.id])}\n\n`;
   if (w.id === 'skill') md += `### Why does everyone play the same game?\n${strip(M.BUY_A_WIN)}\n\n`;
   if (w.id === 'time') md += `### What do you get to keep?\n${strip(M.PRICE_OF_A_MINUTE)}\n\n`;
   if (w.id === 'backstage') md += `### Waiting for a license\n${strip(M.LICENSE_WALL)}\n\n### Fifty tokens in a tray\n${strip(M.TOKEN_TRAY)}\n\n`;

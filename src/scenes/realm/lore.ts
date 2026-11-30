@@ -27,7 +27,7 @@ export const PAGES: LorePage[] = [
   {
     numeral: '4',
     title: 'Home',
-    line: 'All this time, Yue was waiting for a friend to bring its heart home. Now you have done that, and the lantern is lit again.',
+    line: 'Yue was waiting for someone to bring the heart back. You did that. The lantern is on.',
   },
 ];
 

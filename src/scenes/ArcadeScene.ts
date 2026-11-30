@@ -188,34 +188,6 @@ export class ArcadeScene extends Phaser.Scene {
     const arrow = neonText(this, 710, 440, '→', { size: 34, color: HEX.gold, font: FONT.ui }).setDepth(3);
     this.tweens.add({ targets: arrow, x: 740, alpha: 0.4, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
-    // Fieldwork map on its monitor (frame is in the wall texture at 560..730, 140..232)
-    const mx = 645, my = 186;
-    const map = this.add.graphics().setDepth(4);
-    map.lineStyle(3, C.cyan, 0.5);
-    map.beginPath(); map.moveTo(578, 210); map.lineTo(610, 196); map.lineTo(650, 200); map.lineTo(700, 178); map.lineTo(716, 182); map.strokePath();
-    label(this, mx, 150, 'WHERE I WENT', { font: FONT.mono, size: 12, color: HEX.gold, align: 'center' }).setOrigin(0.5, 0).setDepth(4);
-    const pin = (x: number, y: number, name: string, sub: string) => {
-      const p = this.add.image(x, y, 'hub_pin').setScale(1 / 3).setOrigin(0.5, 1).setDepth(4);
-      this.tweens.add({ targets: p, y: y - 3, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut', delay: x });
-      label(this, x, y + 4, name, { size: 12, bold: true, align: 'center' }).setOrigin(0.5, 0).setDepth(4);
-      label(this, x, y + 19, sub, { size: 12, color: HEX.muted, align: 'center', font: FONT.mono }).setOrigin(0.5, 0).setDepth(4);
-    };
-    pin(598, 196, 'Nanjing', '1 arcade');
-    pin(698, 176, 'Shanghai', '2 arcades');
-
-    this.addStation({
-      id: 'map', kind: 'exhibit', wing: 'entrance', x: mx, y: 330, px: mx, py: 128, verb: 'Look at', name: 'the map',
-      color: C.gold, hit: new Phaser.Geom.Rectangle(560, 140, 170, 100),
-      use: () => showExhibit({
-        kicker: '3 ARCADES · 2 CITIES', title: 'Where I went', accent: 'gold',
-        tabs: [
-          { id: 'v-skill', label: 'Street Jiliehuo', content: VENUES.skill },
-          { id: 'v-time', label: 'Castle in the Sky', content: VENUES.time },
-          { id: 'v-speed', label: 'Fengyun Zaiqi', content: VENUES.speed },
-        ],
-        onClose: () => this.markVisited('map'),
-      }),
-    });
   }
 
   /* ---------------------------------------------------------------- */
@@ -226,7 +198,7 @@ export class ArcadeScene extends Phaser.Scene {
     if (!w.word) return;
     const cx = (w.x0 + w.x1) / 2;
     const hex = toHex(w.color);
-    label(this, cx, 34, `${w.tag}${w.pair ? '  ·  THE ARCADE AND ' + w.pair.toUpperCase() : ''}`, { font: FONT.mono, size: 12, color: hex, align: 'center' })
+    label(this, cx, 34, `${w.tag}${w.pair ? '  ·  WITH ' + w.pair.toUpperCase() : ''}`, { font: FONT.mono, size: 12, color: hex, align: 'center' })
       .setOrigin(0.5, 0).setDepth(5).setLetterSpacing(2);
     const word = neonText(this, cx, 72, w.word, { size: w.word.length > 14 ? 30 : 44, color: '#ffffff', glow: hex, blur: 22 }).setDepth(5);
     this.flicker(word, 0.4);
@@ -259,15 +231,12 @@ export class ArcadeScene extends Phaser.Scene {
         size: 14, color: '#ffffff', glow: hex, blur: 10, font: `${FONT.display}, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif`,
       }).setDepth(5);
       this.flicker(sign, 0.5);
-      const plate = label(this, cx, 262, `A REAL ARCADE I VISITED · ${w.venue.city.toUpperCase()}`, { font: FONT.mono, size: 12, color: hex, align: 'center' })
-        .setOrigin(0.5, 0).setDepth(4).setAlpha(0.85);
-      plate.setLetterSpacing(1);
       const key = w.id as 'skill' | 'time' | 'speed';
       this.addStation({
         id: `venue-${key}`, kind: 'exhibit', wing: w.id, x: cx, y: 330, px: cx, py: 124, verb: 'Read about', name: w.venue.name,
         color: w.color, hit: new Phaser.Geom.Rectangle(fx, 138, fw, 115),
         use: () => showExhibit({
-          kicker: `${w.tag} · A REAL ARCADE`, title: w.venue!.name, accent: w.accent,
+          kicker: w.tag, title: w.venue!.name, accent: w.accent,
           tabs: [{ id: `ven-${key}`, label: w.venue!.name, content: VENUES[key] }],
           onClose: () => this.markVisited(`venue-${key}`),
         }),
@@ -366,7 +335,7 @@ export class ArcadeScene extends Phaser.Scene {
       label(this, cx, 150, 'WHY DOES EVERYONE PLAY?', { font: FONT.display, size: 14, color: HEX.amber, align: 'center' }).setOrigin(0.5, 0).setDepth(4);
       const rowA = label(this, 1446, 178, 'ARCADE', { font: FONT.mono, size: 12, color: HEX.muted }).setDepth(4);
       const rowB = label(this, 1446, 202, 'PHONE', { font: FONT.mono, size: 12, color: HEX.muted }).setDepth(4);
-      const ansA = neonText(this, 1570, 186, 'THE CROWD', { size: 13, color: HEX.teal }).setDepth(4);
+      const ansA = neonText(this, 1570, 186, 'PLAYERS', { size: 13, color: HEX.teal }).setDepth(4);
       const ansB = neonText(this, 1570, 210, 'WECHAT', { size: 13, color: HEX.red }).setDepth(4);
       this.tweens.add({ targets: ansB, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
       void rowA; void rowB; void ansA;
@@ -374,7 +343,7 @@ export class ArcadeScene extends Phaser.Scene {
         id: 'buy-a-win', kind: 'exhibit', wing: 'skill', x: cx, y: 330, px: cx, py: 124, verb: 'Read', name: 'Why everyone plays',
         color: C.amber, hit: new Phaser.Geom.Rectangle(1430, 140, 180, 110),
         use: () => showExhibit({ kicker: 'LESSON 1 · WHAT I FOUND', title: 'Why does everyone play the same game?', accent: 'gold',
-          tabs: [{ id: 'baw', label: 'The pull', content: BUY_A_WIN }], onClose: () => this.markVisited('buy-a-win') }),
+          tabs: [{ id: 'baw', label: 'Side by side', content: BUY_A_WIN }], onClose: () => this.markVisited('buy-a-win') }),
       });
     }
 
@@ -442,8 +411,8 @@ export class ArcadeScene extends Phaser.Scene {
     {
       const x = 3560;
       const img = this.add.image(x, WALL_LINE, 'hub_tray').setOrigin(0.5, 1).setScale(1.1 / 3).setDepth(WALL_LINE);
-      neonText(this, x, WALL_LINE - 148, 'LISTEN', { size: 14, color: '#ffffff', glow: HEX.teal, blur: 10 }).setDepth(WALL_LINE + 2);
-      label(this, x, WALL_LINE - 134, 'THE SOUND ARCADES\nLOST TO QR CODES', { font: FONT.mono, size: 12, color: HEX.teal, align: 'center' })
+      neonText(this, x, WALL_LINE - 148, 'THE TRAY', { size: 14, color: '#ffffff', glow: HEX.teal, blur: 10 }).setDepth(WALL_LINE + 2);
+      label(this, x, WALL_LINE - 134, 'TOKENS USED TO\nHIT THIS TRAY', { font: FONT.mono, size: 12, color: HEX.teal, align: 'center' })
         .setOrigin(0.5, 0).setDepth(WALL_LINE + 2);
       const tick = label(this, x + 46, WALL_LINE - 70, '✓', { size: 14, color: HEX.teal }).setDepth(WALL_LINE + 2).setVisible(false);
       this.addStation({
@@ -457,7 +426,7 @@ export class ArcadeScene extends Phaser.Scene {
             this.tweens.add({ targets: c, y: WALL_LINE - 78 + Math.random() * 6, x: c.x + Math.random() * 16 - 8, duration: 500, delay: i * 24, ease: 'Bounce.out',
               onComplete: () => this.tweens.add({ targets: c, alpha: 0, duration: 800, delay: 600, onComplete: () => c.destroy() }) });
           }
-          this.time.delayedCall(1500, () => showExhibit({ kicker: 'BACKSTAGE · THE RULES', title: 'Fifty tokens in a tray', accent: 'teal',
+          this.time.delayedCall(1500, () => showExhibit({ kicker: 'BACKSTAGE · THE RULES', title: 'The sound of the tokens', accent: 'teal',
             tabs: [{ id: 'tt', label: 'Manager Liu', content: TOKEN_TRAY }], onClose: () => this.markVisited('tray') }));
         },
       });
@@ -470,25 +439,15 @@ export class ArcadeScene extends Phaser.Scene {
       label(this, 3664, 172, 'MONEY LEFT', { font: FONT.mono, size: 12, color: HEX.muted }).setDepth(4);
       label(this, 3664, 200, 'LICENSE WAIT', { font: FONT.mono, size: 12, color: HEX.muted }).setDepth(4);
       const bars = this.add.graphics().setDepth(4);
-      const money = label(this, 3836, 186, '12 mo', { font: FONT.mono, size: 12, color: HEX.teal }).setOrigin(1, 0).setDepth(4);
-      const wait = label(this, 3836, 214, '0 mo', { font: FONT.mono, size: 12, color: HEX.red }).setOrigin(1, 0).setDepth(4);
-      let m = 0;
-      this.time.addEvent({ delay: 300, loop: true, callback: () => {
-        m = (m + 0.4) % 22;
-        const month = Math.min(18, m);
-        const left = Math.max(0, 12 - month);
-        bars.clear();
-        bars.fillStyle(0x1a2a2a, 1).fillRect(3664, 188, 130, 8).fillRect(3664, 216, 130, 8);
-        bars.fillStyle(C.teal, 1).fillRect(3664, 188, 130 * (left / 18), 8);
-        bars.fillStyle(C.red, 1).fillRect(3664, 216, 130 * (month / 18), 8);
-        money.setText(left > 0 ? `${left.toFixed(0)} mo` : 'OUT');
-        money.setColor(left > 0 ? HEX.teal : HEX.red);
-        wait.setText(`${month.toFixed(0)} mo`);
-      } });
+      bars.fillStyle(0x1a2a2a, 1).fillRect(3664, 188, 130, 8).fillRect(3664, 216, 130, 8);
+      bars.fillStyle(C.teal, 1).fillRect(3664, 188, 130 * (12 / 18), 8);
+      bars.fillStyle(C.red, 1).fillRect(3664, 216, 130, 8);
+      label(this, 3836, 186, '12 mo', { font: FONT.mono, size: 12, color: HEX.teal }).setOrigin(1, 0).setDepth(4);
+      label(this, 3836, 214, '18 mo', { font: FONT.mono, size: 12, color: HEX.red }).setOrigin(1, 0).setDepth(4);
       this.addStation({
         id: 'license', kind: 'exhibit', wing: 'backstage', x: cx, y: 330, px: cx, py: 124, verb: 'Read', name: 'the license wall',
         color: C.teal, hit: new Phaser.Geom.Rectangle(3650, 140, 200, 110),
-        use: () => showExhibit({ kicker: 'BACKSTAGE · THE DOOR', title: 'Waiting for a license', accent: 'teal',
+        use: () => showExhibit({ kicker: 'BACKSTAGE · THE LICENSE', title: 'Waiting for a license', accent: 'teal',
           tabs: [{ id: 'lic', label: 'The license wait', content: LICENSE_WALL }], onClose: () => this.markVisited('license') }),
       });
     }
@@ -563,10 +522,10 @@ export class ArcadeScene extends Phaser.Scene {
     const cx = 4133;
     label(this, cx, 140, "WHAT I'D TAKE BACK", { font: FONT.display, size: 13, color: HEX.gold, align: 'center' }).setOrigin(0.5, 0).setDepth(4);
     const rows: [string, string, string][] = [
-      ['PLAYERS', 'go where the players are', HEX.amber],
-      ['PRICE', 'name your price, keep it', HEX.pink],
-      ['OWN IT', 'let them own something', HEX.violet],
-      ['THE DOOR', 'Steam needs no license', HEX.teal],
+      ['WHERE', 'where they already are', HEX.amber],
+      ['PRICE', 'you set the price', HEX.pink],
+      ['KEEP', 'they keep their stuff', HEX.violet],
+      ['STEAM', 'no license on Steam', HEX.teal],
     ];
     rows.forEach(([w, line, col], i) => {
       neonText(this, 4056, 170 + i * 18, w, { size: 13, color: '#ffffff', glow: col, blur: 8 }).setDepth(4);
@@ -628,14 +587,14 @@ export class ArcadeScene extends Phaser.Scene {
     const perMinute = 15000 / (30 * 24 * 60);
     const mins = total / perMinute;
     const zhou = total > 0
-      ? `Mr. Zhou told me he spends at least ¥15,000 a month. At that rate, he burns through your ¥${total.toLocaleString()} in about ${mins < 90 ? `${Math.max(1, Math.round(mins))} minutes` : `${(mins / 60).toFixed(1)} hours`}.`
+      ? `Mr. Zhou told me he spends at least ¥15,000 a month. At that rate, he spends your ¥${total.toLocaleString()} in about ${mins < 90 ? `${Math.max(1, Math.round(mins))} minutes` : `${(mins / 60).toFixed(1)} hours`}.`
       : 'Mr. Zhou told me he spends at least ¥15,000 a month. That is about ¥21 every hour, day and night.';
 
     showModal({
       kicker: 'EXIT · YOUR VISIT', title: '', accent: 'gold', className: 'receipt-modal',
       body: `
         <div class="receipt">
-          <div class="r-head">LESSONS FROM CHINA<small>SHANGHAI · NANJING · ${new Date().toLocaleDateString()}</small></div>
+          <div class="r-head">LESSONS FROM CHINA<small>${new Date().toLocaleDateString()}</small></div>
           <div class="r-sec">WHAT YOU SPENT (PLAY MONEY)</div>
           ${lines}
           <div class="r-total"><span>TOTAL</span><span>¥${total.toLocaleString()}</span></div>
@@ -659,7 +618,7 @@ export class ArcadeScene extends Phaser.Scene {
     showModal({
       kicker: 'THANK YOU FOR VISITING', title: 'Three lessons from China', accent: 'teal',
       body: `<p>${ENTRANCE.thesis}</p>
-        <p>Every quote and every number here comes from people I met and places I stood, in Shanghai and Nanjing.</p>`,
+        <p>Every quote and every number here comes from people I met, and from places I went.</p>`,
       actions: [
         { label: 'Your receipt', kind: 'ghost', onClick: () => { closeModal(); this.showReceipt(); } },
         { label: 'Back to the entrance', key: 'Enter', onClick: () => { closeModal(); this.teleport(200); } },
@@ -840,12 +799,12 @@ export class ArcadeScene extends Phaser.Scene {
     const v = this.visited();
     const cabs = CABINETS.filter(c => v.has(`cab-${c.id}`)).length + (v.has('claw') ? 1 : 0);
     const talks = NPCS.filter(n => v.has(`npc-${n.id}`)).length;
-    const exhibits = ['map', 'venue-skill', 'venue-time', 'venue-speed', 'buy-a-win', 'marbles', 'tray', 'license', 'conclusion'].filter(id => v.has(id)).length;
+    const exhibits = ['venue-skill', 'venue-time', 'venue-speed', 'buy-a-win', 'marbles', 'tray', 'license', 'conclusion'].filter(id => v.has(id)).length;
     const stats = this.hud.querySelector('.mm-stats') as HTMLElement;
     stats.innerHTML = `
       <span><b>${cabs}</b>/4 machines played</span>
       <span><b>${talks}</b>/${NPCS.length} people met</span>
-      <span><b>${exhibits}</b>/9 exhibits</span>
+      <span><b>${exhibits}</b>/8 exhibits</span>
       <span class="spent">¥<b>${wallet.total().toLocaleString()}</b> spent</span>`;
   }
 

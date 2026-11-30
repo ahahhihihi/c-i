@@ -433,7 +433,7 @@ export class ClawScene extends Phaser.Scene {
       how.add(this.add.text(x + 32, y + 14, n, { fontFamily: FONT.display, fontSize: '15px', color: HEX.ink }).setOrigin(0.5));
       how.add(this.add.text(x + 58, y, s, { fontFamily: FONT.ui, fontSize: '16px', color: HEX.white, wordWrap: { width: w - 76 }, lineSpacing: 3 }));
     });
-    how.add(this.add.text(x + w / 2, 430, 'Real machines at Fengyun Zaiqi, Shanghai', { fontFamily: FONT.mono, fontSize: '12px', color: HEX.muted }).setOrigin(0.5));
+    how.add(this.add.text(x + w / 2, 430, 'Same settings as the machines at Fengyun Zaiqi', { fontFamily: FONT.mono, fontSize: '12px', color: HEX.muted }).setOrigin(0.5));
     this.howTo = how;
 
     // Technician view (hidden)
@@ -732,13 +732,13 @@ export class ClawScene extends Phaser.Scene {
               ${stat(String(this.nearMisses), 'ALMOST WON')}
             </div>
             <p class="debrief-felt" style="font-size:16px">${felt}${miss}</p>
-            <p class="debrief-point"><b>The point:</b> the machine prices the almost-win, one tap at a time, and the owner picked the odds before you walked in. Xiao Mei paid ¥100 for a ¥15 toy doing exactly this.</p>
+            <p class="debrief-point"><b>The point:</b> the owner picks how often you win, before you start. Each try is one tap. Xiao Mei paid ¥100 for a toy that costs ¥15 online.</p>
           </div>
           <div class="debrief-col">
             <h4>In the field</h4>
             <p class="debrief-quote" style="font-size:14px;line-height:1.45">“${answer('xiao-mei-1').a}”</p>
             <p class="debrief-quote" style="font-size:14px;line-height:1.45;margin-top:6px">“${answer('xiao-mei-2').a}”</p>
-            <p class="debrief-who">XIAO MEI · VISITOR, FENGYUN ZAIQI, SHANGHAI</p>
+            <p class="debrief-who">XIAO MEI · PLAYS THE CLAW MACHINES</p>
             <p class="debrief-quote" style="font-size:14px;line-height:1.45;margin-top:12px">“${answer('manager-liu-2').a}”</p>
             <p class="debrief-who">MANAGER LIU · LOOKS AFTER THE MACHINES</p>
           </div>

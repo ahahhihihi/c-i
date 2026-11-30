@@ -218,8 +218,6 @@ export function buildHall(scene: Phaser.Scene): void {
         p.neonBox(4296, 150, 74, FLOOR_Y - 148, 4, 0x2de2b0, 1.4);
         p.fill(0x0a2a1c, 1).rr(4302, 124, 62, 20, 3);
       }
-      // Entrance: fieldwork map frame
-      if (560 < x1 && 740 > x0) paintMonitor(p, 560, 140, 170, 92, 0xffd078);
     }, 1);
   }
 

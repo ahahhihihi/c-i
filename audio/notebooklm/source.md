@@ -1,18 +1,18 @@
 # Lessons from China
 
-I went to China's arcades and came back with three lessons. I went to China to watch people pay for games. I came back with three lessons, and I built this arcade so you can walk through them. Everything on these walls is something I saw or heard myself.
+I went to China to see how people pay for games. I came back with three lessons. Everything here is something I saw, or something someone told me.
 
-The lessons are shown as a walk-through museum that looks like a neon arcade. It has three wings and a backstage area. Each wing pairs a real arcade with a kind of phone game.
+The lessons are shown as a walk-through museum. It has three wings and a backstage area. Each wing pairs an arcade with a kind of phone game.
 
-## LESSON 1: GO WHERE THE PLAYERS ARE
+## LESSON 1: WHERE THEY ALREADY ARE
 
-**Main point:** The biggest game in China got there by moving into the app everyone already uses.
+**Main point:** Honor of Kings is on WeChat, the app people already open every day.
 
-**Real arcade:** Street Jiliehuo (街机烈火), Shanghai.
+**Place:** Street Jiliehuo (街机烈火), Shanghai.
 
-LESSON 1 · FIGHTING GAME ARCADE · SHANGHAI
+LESSON 1 · FIGHTING GAME ARCADE
  Street Jiliehuo (街机烈火)
- One of the last fighting game arcades in Shanghai. The regulars come because everyone good comes here. You put your coin on the glass to call the next game, and the winner stays on. Nobody advertises this place. The players are the advert.
+ A fighting game arcade in Shanghai. Good players come here, so other players come too. You put a coin on the glass to take the next game. The winner stays on the machine. The place does not run ads. Players tell other players.
  AVERAGE SPEND
 ≈ ¥54
 MACHINES
@@ -24,40 +24,40 @@ ONE TOKEN LASTS
 
 ### Why does everyone play the same game?
 | Fighting games at Street Jiliehuo | Honor of Kings on the phone | 
- | Who brings the players in | The regulars. You go where the good players are, and a coin on the glass calls your turn. | WeChat. Add a friend and the first question is your rank in Kings.
- | What money gets you | A turn. Nothing else. | Skins. The best ones make your moves come out a little faster.
- | What keeps you playing | The line of coins behind yours. | You win about half the time, so a lost star always feels one game away.
- The arcade's pull is the players. The phone game's pull is the app everyone already has. Either way, the game goes to the players, not the other way around.
+ | Who brings people in | Good players come here. Other players follow them. You put a coin on the glass to take the next turn. | The game is on WeChat. People already use WeChat to talk to friends. A new friend often asks your rank.
+ | What money gets you | One turn. You cannot buy a win. | A skin. Some skins also make your moves a little faster.
+ | What keeps you playing | Other people are waiting. The winner stays on the machine. | You win about half your games. A lost star feels close enough to win back.
+ The fighting arcade grows because the good players are already there. Honor of Kings grows because it sits in the app people already open. In both cases, the game goes to the players.
 
 ### Interview: Alex (Plays Honor of Kings)
 
 **Q: Why does everyone you know play Honor of Kings?**
 
-Alex: "Because it lives inside WeChat, and WeChat is where everyone already is. You add somebody, and within a day they ask your rank in Kings. You don't go find this game. It's already in your pocket, sitting next to your friends."
+Alex: "It is on WeChat. Everyone I know already uses WeChat. When I add a new friend, they ask my rank in Honor of Kings the same day. I did not go looking for the game. My friends were already playing it."
 
-What this shows: The game moved into the app where the players already were.
+What this shows: The game is in the app people already open, so friends bring friends.
 
 **Q: Do skins actually matter?**
 
-Alex: "They sell them as looks. On paper, one adds about ten attack. But the expensive ones feel different. Han Xin's Street Haunter comes out faster, the moves flow better. You're paying for a small edge, everyone knows it, and everyone pretends it's just a look."
+Alex: "The shop says they are just looks. One of them adds about 10 attack. The expensive ones feel faster. Han Xin Street Haunter comes out faster, and the moves flow better. You pay for a small advantage. People know that. They still call it a look."
 
-What this shows: The edge is real, small, and sold as a costume.
+What this shows: The paid edge is small and real. The shop still calls it a look.
 
 **Q: What keeps you playing at night?**
 
-Alex: "The matchmaking keeps you winning about half the time. Lose twice and you're annoyed, and you can't sleep on a lost star. So you tell yourself one more. Then it's 2 AM, and you're still chasing the rank you had at dinner."
+Alex: "The matchmaking keeps you winning about half the time. If I lose twice, I get annoyed. I do not want to stop on a lost star. So I play one more. Then it is 2 AM, and I am still trying to get the rank I had at dinner."
 
-What this shows: Win half, lose half: every loss feels one game away from fixed.
+What this shows: You win about half the time, so a lost star feels one game away.
 
-## LESSON 3: LET THEM OWN SOMETHING
+## LESSON 3: THEY KEEP THEIR STUFF
 
-**Main point:** When a game keeps your story and your things, people come back for years.
+**Main point:** People come back when the game still has their things the next day.
 
-**Real arcade:** Castle in the Sky (天空之城), Nanjing.
+**Place:** Castle in the Sky (天空之城), Nanjing.
 
-LESSON 3 · FAMILY ARCADE IN A MALL · NANJING
+LESSON 3 · FAMILY ARCADE
  Castle in the Sky (天空之城)
- A family arcade in the Aqua City mall in Nanjing. It runs on two kinds of money. Tokens buy the quick rides. Marbles feed the pusher machines, and a tub of them keeps a child busy for most of an hour. The kids keep every marble and ticket they win.
+ A family arcade in the Aqua City mall in Nanjing. Tokens pay for the short rides. Marbles go in the pusher machines. ¥20 of marbles lasts about 45 minutes. The kids keep the marbles and the tickets they win.
  AVERAGE SPEND
 ≈ ¥67
 MACHINES
@@ -68,78 +68,78 @@ Tokens and marbles
 45 minutes
 
 ### What do you get to keep?
-Spend money in three places, then ask what is still yours afterwards.
+Spend the money. Then look at what you still have.
  Marble pusher¥20 → 45 min
  Claw machine¥100 → 15 min
- One yuan lasts about 2 minutes 15 seconds on the marble pusher. At the claw machine it lasts about 9 seconds. And when the time is up, the arcade keeps nothing of yours and you keep nothing of its.
- Phone games answer the same question
- RPGs keep things for you. A ¥30 monthly pass, small daily tasks, and your story, your characters and your gear are still there years later. Yuki calls her ¥8,000 of gear saving, because she can sell it again.
- Strategy games sell the wait back to you. Packs cost ¥648, and top players spend ¥15,000 to 100,000 a month on speed. When the money is gone, nothing is yours but the bill.
- An arcade forgets you when your credits run out. A game that keeps your things gives people a reason to stay for years.
+ On the marble pusher, ¥1 lasts about 2 minutes and 15 seconds. On the claw machine, ¥1 lasts about 9 seconds. When the time is over, the machine has forgotten you.
+ Phone games do this differently
+ RPGs keep your things. A monthly pass is about ¥30. You do small tasks each day. Years later, your story, your characters, and your gear are still there. Yuki spent ¥8,000 on gear. She calls it saving, because she can sell it again.
+ Strategy games sell you the wait. Packs cost ¥648. Top players spend ¥15,000 to ¥100,000 a month to go faster. When the money is gone, you do not have an item you can keep.
+ If the game keeps your things, you have a reason to come back. If it forgets you, you only bought some time.
 
 ### Interview: Yuki (Plays Genshin Impact and Fantasy Westward Journey)
 
 **Q: Why do you spend money on Genshin Impact?**
 
-Yuki: "Because I love the characters. HoYoverse spends six weeks on one character's music and story, so by the day they arrive I already know them and I already want them. Weak or strong in a fight doesn't matter. They're mine, they're in my party, and they stay."
+Yuki: "I like the characters. The company spends 6 weeks on the music and the story for one character. By the day they come out, I already know them and I want them. I do not mind if they are weak in a fight. They stay in my party."
 
-What this shows: She pays for characters she loves, and they stay hers.
+What this shows: She pays for characters she likes, and those characters stay hers.
 
 **Q: And Fantasy Westward Journey?**
 
-Yuki: "That one is a market. I bought gear on NetEase's trading site for eight thousand yuan, and I call it saving. Two years from now I can sell it again. It holds its value better than some things in my closet."
+Yuki: "That one has a market. I bought gear on the trading site for ¥8,000. I call it saving. In two years I can sell it again. It keeps its value."
 
 What this shows: Her gear keeps its value because she can sell it later.
 
 **Q: What do arcades get wrong for you?**
 
-Yuki: "Nothing stays with you. Your credits end and the machine forgets you existed. I want a world that keeps my story and my things for years. The games I pay for are the ones that remember me."
+Yuki: "When your credits run out, the machine forgets you. I want a game that keeps my story and my things for years. Those are the games I pay for."
 
-What this shows: Games that remember the player are the games she pays.
+What this shows: She pays for games that still remember her later.
 
 ### Interview: Zhang Ming (Parent at Castle in the Sky)
 
 **Q: What do you buy when you come here?**
 
-Zhang Ming: "Twenty yuan gets him two hundred steel marbles for the pusher machines, and that lasts us forty-five minutes. Every marble that drops, he won it himself. He counts them, he carries the tub around, and he won't let me touch them."
+Zhang Ming: "¥20 gets him 200 steel marbles for the pusher machines. That lasts about 45 minutes. He wins some of the marbles himself. He counts them, he carries the tub, and he does not want me to touch them."
 
-What this shows: The marbles are his. That is what the forty-five minutes is really made of.
+What this shows: The marbles are his. That is what the 45 minutes is made of.
 
 **Q: Why here and not games on the phone?**
 
-Zhang Ming: "At home he asks for the games with the little payments, and those never end. Here I spend sixty-seven yuan and I watch where every coin goes. He runs, he grabs, he saves his paper tickets for weeks to trade for a two-yuan eraser. He treats those tickets like treasure."
+Zhang Ming: "At home he asks for the games with the small payments. Those never stop. Here I spend ¥67 and I can see where it goes. He runs around, and he saves paper tickets for weeks to trade for a ¥2 eraser. He treats those tickets like they matter."
 
-What this shows: He owns the tickets and the marbles. I own the limit. We both leave happy.
+What this shows: He keeps the tickets and the marbles. I can see the limit. We both leave happy.
 
 ### Interview: Chen Wei (Plays fighting games at Street Jiliehuo)
 
 **Q: Why do you still play here instead of on your phone?**
 
-Chen Wei: "These cabinets are old, but the buttons are Sanwa, and they answer the instant you touch them. When I land a combo here, it came out of my hands. A phone screen can't give me that, and no amount of money can buy it."
+Chen Wei: "The cabinets are old. The buttons are Sanwa, and they respond the moment I touch them. When I land a combo, it came from my hands. A phone does not feel like that. I cannot pay someone to be better than me."
 
-What this shows: What Chen Wei owns here is his skill. Nobody can buy their way past it.
+What this shows: His skill is the thing he has here. Money cannot buy it.
 
 **Q: What does a night here cost you?**
 
-Chen Wei: "Fifty, maybe sixty yuan. If I'm winning, one token stretches to twenty minutes, because the winner stays on. You don't book a turn and you don't pay for one. You put your coin on the glass, and the machine is yours until someone takes it from you."
+Chen Wei: "About ¥50 to ¥60. If I keep winning, one token can last 20 minutes, because the winner stays on the machine. You do not book a turn. You put a coin on the glass. That means you are next. The machine is yours until someone beats you."
 
-What this shows: The winner keeps the machine. A coin on the glass is the whole queue.
+What this shows: The winner keeps the machine. A coin on the glass is the queue.
 
-**Q: What do you make of games like Honor of Kings?**
+**Q: What do you think of Honor of Kings?**
 
-Chen Wei: "Fast food. You log in, you buy a skin, you climb a ladder that resets. Here, when I win, the next guy has to beat me to move me. Nobody can pay to beat me. That's why this place is still full."
+Chen Wei: "It is quick. You log in, you can buy a skin, and the rank resets. Here, the next person has to beat me to take the machine. They cannot pay to beat me. That is why people still come."
 
-What this shows: A fair fight is something money can't take away, and it keeps people coming back.
+What this shows: A fair fight keeps people coming, because money cannot skip it.
 
-## LESSON 2: NAME YOUR PRICE, THEN KEEP IT
+## LESSON 2: YOU SET THE PRICE
 
-**Main point:** The odds are a setting, the price is a decision, and paying takes one tap.
+**Main point:** The owner picks the price and the odds, and paying takes one tap.
 
-**Real arcade:** Fengyun Zaiqi (风云再起), Shanghai.
+**Place:** Fengyun Zaiqi (风云再起), Shanghai.
 
-LESSON 2 · CLAW MACHINES IN A METRO STATION · SHANGHAI
+LESSON 2 · CLAW MACHINES
  Fengyun Zaiqi (风云再起)
- A loud arcade under People's Square metro station, full of claw machines and dance games. Every machine has a QR code on the glass, so paying takes one scan and no thinking. The crowd comes straight off the trains.
+ An arcade full of claw machines and dance games, under People's Square metro station. Every machine has a QR code on the glass. You scan it and pay. People walk in straight from the trains.
  AVERAGE SPEND
 ≈ ¥105
 MACHINES
@@ -149,105 +149,105 @@ Scan a WeChat QR code
 ¥6 GETS YOU
 Two tries
 
-### Interview: Xiao Mei (Visitor at Fengyun Zaiqi)
+### Interview: Xiao Mei (Plays the claw machines at Fengyun Zaiqi)
 
-**Q: You spent a hundred yuan on a fifteen yuan toy. Was it worth it?**
+**Q: You spent ¥100 on a ¥15 toy. Was it worth it?**
 
-Xiao Mei: "We knew the toy was fifteen yuan online. We spent a hundred anyway. It was those few seconds when the claw lifts it and it wobbles and you can't breathe. We weren't buying the toy. We were buying that wobble."
+Xiao Mei: "We knew the toy was ¥15 online. We still spent ¥100. For a few seconds the claw lifts it, and it might fall. You watch it and you really want it to stay. That is the part we paid for."
 
-What this shows: The almost-win is the product. The toy is the excuse.
+What this shows: People pay for the moment it might fall, even when the toy is cheap.
 
 **Q: How do you pay for the machines?**
 
-Xiao Mei: "You scan the code on the glass with WeChat. Six yuan, two tries. No coins, no bills, nothing to count. You tap and the claw drops. It doesn't feel like money until you check your balance later."
+Xiao Mei: "There is a QR code on the glass. I scan it with WeChat. It is ¥6 for two tries. I tap, and the claw moves. I only see how much I spent when I check my balance later."
 
-What this shows: One-tap paying removes the moment where you might stop.
+What this shows: One tap to pay means you do not stop and count.
 
 **Q: Why the claw machines and not the fighting games?**
 
-Xiao Mei: "The fighting games scare me. Everyone smashes buttons and nobody tells you the rules. The claw machine explains itself in one look. Move, drop, maybe win. Anyone can start right away, so everyone does."
+Xiao Mei: "The fighting games are hard to start. People hit buttons fast, and nobody tells you the rules. The claw machine is easy to understand. You move it, you drop it, and maybe you win. So I play that one."
 
-What this shows: A game that explains itself at a glance gets everyone's money.
+What this shows: If a game is easy to understand, more people will pay.
 
-### Interview: Mr. Zhou (Spends ¥15,000 to 30,000 a month on a strategy game)
+### Interview: Mr. Zhou (Spends ¥15,000 to ¥30,000 a month on a strategy game)
 
 **Q: How much do you spend on your strategy game?**
 
-Mr. Zhou: "Fifteen to thirty thousand yuan a month. In the big castle fights, the top men in my alliance have spent a hundred thousand. My hands are too slow for the fighting games. Money is what I have. Here, money buys a faster army, more land, and a seat at the table."
+Mr. Zhou: "¥15,000 to ¥30,000 a month. In the big castle fights, the top people in my alliance have spent ¥100,000. I am too slow for the fighting games. I have money. In this game, money gets you a faster army and more land."
 
-What this shows: The game priced power, and he pays the price without blinking.
+What this shows: The game sells power for a high price, and he pays it.
 
 **Q: What happens when you buy a pack?**
 
-Mr. Zhou: "I buy a six-hundred-forty-eight yuan pack and all two hundred people in my alliance get a gift chest. The free players scout and guard for us. The spenders pay for everyone. It runs like a company, and I'm one of the owners."
+Mr. Zhou: "I buy a ¥648 pack, and all 200 people in my alliance get a gift chest. The free players scout and guard. The people who spend money pay for the group. I am one of the people who pay."
 
-What this shows: One payer keeps two hundred free players in the game.
+What this shows: One person who pays helps keep 200 free players in the game.
 
-### Interview: Manager Liu (Looks after the machines at a Shanghai arcade)
+### Interview: Manager Liu (Looks after the machines)
 
-**Q: Do the old fighting cabinets still earn?**
+**Q: Do the old fighting cabinets still make money?**
 
-Manager Liu: "Barely. A good player sits on Street Fighter for an hour on three tokens. We keep them because they make the floor look and sound like a real arcade. They set the mood, and the mood brings people in."
+Manager Liu: "Not much. A good player can sit on Street Fighter for an hour on three tokens. We still keep them. They make the room look and sound busy. People like that, so they come in."
 
-What this shows: The old machines earn almost nothing. They stay because they set the mood.
+What this shows: The old machines earn very little. They stay because they bring people in.
 
 **Q: How does a claw machine decide who wins?**
 
-Manager Liu: "I decide. There's a payout setting inside, and the technician picks the number. Say one win in eighteen tries. The claw grabs at full strength, and at the top the strength drops by half, so the toy slips. When the count comes around, the claw holds all the way down."
+Manager Liu: "I decide. There is a setting inside the machine, and the technician picks the number. Say one win in 18 tries. Most of the time the claw grabs, then gets weaker at the top, and the toy falls. When the count hits, the claw holds all the way down."
 
-What this shows: The win rate is a number the owner chooses.
+What this shows: The owner chooses how often the machine lets you win.
 
 **Q: Has scan-to-pay changed the floor?**
 
-Manager Liu: "It saved us money. Less cash, less stealing, fewer staff. But we lost the sound. Fifty brass tokens hitting a metal tray, and every head on the floor turned. That sound was the best advert we ever had, and QR codes killed it."
+Manager Liu: "It saved us money. Less cash, less stealing, and fewer staff. We also lost a sound. Fifty brass tokens used to hit a metal tray, and people turned to look. That sound brought people over to the machines. The QR code took the sound away."
 
-What this shows: The tray was the advert. The QR code saved money and silenced it.
+What this shows: Scan-to-pay saved money and removed the sound that made people look.
 
-## BACKSTAGE: RULES
+## BACKSTAGE: THE LICENSE
 
-**Main point:** The owner sets the odds, the license takes 18 months, and Steam is the door out.
+**Main point:** A license can take 18 months. Steam does not ask for one.
 
 ### Waiting for a license
-To sell a game in China, the maker needs a license from the government. The license is called an ISBN, and the wait is real.
+To sell a game in China, the maker needs a license from the government. The license is called an ISBN. The wait is long.
  Money left for a team of 512 months
  Waiting for the licenseup to 18 months
- So small teams sell on Steam instead. Steam asks for no Chinese license. Developer Zhang told me more than 75 percent of his players are in China, and the money comes in from outside. His players were already there. He just went to them.
- The license wait can outlast a small team's money. Steam is the door around it.
+ Small teams sell on Steam instead. Steam does not ask for a Chinese license. Developer Zhang told me more than 75 percent of his players are in China. The money comes in from outside China. His players were already on Steam. He put the game there.
+ The license can take longer than a small team can afford to wait. Steam is a way to reach Chinese players without that license.
 
 ### Fifty tokens in a tray
-“Fifty brass tokens hitting a metal tray, and every head on the floor turned. That sound was the best advert we ever had, and QR codes killed it.”
+“Fifty brass tokens used to hit a metal tray, and people turned to look. That sound brought people over to the machines.”
  MANAGER LIU · LOOKS AFTER THE MACHINES
- Scanning to pay saved the arcade money, and it silenced the sound that pulled people across the floor. The best advert was built into the product.
+ Paying by phone saved the arcade money. It also removed the sound that made people look over.
 
-### Interview: Developer Zhang (Makes small games in Shanghai)
+### Interview: Developer Zhang (Makes small games)
 
 **Q: What is the hardest part of selling a game in China?**
 
-Developer Zhang: "The license. Before you sell anything, you need an ISBN from the government, and they check everything. It can take eighteen months. My team is five people with money for twelve. You can run out of road waiting for permission."
+Developer Zhang: "The license. Before you sell anything, you need an ISBN from the government, and they check the whole game. It can take 18 months. My team is 5 people, and we have money for 12 months. We can run out of money while we wait."
 
-What this shows: The license wait can be longer than a small team's money.
+What this shows: The license wait can be longer than a small team can afford.
 
 **Q: So how do you sell your games?**
 
-Developer Zhang: "Steam. It sells worldwide and asks for no Chinese license. More than seventy-five percent of my players are in China, and the money comes in from outside. My players were already on Steam. I didn't find them. I just went where they were."
+Developer Zhang: "On Steam. Steam sells worldwide, and it does not ask for a Chinese license. More than 75 percent of my players are in China. The money comes in from outside China. My players were already on Steam. I put the game where they already buy games."
 
-What this shows: His players were already on Steam. He went to them, no license needed.
+What this shows: His players were already on Steam. He went there, and he did not need the license.
 
 **Q: Where does AI actually help you?**
 
-Developer Zhang: "Drafts and translation, mostly. It saves us maybe forty percent of the time on that work. It can't tell you if a fight feels fair, and it can't make a character someone loves. And the investors now ask only one thing: how does it keep selling every week."
+Developer Zhang: "Mostly drafts and translation. It saves us about 40 percent of the time on that work. It cannot tell us if a fight feels fair. It cannot make a character that people love. Investors now ask one thing: how the game keeps selling every week."
 
-What this shows: AI saves time on drafts. Judgement and characters are still on us.
+What this shows: AI saves time on drafts. Judging a fight, and making characters, is still our job.
 
 ## What I'd take back
 
-**PLAYERS:** Go where the players are. Honor of Kings moved into WeChat, where everyone's friends already were, and became the game you meet people through. Developer Zhang sells to Chinese players through Steam, because that is where they already buy games. Even the arcade's best advert was a sound built into the product. Pull comes built in, not bought.
+**WHERE:** Put the game where people already are. Honor of Kings is on WeChat. People already open WeChat to talk to friends, and a new friend asks your rank. Developer Zhang sells on Steam, because that is where his Chinese players already buy games.
 
-**PRICE:** Name your price, then keep it. The claw machine's odds are a setting the owner picks, one win in 18 tries, and the price on the glass does not flinch. Xiao Mei paid ¥100 for a ¥15 toy because the machine sells the almost-win. Mr. Zhou pays ¥15,000 to 30,000 a month because the game priced power and held the line.
+**PRICE:** You choose the price, and you leave it there. The claw owner sets the odds at 1 win in 18 tries. The price on the glass stays the same. Xiao Mei paid ¥100 for a ¥15 toy. Mr. Zhou pays ¥15,000 to ¥30,000 a month. Paying is one tap, so people do not stop to add it up.
 
-**OWN IT:** Let them own something. Yuki keeps characters she loves and gear she can sell again. Zhang Ming's son keeps every marble and ticket he wins. Chen Wei owns something nobody can buy: his skill, and the machine for as long as he keeps winning. Things that last keep people.
+**KEEP:** Let people keep something of theirs. Yuki keeps characters she likes, and gear she can sell later. Zhang Ming's son keeps every marble and ticket he wins. Chen Wei keeps the machine while he keeps winning, and nobody can buy his skill. People come back for what is still theirs.
 
-**THE DOOR:** A Chinese license can take 18 months, and a small team's money lasts 12. But Chinese players can be reached without one, through Steam Global. More than 75 percent of Developer Zhang's players are in China. If I were shipping a game there tomorrow, that is the door I would walk through.
+**STEAM:** A Chinese license can take 18 months. A team of 5 may only have money for 12 months. Steam Global does not ask for a Chinese license. More than 75 percent of Developer Zhang's players are in China. If I shipped a game there tomorrow, I would put it on Steam.
 
 ## What the people I met actually spend
 

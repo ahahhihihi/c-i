@@ -373,7 +373,7 @@ export class ArcadeScene extends Phaser.Scene {
             const m = this.add.circle(x - 40 + Math.random() * 80, WALL_LINE - 140, 2.8, 0xffffff).setDepth(WALL_LINE + 1);
             this.tweens.add({ targets: m, y: WALL_LINE - 40, x: m.x + (Math.random() * 20 - 10), duration: 700 + Math.random() * 600, delay: i * 30, ease: 'Bounce.out', onComplete: () => m.destroy() });
           }
-          this.time.delayedCall(650, () => showExhibit({ kicker: 'LESSON 3 · WHERE INVESTMENT GOES', title: 'Where is investment going?', accent: 'violet',
+          this.time.delayedCall(650, () => showExhibit({ kicker: 'LESSON 2 · WHERE INVESTMENT GOES', title: 'Where is investment going?', accent: 'violet',
             tabs: [{ id: 'pom', label: 'What sells again', content: PRICE_OF_A_MINUTE }], onClose: () => this.markVisited('marbles') }));
         },
       });

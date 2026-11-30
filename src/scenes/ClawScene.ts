@@ -145,7 +145,7 @@ export class ClawScene extends Phaser.Scene {
     // Draw above the paused hub, whatever order the scene list is in
     this.scene.bringToTop();
     fitToScreen(this);
-    setLocation('LESSON 2 · THE CLAW');
+    setLocation('LESSON 3 · THE CLAW');
     setHint('<kbd>A</kbd><kbd>D</kbd> Move <kbd>Space</kbd> Drop <kbd>T</kbd> Technician view <kbd>Esc</kbd> Leave');
     this.cameras.main.setBackgroundColor(C.night);
     cinematicCamera(this, { bloom: 0.9, vignette: 0.9 });
@@ -716,7 +716,7 @@ export class ClawScene extends Phaser.Scene {
       : '';
     const stat = (v: string, l: string) => `<div class="debrief-stat"><div class="v">${v}</div><div class="l">${l}</div></div>`;
     showModal({
-      kicker: 'LESSON 2 · THE CLAW',
+      kicker: 'LESSON 3 · THE CLAW',
       title: this.won ? 'You won the plush.' : 'The claw kept your money.',
       accent: 'pink',
       className: 'debrief-modal',

@@ -40,14 +40,14 @@ export const WINGS: Wing[] = [
   },
   {
     id: 'time', x0: 1640, x1: 2520, accent: 'violet', color: 0xa47bff,
-    tag: 'LESSON 3', word: 'WHERE INVESTMENT GOES',
+    tag: 'LESSON 2', word: 'WHERE INVESTMENT GOES',
     headline: 'Investors want games that can sell something every week.',
     venue: { name: 'Castle in the Sky', zh: '天空之城', city: 'Nanjing' },
     pair: 'RPGs',
   },
   {
     id: 'speed', x0: 2520, x1: 3400, accent: 'pink', color: 0xff4fd8,
-    tag: 'LESSON 2', word: 'WHAT EARNS THE MOST',
+    tag: 'LESSON 3', word: 'WHAT EARNS THE MOST',
     headline: 'The largest spend I found came from strategy games.',
     venue: { name: 'Fengyun Zaiqi', zh: '风云再起', city: 'Shanghai' },
     pair: 'strategy games',
@@ -85,8 +85,8 @@ export const ENTRANCE = {
   thesis: 'Three questions. Where is investment going? What are people playing, and why? Which games make the most money, and how?',
   teaser: [
     { word: 'LESSON 1', color: 0xffb347, line: 'what people play' },
-    { word: 'LESSON 3', color: 0xa47bff, line: 'where investment goes' },
-    { word: 'LESSON 2', color: 0xff4fd8, line: 'what earns the most' },
+    { word: 'LESSON 2', color: 0xa47bff, line: 'where investment goes' },
+    { word: 'LESSON 3', color: 0xff4fd8, line: 'what earns the most' },
   ],
   how: 'Walk to the right. Press E on anything that glows. Play the games, talk to the people, and pick up your receipt at the end.',
 };
@@ -111,12 +111,12 @@ export const VENUES = {
       ['AVERAGE SPEND', '≈ ¥54', true], ['MACHINES', 'Old cabinets, Sanwa buttons'],
       ['HOW YOU PAY', 'Tokens only'], ['ONE TOKEN LASTS', '20 minutes if you keep winning'],
     ]),
-  time: venueCard('LESSON 3 · WHERE INVESTMENT GOES', 'Castle in the Sky (天空之城)',
+  time: venueCard('LESSON 2 · WHERE INVESTMENT GOES', 'Castle in the Sky (天空之城)',
     'A family arcade in a mall. ¥20 of marbles lasts about 45 minutes. The child keeps the marbles and the tickets, so the next visit starts with something he already values. Average spend is about ¥67. Phone RPGs build a larger business from the same idea: the account keeps years of characters and gear.', [
       ['AVERAGE SPEND', '≈ ¥67', true], ['MACHINES', 'Marble pushers, ride games'],
       ['HOW YOU PAY', 'Tokens and marbles'], ['¥20 OF MARBLES LASTS', '45 minutes'],
     ]),
-  speed: venueCard('LESSON 2 · WHAT EARNS THE MOST', 'Fengyun Zaiqi (风云再起)',
+  speed: venueCard('LESSON 3 · WHAT EARNS THE MOST', 'Fengyun Zaiqi (风云再起)',
     "Claw machines and dance games under a metro station. This place has the highest average spend of the three, about ¥105. The claw is easy to understand. You scan a code. ¥6 is two tries. People walk in from the trains and pay before they count it.", [
       ['AVERAGE SPEND', '≈ ¥105', true], ['MACHINES', 'Claw machines, dance games'],
       ['HOW YOU PAY', 'Scan a WeChat QR code'], ['¥6 GETS YOU', 'Two tries'],

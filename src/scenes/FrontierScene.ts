@@ -24,8 +24,8 @@ export const INTRO: GameIntro = {
   number: '03',
   genre: 'SLG · STRATEGY',
   title: 'Frontier',
-  realWorld: 'Based on strategy games like Rise of Kingdoms. Free players scout and guard. Paying players buy speed and rewards for the group.',
-  pitch: 'Keep your town safe through three raids. Give every worker a job. A paid pack can make you stronger and send a gift to all 200 people in your group.',
+  realWorld: 'China does this: some Chinese free-to-play strategy games let a small competitive cohort buy persistent personal power, status, progress, and alliance value. Many games elsewhere focus more on cosmetics or convenience, or make skill the main route to winning.',
+  pitch: 'Keep your town safe through three raids. A paid pack adds bounded power and alliance value. Free players gather, plan, lead, cooperate, and guard. Money must not settle every result.',
   controls: [['Mouse', 'Give jobs, build and buy'], ['+ / −', 'Move a worker to a job'], ['Esc', 'Pause']],
   goal: 'Keep your town safe through 3 raids. Build walls and towers, and put workers on guard. Make sure everyone has food.',
   accent: 'cyan',
@@ -869,10 +869,10 @@ export class FrontierScene extends Phaser.Scene {
       title: 'The last raid is the biggest one',
       accent: 'cyan',
       body: `
-        <p>The raiders have strength <b>${RAID_STRENGTH[2]}</b>. Your defence is <b>${this.defence()}</b>.</p>
-        <p>An alliance is a team of players. Your alliance leader is selling the <b>Alliance Pack</b>.
-        If you buy it, all 200 players in your alliance get a chest.
-        Friendly troops also come to guard your gate (+${ALLY_DEF} defence).</p>
+        <p><strong>China does this.</strong> Some Chinese free-to-play strategy games let a small competitive cohort buy lasting personal power, status, progress, and alliance value. The raiders have strength <b>${RAID_STRENGTH[2]}</b>. Your defence is <b>${this.defence()}</b>.</p>
+        <p><strong>Many teams elsewhere do this.</strong> Many games elsewhere focus more on cosmetics or convenience, or make skill the primary route to winning.</p>
+        <p><strong>China-specific insight.</strong> Spending can fund a game when it creates lasting personal and group value. One ¥648 purchase can reward 200 alliance members.</p>
+        <p><strong>Adoption.</strong> Bound paid power. Give free players useful progress and group roles. Keep time, planning, leadership, cooperation, and skill meaningful. Add spending controls. Money must not settle every result. Friendly troops also come to guard your gate (+${ALLY_DEF} defence).</p>
       `,
       actions: [
         { label: 'No thanks', kind: 'ghost', key: 'Esc', onClick: () => closeModal() },
@@ -993,22 +993,22 @@ export class FrontierScene extends Phaser.Scene {
       insight = {
         quote: answer('mr-zhou-2').a,
         who: zhou,
-        point: `Free players scout and guard. A paying player gets power and gives a gift to 200 people. Your ¥${spent} is a small part of Mr. Zhou's cheapest month, ¥15,000.`,
+        point: `One ¥648 purchase rewarded 200 alliance members and added lasting group value. Mr. Zhou spends ¥15,000 to ¥30,000 each month. Bound paid power. Give free players useful progress, useful group roles, and spending controls. Money must not settle every result.`,
       };
     } else if (this.purchases >= 3) {
       insight = {
         quote: answer('xiao-mei-2').a,
         who: 'XIAO MEI · PLAYS THE CLAW MACHINES AT FENGYUN ZAIQI',
-        point: `The pattern starts with easy payment. You paid ${this.purchases} times and spent ¥${spent}. Strategy games add a group: the purchase can make the buyer stronger and give something to everyone around them.`,
+        point: `You paid ${this.purchases} times and spent ¥${spent}. Easy payment can grow spending. Some strategy games sell lasting personal and group value to a small competitive cohort. Bound paid power. Keep planning, leadership, cooperation, and skill useful for free players.`,
       };
     } else {
-      const why = 'Mr. Zhou pays ¥15,000 to ¥30,000 a month for speed and power. Free players give him a group to lead, protect, and help.';
+      const why = 'Mr. Zhou spends ¥15,000 to ¥30,000 each month on power and status.';
       insight = {
         quote: answer('mr-zhou-1').a,
         who: zhou,
         point: spent > 0
-          ? `Your ¥${spent} bought ${skipped} seconds. ${why}`
-          : `You played without paying. ${why}`,
+          ? `Your ¥${spent} bought ${skipped} seconds. Mr. Zhou spends ¥15,000 to ¥30,000 each month on power and status. Bound paid power. Give free players useful progress and clear spending controls.`
+          : `You played without paying. Mr. Zhou spends ¥15,000 to ¥30,000 each month on power and status. Time, planning, leadership, cooperation, and skill must remain useful paths to progress.`,
       };
     }
 

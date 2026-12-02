@@ -33,29 +33,29 @@ export const WINGS: Wing[] = [
   },
   {
     id: 'skill', x0: 760, x1: 1640, accent: 'gold', color: 0xffb347,
-    tag: 'LESSON 1', word: 'MAKE PROGRESS SOCIAL',
-    headline: 'Players spread a game when progress is easy to compare and discuss.',
+    tag: 'INSIGHT 1', word: 'TEST WITH ONE CLICK',
+    headline: 'WeChat Mini Games open inside WeChat without a separate download. Test small ideas with real player signals.',
     venue: { name: 'Street Jiliehuo', zh: '街机烈火', city: 'Shanghai' },
-    pair: 'Honor of Kings',
+    pair: 'WeChat Mini Games',
   },
   {
     id: 'time', x0: 1640, x1: 2520, accent: 'violet', color: 0xa47bff,
-    tag: 'LESSON 2', word: 'MAKE PLAYERS CARE FIRST',
-    headline: 'Story creates demand before the character reaches the shop.',
+    tag: 'INSIGHT 3', word: 'VALUE THAT LASTS',
+    headline: 'Persistent ownership means that characters, gear, progress, status, power, and collections stay with a player.',
     venue: { name: 'Castle in the Sky', zh: '天空之城', city: 'Nanjing' },
-    pair: 'RPGs',
+    pair: 'persistent ownership',
   },
   {
     id: 'speed', x0: 2520, x1: 3400, accent: 'pink', color: 0xff4fd8,
-    tag: 'LESSON 3', word: 'GIVE EVERY PLAYER A ROLE',
-    headline: 'One ¥648 purchase gives a gift to 200 people.',
+    tag: 'INSIGHT 3', word: 'POWER AND ALLIANCE VALUE',
+    headline: 'A small competitive cohort can buy lasting value for itself and its alliance. Free roles must still matter.',
     venue: { name: 'Fengyun Zaiqi', zh: '风云再起', city: 'Shanghai' },
-    pair: 'strategy games',
+    pair: 'bounded paid value',
   },
   {
     id: 'backstage', x0: 3400, x1: 3960, accent: 'teal', color: 0x2de2b0,
-    tag: 'BACKSTAGE', word: 'TEST, LEARN, REPEAT',
-    headline: 'WeChat Mini Games let small teams test ideas without an app download.',
+    tag: 'INSIGHT 1', word: 'TEST, LEARN, REPEAT',
+    headline: 'Build small, test with players, keep what works, and repeat.',
   },
   {
     id: 'exit', x0: 3960, x1: HALL_W, accent: 'gold', color: 0xffd078,
@@ -80,13 +80,13 @@ export const NPC_PLACES: Record<string, { wing: WingId; x: number; y: number }> 
 };
 
 export const ENTRANCE = {
-  title: 'THREE LESSONS\nFROM CHINA',
-  kicker: 'LESSONS FOR GAME DEVELOPERS',
-  thesis: 'The Chinese strategy I saw is simple. Give people a game they want to play together and keep returning to. The money follows the players.',
+  title: 'THREE INSIGHTS\nFOR GAME DEVELOPERS',
+  kicker: 'LESSONS FROM CHINA',
+  thesis: 'Insight 1: WeChat Mini Programs as a Testing Ecosystem. Insight 2: Create the Moment, Not Just the Ad. Insight 3: Pay-to-Win Monetization with Persistent Ownership. Test with one click. Make events part of play. Build lasting value with clear limits.',
   teaser: [
-    { word: 'LESSON 1', color: 0xffb347, line: 'make progress social' },
-    { word: 'LESSON 2', color: 0xa47bff, line: 'make players care first' },
-    { word: 'LESSON 3', color: 0xff4fd8, line: 'give every player a role' },
+    { word: 'INSIGHT 1', color: 0xffb347, line: 'test with one click' },
+    { word: 'INSIGHT 2', color: 0xa47bff, line: 'make the event playable' },
+    { word: 'INSIGHT 3', color: 0xff4fd8, line: 'give value clear limits' },
   ],
   how: 'Walk to the right. Press E on anything that glows. Play the games, talk to the people, and pick up your receipt at the end.',
 };
@@ -106,18 +106,18 @@ const venueCard = (kicker: string, title: string, desc: string, stats: [string, 
   </div>`;
 
 export const VENUES = {
-  skill: venueCard('LESSON 1 · MAKE PROGRESS SOCIAL', 'Street Jiliehuo (街机烈火)',
-    'A fighting game arcade. The winner stays on the machine, so everyone can see who is good and who they need to beat. A coin on the glass puts you next in line. Skill is public. That brings players in without ads. Average spend is about ¥54 because a good player can make one token last 20 minutes.', [
+  skill: venueCard('INSIGHT 1 · WECHAT MINI PROGRAMS AS A TESTING ECOSYSTEM', 'Street Jiliehuo (街机烈火)',
+    'China does this: WeChat Mini Games open inside WeChat without a separate download. Many teams elsewhere ask a player to install a game first. The lesson is low-friction player testing, not easier development. Adopt a game-only instant-play platform. Let players open a game one click away before a full download.', [
       ['AVERAGE SPEND', '≈ ¥54', true], ['MACHINES', 'Old cabinets, Sanwa buttons'],
       ['HOW YOU PAY', 'Tokens only'], ['ONE TOKEN LASTS', '20 minutes if you keep winning'],
     ]),
-  time: venueCard('LESSON 2 · MAKE PLAYERS CARE FIRST', 'Castle in the Sky (天空之城)',
-    'A family arcade in a mall. ¥20 of marbles lasts about 45 minutes. The child keeps the marbles and tickets, so the next visit starts with something he already values. Phone RPGs go further. The same account keeps years of characters, story, and gear.', [
+  time: venueCard('INSIGHT 3 · PAY-TO-WIN MONETIZATION WITH PERSISTENT OWNERSHIP', 'Castle in the Sky (天空之城)',
+    'China does this: some Chinese free-to-play strategy games sell lasting power, progress, status, and alliance value to a small competitive cohort. Many games elsewhere focus more on cosmetics or convenience, or make skill the main route to winning. The lesson is that lasting personal and group value can fund a game. Adopt bounded paid value and useful free progress.', [
       ['AVERAGE SPEND', '≈ ¥67', true], ['MACHINES', 'Marble pushers, ride games'],
       ['HOW YOU PAY', 'Tokens and marbles'], ['¥20 OF MARBLES LASTS', '45 minutes'],
     ]),
-  speed: venueCard('LESSON 3 · GIVE EVERY PLAYER A ROLE', 'Fengyun Zaiqi (风云再起)',
-    "Claw machines and dance games under a metro station. Average spend is about ¥105, the highest of the three arcades. Anyone can understand the claw, and each payment takes one scan. An easy start builds the crowd. Strategy games then give that crowd jobs, teams, and reasons to depend on each other.", [
+  speed: venueCard('INSIGHT 3 · PAY-TO-WIN MONETIZATION WITH PERSISTENT OWNERSHIP', 'Fengyun Zaiqi (风云再起)',
+    'Mr. Zhou spends ¥15,000 to ¥30,000 each month. One ¥648 purchase can reward 200 alliance members. Bound paid power. Give free players useful group roles. Keep skill, time, planning, leadership, and cooperation meaningful. Add clear spending controls. Money must not settle every result.', [
       ['AVERAGE SPEND', '≈ ¥105', true], ['MACHINES', 'Claw machines, dance games'],
       ['HOW YOU PAY', 'Scan a WeChat QR code'], ['¥6 GETS YOU', 'Two tries'],
     ]),
@@ -125,36 +125,39 @@ export const VENUES = {
 
 /** Lesson 1: how a game becomes the one friends choose. */
 export const BUY_A_WIN = `
-  <p>Honor of Kings and Street Jiliehuo use the same idea: make progress public.</p>
+  <p><strong>Insight 1: WeChat Mini Programs as a Testing Ecosystem.</strong></p>
+  <p><strong>China does this.</strong> WeChat Mini Games open inside WeChat. A player does not need a separate download.</p>
+  <p><strong>Many teams elsewhere do this.</strong> Many teams ask a player to install a game before play starts.</p>
+  <p><strong>China-specific insight.</strong> Removing the download decision can give a team faster testing with real players. It does not make game development easier.</p>
+  <p><strong>Adoption.</strong> Build a game-only instant-play platform. Let players open a game one click away before a full download. Keep the player's account, progress, friends, and payments. Record opens, shares, returns, and purchases.</p>
+  <p>Build several small game concepts. Mix social progress, attachment, ownership, and group roles in different concepts.</p>
   <table class="compare">
-    <thead><tr><th></th><th>Fighting arcade</th><th>Honor of Kings</th></tr></thead>
+    <thead><tr><th>Player signals</th><th>What to do</th></tr></thead>
     <tbody>
-      <tr><td>What people can see</td><td>The best player stays on the machine.</td><td>Every player has a rank.</td></tr>
-      <tr><td>What people compare</td><td>Who can beat the current winner.</td><td>One number shows how good you are.</td></tr>
-      <tr><td>How it spreads</td><td>Good players attract challengers.</td><td>A new friend asks your rank on WeChat.</td></tr>
+      <tr><td>Players choose a concept through opens, shares, returns, or purchases.</td><td>Expand the selected concept.</td></tr>
+      <tr><td>Players do not choose a concept.</td><td>Keep the concept small.</td></tr>
     </tbody>
   </table>
-  <p>People want a game their group recognises and a clear way to show progress.</p>
-  <p class="exhibit-point">Make progress easy to see, compare, and talk about. Players then give other players a reason to join.</p>`;
+  <p class="exhibit-point">Take the selected concept to Backstage. Build small, test with players, keep what works, and repeat.</p>`;
 
 /** Lesson 2: why players return and where investment goes. */
 export const PRICE_OF_A_MINUTE = `
-  <p>Players buy after they care. Investors therefore ask how the game will give them another reason to return next week.</p>
-  <div class="bars">
-    <div class="bar-row"><span class="bar-label">One character</span><span class="bar" style="--w:100%;--c:var(--violet)"></span><span class="bar-val">6 weeks of story and music</span></div>
-    <div class="bar-row"><span class="bar-label">Monthly pass</span><span class="bar" style="--w:50%;--c:var(--gold)"></span><span class="bar-val">¥30</span></div>
-  </div>
-  <p>Genshin spends 6 weeks on the music and story for one character. By the time that character goes on sale, Yuki already wants it. The character stays in her collection. She also paid ¥8,000 for gear she can sell again.</p>
-  <p>Investment goes into new characters, story, saved collections, and a steady flow of reasons to return.</p>
-  <p class="exhibit-point">Before release, decide what will bring players back next month and what will be worth buying when they return.</p>`;
+  <p><strong>Insight 2: Create the Moment, Not Just the Ad.</strong></p>
+  <p><strong>China does this.</strong> Some Chinese publishers make real-world events part of game life. An event can include challenges, fellow players, costumes or artwork, collections, shared videos, and a return to the game.</p>
+  <p><strong>Many teams elsewhere do this.</strong> Many teams elsewhere use an event as a marketing stop. They rent a booth at a convention owned by another organization. They show a trailer or demo, collect attention, and leave.</p>
+  <p><strong>China-specific insight.</strong> An owned game event can extend a playable game world. It can give a community a reason to gather. It is more than an ad.</p>
+  <p><strong>Adoption.</strong> Own a repeatable event, even a small one. Make it playable. Give players a challenge, quest, tournament, group goal, or creative role. Connect the action to an in-game reward, story element, or social space. Make the activity shareable. Measure play, returns, invitations, and retention after the event.</p>
+  <p class="exhibit-point">Create a moment that players can join, share, and bring back into the game.</p>`;
 
 /** Backstage: how small teams test combinations before scaling them. */
 export const ITERATE_LOOP = `
-  <p>WeChat Mini Games open inside WeChat. There is no app store, download, or installation between the player and the game.</p>
-  <p>The platform already supports friend lists, leaderboards, sharing, saved progress, payments, content updates, and performance data. A small game can move from approval to launch in about 2 weeks.</p>
-  <p>That makes it practical to build many small games. Each one can mix the three lessons differently: public progress, characters people care about, and useful roles inside a group.</p>
-  <p>Watch which games people share, return to, and spend in. Keep improving the combinations players choose. Expand the game only after the players show you what they want.</p>
-  <p class="exhibit-point">Build small, test with real players, keep what works, and repeat.</p>`;
+  <p><strong>Insight 1: WeChat Mini Programs as a Testing Ecosystem.</strong></p>
+  <p><strong>China does this.</strong> WeChat Mini Games open inside WeChat without a separate download.</p>
+  <p><strong>Many teams elsewhere do this.</strong> Many teams ask for a separate download before a player can try a game.</p>
+  <p><strong>China-specific insight.</strong> Low friction can make real-player testing faster. It does not make development easier.</p>
+  <p><strong>Adoption.</strong> Use a game-only instant-play platform. Keep account, progress, friends, payments, opens, shares, returns, and purchases in the platform. Build several small concepts. Mix social progress, attachment, ownership, and group roles in different ways.</p>
+  <p>If players choose a concept, expand it. If they do not choose it, keep it small.</p>
+  <p class="exhibit-point">Build small, test with players, keep what works, and repeat.</p>`;
 
 /** Backstage: a route into the Chinese market for a small team. */
 export const LICENSE_WALL = `
@@ -163,20 +166,20 @@ export const LICENSE_WALL = `
     <div class="tl-row"><span class="tl-label">Money left for a team of 5</span><span class="tl-bar" style="--w:40%;--c:var(--teal)">12 months</span></div>
     <div class="tl-row"><span class="tl-label">Waiting for the license</span><span class="tl-bar" style="--w:60%;--c:var(--red)">up to 18 months</span></div>
   </div>
-  <p>Developer Zhang sells on <strong>Steam</strong>. Steam does not ask for a Chinese license. More than 75 percent of his players are in China. The money comes in from outside China. His players were already on Steam. He put the game where they already buy games.</p>
-  <p class="exhibit-point">Start on Steam and see whether Chinese players want the game. Then decide whether a local release is worth the time and cost.</p>`;
+  <p>Developer Zhang sells on <strong>Steam</strong>. Steam does not ask for a Chinese license. More than 75 percent of his players are in China. The money comes in from outside China. Steam gives his PC game another route to test demand before a local release.</p>
+  <p class="exhibit-point">Use a low-friction route for player testing. Expand only when opens, shares, returns, and purchases support the next step.</p>`;
 
 /** Backstage: the token tray. The quote is exactly what Manager Liu said. */
 export const TOKEN_TRAY = `
   <p>“Fifty brass tokens used to hit a metal tray, and people turned to look. That sound brought people over to the machines.”</p>
   <p class="debrief-who">MANAGER LIU · LOOKS AFTER THE MACHINES</p>
-  <p class="exhibit-point">The sound was free advertising. Paying by phone saved the arcade money and removed it. A payment method changes the room, not only the accounts.</p>`;
+  <p class="exhibit-point">A payment step can change what players do in a room. In Insight 3, show the cost clearly and give players a spending control.</p>`;
 
 /** How each cabinet was built from what people told me. */
 export const DESIGN_NOTES: Record<'battle' | 'realm' | 'frontier', string> = {
-  battle: 'I made this from what Alex told me. Rank is easy to see and compare, so friends bring the game into conversation. The paid skin also makes attacks faster.',
-  realm: 'I made this from what Yuki and Developer Zhang told me. The saved pages give you a reason to return. A returning player can care about the next character, pass, or item.',
-  frontier: 'I made this from what Mr. Zhou told me. Free players scout and guard. One paying player can buy power for himself and a gift for 200 other people.',
+  battle: 'China does this: a Mini Game can open inside WeChat without a separate download. Many teams elsewhere ask for an install first. The lesson is faster player testing. Use opens, shares, returns, and purchases to decide which small concept to expand.',
+  realm: 'China does this: some strategy games sell value that stays with a player. Many games elsewhere focus more on cosmetics or convenience, or make skill the main route to winning. The lesson is lasting personal value. Bound paid value and keep free progress useful.',
+  frontier: 'China does this: a small competitive cohort can buy personal power and alliance value. Many games elsewhere focus more on cosmetics or convenience, or make skill the main route to winning. The lesson is lasting group value. One ¥648 purchase rewards 200 alliance members, so money needs clear limits.',
 };
 
 /* ------------------------------------------------------------------ */
@@ -184,12 +187,28 @@ export const DESIGN_NOTES: Record<'battle' | 'realm' | 'frontier', string> = {
 /* ------------------------------------------------------------------ */
 
 export const CONCLUSION = {
-  title: 'The money follows the players',
+  title: 'Three insights for game developers',
   points: [
-    { word: 'PLAY', color: 'var(--gold)', text: 'Visible progress starts conversation. Honor of Kings has rank, and a new friend asks for it. At Street Jiliehuo, the winner stays on display. People want a game their group knows and progress they can show. Make that progress visible and easy to compare.' },
-    { word: 'INVEST', color: 'var(--violet)', text: "Players buy after they care. Genshin spends 6 weeks on one character's story and music, then keeps that character in the player's collection. Investment goes into characters, story, saved collections, and regular new content. Plan the next reason to return before release." },
-    { word: 'EARN', color: 'var(--pink)', text: 'The group makes spending matter. Fighting arcade spend is about ¥54, claw arcade spend is about ¥105, and Mr. Zhou spends ¥15,000 to ¥30,000 a month on strategy. A ¥648 purchase rewards 200 people. Give every player a useful role and make large purchases help the group.' },
-    { word: 'TEST', color: 'var(--teal)', text: "WeChat Mini Games open without a download and can launch in about 2 weeks. Build many small games that mix these ideas differently. Keep the combinations players share, return to, and pay for. Steam Global can test Chinese PC demand too: more than 75 percent of Developer Zhang's players are in China." },
+    {
+      word: 'TEST',
+      color: 'var(--gold)',
+      text: 'Insight 1: WeChat Mini Programs as a Testing Ecosystem. China does this: Mini Games open inside WeChat without a separate download. Many teams elsewhere ask for a separate download. Use a game-only instant-play platform to test small concepts with opens, shares, returns, and purchases.',
+    },
+    {
+      word: 'GATHER',
+      color: 'var(--teal)',
+      text: 'Insight 2: Create the Moment, Not Just the Ad. Some Chinese publishers make events part of game life. Many teams elsewhere use an event as a marketing stop. Own a repeatable event. Make it playable, shareable, and connected to a reward, story, or social space.',
+    },
+    {
+      word: 'OWN',
+      color: 'var(--violet)',
+      text: 'Insight 3: Pay-to-Win Monetization with Persistent Ownership. Some Chinese free-to-play strategy games sell lasting personal power, progress, status, and alliance value. Many games elsewhere focus more on cosmetics or convenience, or make skill the main route to winning.',
+    },
+    {
+      word: 'LIMIT',
+      color: 'var(--pink)',
+      text: 'Bound paid value. Give free players useful progress and group roles. Keep skill, time, planning, leadership, and cooperation meaningful. Add spending controls. Money must not settle every competitive result. One ¥648 purchase can reward 200 alliance members. Mr. Zhou spends ¥15,000 to ¥30,000 each month.',
+    },
   ],
 };
 
@@ -199,5 +218,5 @@ export const REAL_SPEND = [
   { who: 'Zhang Ming, one family visit', rmb: '¥67' },
   { who: 'Xiao Mei, trying to win one ¥15 toy', rmb: '¥100' },
   { who: 'Yuki, one item in a game (she calls it saving)', rmb: '¥8,000' },
-  { who: 'Mr. Zhou, one month of a strategy game', rmb: '¥15,000 to 30,000' },
+  { who: 'Mr. Zhou, each month of a strategy game', rmb: '¥15,000 to ¥30,000' },
 ];

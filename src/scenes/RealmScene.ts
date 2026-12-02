@@ -23,8 +23,8 @@ export const INTRO: GameIntro = {
   number: '02',
   genre: 'RPG',
   title: 'Lost Realm',
-  realWorld: 'Based on Genshin Impact and Fantasy Westward Journey. Players buy after the story gives them a reason to care.',
-  pitch: 'Find three pieces of a heart and read the story. Your pages and best time stay saved. Each return adds to something you already care about.',
+  realWorld: 'China does this: some free-to-play strategy games sell value that stays with a player. Many games elsewhere focus more on cosmetics or convenience, or make skill the main route to winning. The lesson is lasting personal value.',
+  pitch: 'Find three pieces of a heart and read the story. Your pages and best time stay saved. This shows useful free progress that lasts without a purchase.',
   controls: [['WASD', 'Move'], ['SPACE / Click', 'Attack'], ['SHIFT', 'Roll out of the way'], ['E', 'Talk or pick up'], ['ESC', 'Pause']],
   accent: 'violet',
   goal: 'Beat the spirits and collect the three heart pieces. Then break Yue\'s shield and set Yue free. The game saves your story pages and your best time.',
@@ -1132,7 +1132,7 @@ export class RealmScene extends Phaser.Scene {
     return {
       quote: answer('yuki-1').a,
       who: `${yuki.name} · ${yuki.role}`,
-      point: 'The company spends 6 weeks on one character before Yuki can buy it. She already knows the music and story when the shop opens, and the character then stays in her collection.',
+      point: 'China does this: persistent ownership can make characters, gear, story, progress, and collections last. Many games elsewhere focus more on cosmetics or convenience, or make skill the main route to winning. The lesson is lasting personal value. Bound paid value and keep free progress useful.',
     };
   }
 

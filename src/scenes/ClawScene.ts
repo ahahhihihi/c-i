@@ -145,7 +145,7 @@ export class ClawScene extends Phaser.Scene {
     // Draw above the paused hub, whatever order the scene list is in
     this.scene.bringToTop();
     fitToScreen(this);
-    setLocation('LESSON 3 · THE CLAW');
+    setLocation('INSIGHT 3 · SPENDING AND POWER');
     setHint('<kbd>A</kbd><kbd>D</kbd> Move <kbd>Space</kbd> Drop <kbd>T</kbd> Technician view <kbd>Esc</kbd> Leave');
     this.cameras.main.setBackgroundColor(C.night);
     cinematicCamera(this, { bloom: 0.9, vignette: 0.9 });
@@ -716,7 +716,7 @@ export class ClawScene extends Phaser.Scene {
       : '';
     const stat = (v: string, l: string) => `<div class="debrief-stat"><div class="v">${v}</div><div class="l">${l}</div></div>`;
     showModal({
-      kicker: 'LESSON 3 · THE CLAW',
+      kicker: 'INSIGHT 3 · BOUNDED SPENDING AND POWER',
       title: this.won ? 'You won the plush.' : 'The claw kept your money.',
       accent: 'pink',
       className: 'debrief-modal',
@@ -732,7 +732,7 @@ export class ClawScene extends Phaser.Scene {
               ${stat(String(this.nearMisses), 'ALMOST WON')}
             </div>
             <p class="debrief-felt" style="font-size:16px">${felt}${miss}</p>
-            <p class="debrief-point">Anyone can understand the claw, and each new try takes one scan. That easy start builds the crowd. Strategy games go further by giving the crowd useful roles and letting one purchase help the whole group.</p>
+            <p class="debrief-point">Easy payment can grow repeated spending. Some free-to-play strategy games sell lasting personal power, status, progress, and group value. Bound paid value. Add spending controls. Keep free play rewarding through time, planning, leadership, cooperation, and skill. Money must not settle every result.</p>
           </div>
           <div class="debrief-col">
             <h4>In the field</h4>

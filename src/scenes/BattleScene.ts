@@ -27,8 +27,8 @@ export const INTRO: GameIntro = {
   number: '01',
   genre: 'MOBA',
   title: 'Battle Arena',
-  realWorld: 'Based on Honor of Kings. Rank gives friends one simple number to compare.',
-  pitch: 'Break the red tower and earn a star that stays on your rank. The result is visible after the match, and the shop will offer a paid skin that also makes you faster.',
+  realWorld: 'China does this: WeChat Mini Games can open inside WeChat without a separate download. Many teams elsewhere ask for an install first. The lesson is low-friction player testing.',
+  pitch: 'Break the red tower and earn a saved rank star. Treat this as one small test concept. Expand it only when opens, shares, returns, and purchases show that players choose it.',
   controls: [['WASD', 'Move'], ['Space', 'Attack (hold it down)'], ['J', 'Slam (hits everyone near you)'], ['Esc', 'Pause']],
   goal: 'Break the red tower before the other team breaks yours.',
   accent: 'gold',
@@ -1109,8 +1109,8 @@ export class BattleScene extends Phaser.Scene {
           ${img(after, 'NEON HAUNTER', '#ff4fd8')}
           <div style="flex:1">
             <p>A skin is a new look for your hero. This one has gold armour and pink hair, and you leave a neon trail.</p>
-            <p><strong>For looks only. RMB ${SKIN_PRICE}.</strong></p>
-            <p style="font-size:14px;color:var(--muted)">You can't buy skins with gold from the match. You pay with real money.</p>
+            <p><strong>It also cuts the time between attacks from 520 ms to 430 ms. RMB ${SKIN_PRICE}.</strong></p>
+            <p style="font-size:14px;color:var(--muted)">This is paid competitive power. Insight 3 asks a team to state the effect clearly, bound its value, and keep a useful free path through time and skill.</p>
           </div>
         </div>`,
       actions: [
@@ -1134,7 +1134,7 @@ export class BattleScene extends Phaser.Scene {
       burst(this, p.x, p.y - 20, C.gold, 16, 120);
       floatText(this, p.x, p.y - 84, 'NEW SKIN', HEX.pink, 16);
     });
-    this.coach('skin', 'Your new skin is on. It looks great! The shop says it only changes how you look.');
+    this.coach('skin', 'Your new skin is on. Its paid effect is clear. Free players still need a useful path through time and skill.');
   }
 
   /* ------------------------------------------------------------------ */
@@ -1276,12 +1276,12 @@ export class BattleScene extends Phaser.Scene {
       ? {
         quote: answer('alex-1').a,
         who: 'ALEX · HONOR OF KINGS PLAYER',
-        point: `Your win became a star on a rank that friends can compare. Alex says a new friend asks that rank. The match gives people something to discuss after it ends.`,
+        point: `China does this: a Mini Game can open inside WeChat without a separate download. Many teams elsewhere ask for an install first. The lesson is faster player testing. Use opens, shares, returns, and purchases to decide whether to expand this small concept.`,
       }
       : {
         quote: answer('alex-3').a,
         who: 'ALEX · HONOR OF KINGS PLAYER',
-        point: `<b>The pattern is the same after a loss.</b> The missing star is visible, easy to understand, and one match away. Alex keeps playing until 2 AM to get that number back.`,
+        point: `A lost star can give a player a reason to return. The paid skin adds attack speed. Bound paid power so money does not settle every result. Keep time and skill useful for free players.`,
       };
 
     showDebrief({

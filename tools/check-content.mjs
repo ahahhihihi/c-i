@@ -45,7 +45,7 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
 
 // Feature: lessons-from-china, Property 1: figure whitelist conformance
 {
-  const OK = new Set(['1','2','5','6','9','10','12','15','18','20','21','30','40','45','50','54','60','67','75','100','105','200','648','8000','15000','30000','100000']);
+  const OK = new Set(['1','2','3','5','6','9','10','12','15','18','20','21','30','40','45','50','54','60','67','75','100','105','200','648','8000','15000','30000','100000']);
   let bad = [];
   for (const src of [dlgSrc, musSrc]) {
     for (const lit of stringLiterals(src)) {
@@ -75,41 +75,59 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
   bad.length ? fail('P2 ids', bad.join(' | ')) : pass('P2 ids');
 }
 
-// Feature: lessons-from-china, Property 3: takeaway presence
+// Feature: insights-one-and-three, Property 3: takeaway presence and required dialogue copy
 {
-  const oldTakeaways = [...oldDlg.matchAll(/takeaway: (["'])((?:[^"\\]|\\.)*)\1/g)].map(m => m[2]);
   let bad = [];
   for (const n of NPCS) for (const q of n.questions) {
     if (!q.takeaway || !q.takeaway.trim()) bad.push(`${q.id} empty`);
-    else if (oldTakeaways.includes(q.takeaway)) bad.push(`${q.id} unchanged`);
   }
+  const zhang = NPCS.find(n => n.id === 'dev-zhang')?.questions.find(q => q.id === 'dev-zhang-3');
+  if (zhang?.q !== 'How does a small team decide which game to grow?') bad.push('dev-zhang-3 question');
+  if (zhang?.a !== 'We build several small WeChat Mini Games. They open inside WeChat without a separate download. Many teams elsewhere ask for an install first. We keep account, progress, friends, and payments in one game-only platform. We watch opens, shares, returns, and purchases. If players choose one idea, we expand it. If they do not, we keep it small.') bad.push('dev-zhang-3 answer');
+  if (zhang?.takeaway !== 'Use one-click player testing. Build small, test with players, keep what works, and repeat.') bad.push('dev-zhang-3 takeaway');
   bad.length ? fail('P3 takeaways', bad.join(' | ')) : pass('P3 takeaways');
 }
 
-// Feature: lessons-from-china, Property 4: rewrite completeness
+// Feature: insights-one-and-three, Property 4: required Insight 1 testing model
 {
-  const oldAnswers = [...oldDlg.matchAll(/a: (["'])((?:[^"\\]|\\.)*)\1/g)].map(m => m[2].replace(/\\'/g, "'"));
-  let bad = [];
-  for (const n of NPCS) for (const q of n.questions) if (oldAnswers.includes(q.a)) bad.push(q.id);
-  bad.length ? fail('P4 rewrite', bad.join(' | ')) : pass('P4 rewrite');
+  const text = [M.WINGS.find(w => w.id === 'skill')?.headline, M.WINGS.find(w => w.id === 'backstage')?.headline,
+    M.VENUES.skill, M.BUY_A_WIN, M.ITERATE_LOOP, M.DESIGN_NOTES.battle].join(' ');
+  const required = ['inside WeChat', 'without a separate download', 'many teams elsewhere', 'separate download',
+    'low-friction player testing', 'not easier development', 'game-only instant-play platform', 'one click away',
+    'account', 'progress', 'friends', 'payments', 'opens', 'shares', 'returns', 'purchases', 'Build several small',
+    'Expand the selected concept', 'Keep the concept small', 'Build small, test with players, keep what works, and repeat.'];
+  const bad = required.filter(s => !text.toLowerCase().includes(s.toLowerCase()));
+  bad.length ? fail('P4 testing model', bad.join(' | ')) : pass('P4 testing model');
 }
 
-// Feature: lessons-from-china, Property 5: no lesson labels inside answers
+// Feature: insights-one-and-three, Property 5: only approved insight and lesson labels
 {
-  const LABELS = ['MAKE PROGRESS SOCIAL', 'MAKE PLAYERS CARE FIRST', 'GIVE EVERY PLAYER A ROLE', 'USE STEAM FIRST', 'LESSON 1', 'LESSON 2', 'LESSON 3'];
+  const LABELS = ['MAKE PROGRESS SOCIAL', 'MAKE PLAYERS CARE FIRST', 'GIVE EVERY PLAYER A ROLE', 'USE STEAM FIRST',
+    'LESSON 1', 'LESSON 2', 'LESSON 3'];
   let bad = [];
-  for (const n of NPCS) for (const q of n.questions) {
-    const t = (q.q + ' ' + q.a + ' ' + (q.takeaway ?? '')).toUpperCase();
-    for (const l of LABELS) if (t.includes(l)) bad.push(`${q.id}: ${l}`);
+  const files = ['src/data/dialogues.ts', 'src/data/museum.ts', 'index.html',
+    ...walk('src/scenes').filter(f => f.endsWith('.ts')), ...walk('src/ui').filter(f => f.endsWith('.ts'))];
+  for (const f of files) {
+    const visibleSrc = read(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+    for (const lit of stringLiterals(visibleSrc)) {
+      const t = lit.toUpperCase();
+      for (const l of LABELS) if (t.includes(l)) bad.push(`${f}: ${l}`);
+      for (const m of t.matchAll(/INSIGHT\s+(\d+)/g)) if (!['1', '2', '3'].includes(m[1])) bad.push(`${f}: INSIGHT ${m[1]}`);
+    }
   }
-  bad.length ? fail('P5 labels', bad.join(' | ')) : pass('P5 labels');
+  [...new Set(bad)].length ? fail('P5 labels', [...new Set(bad)].join(' | ')) : pass('P5 labels');
 }
 
-// Feature: lessons-from-china, Property 6: no banned patterns in visible strings
+// Feature: insights-one-and-three, Property 6: no banned patterns in visible strings
 {
   const DASH = ['—', '–'];
   const WORDS = ['delve', 'leverage', 'landscape', 'robust', 'pivotal', 'foster', 'tapestry', 'game-changer', 'deep dive',
-    'let that sink', "here's the thing", "it's not", 'it’s not', "it isn't", 'it isn’t', 'semi-structured', 'interview count', 'western', 'the west', 'todo', 'fixme', 'lorem', 'placeholder', 'xxx'];
+    'let that sink', "here's the thing", "it's not", 'it’s not', "it isn't", 'it isn’t', 'semi-structured', 'interview count',
+    'western', 'the west', 'china vs', 'china versus', 'chinese vs', 'chinese versus', 'west vs', 'west versus',
+    'compared with china', 'compared to china', 'country comparison', 'country-versus-country',
+    'china invented', 'only in china', 'every team elsewhere', 'all teams elsewhere', 'every game outside china', 'skill-only',
+    'people i met', 'places i went', 'told me', 'research', 'fieldwork', 'methodology', 'findings', 'evidence', 'report',
+    'todo', 'fixme', 'lorem', 'placeholder', 'xxx'];
   let bad = [];
   const files = ['src/data/dialogues.ts', 'src/data/museum.ts', 'index.html',
     ...walk('src/scenes').filter(f => f.endsWith('.ts')), ...walk('src/ui').filter(f => f.endsWith('.ts'))];
@@ -124,21 +142,46 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
   [...new Set(bad)].length ? fail('P6 banned', [...new Set(bad)].slice(0, 8).join(' | ')) : pass('P6 banned');
 }
 
-// Feature: lessons-from-china, Property 7: lesson labeling and conclusion shape
+// Feature: insights-one-and-three, Property 7: required insight copy and fixed shapes
 {
   let bad = [];
+  const insight1Title = 'Insight 1: WeChat Mini Programs as a Testing Ecosystem';
+  const insight2Title = 'Insight 2: Create the Moment, Not Just the Ad';
+  const insight3Title = 'Insight 3: Pay-to-Win Monetization with Persistent Ownership';
   const w = Object.fromEntries(M.WINGS.map(x => [x.id, x]));
-  if (w.skill.tag !== 'LESSON 1' || w.skill.word !== 'MAKE PROGRESS SOCIAL') bad.push('skill');
-  if (w.time.tag !== 'LESSON 2' || w.time.word !== 'MAKE PLAYERS CARE FIRST') bad.push('time');
-  if (w.speed.tag !== 'LESSON 3' || w.speed.word !== 'GIVE EVERY PLAYER A ROLE') bad.push('speed');
-  const pts = M.CONCLUSION.points;
-  if (pts.length !== 4) bad.push(`conclusion ${pts.length}`);
-  const words = pts.map(p => p.word).join(',');
-  if (words !== 'PLAY,INVEST,EARN,TEST') bad.push(`words ${words}`);
-  if (!pts[3].text.includes('Steam Global')) bad.push('door text');
+  if (w.skill.tag !== 'INSIGHT 1') bad.push('skill mapping');
+  if (w.time.tag !== 'INSIGHT 3') bad.push('time mapping');
+  if (w.speed.tag !== 'INSIGHT 3') bad.push('speed mapping');
+  if (w.backstage.tag !== 'INSIGHT 1') bad.push('backstage mapping');
+  if (!M.ENTRANCE.thesis.includes(insight1Title) || !M.ENTRANCE.thesis.includes(insight2Title) || !M.ENTRANCE.thesis.includes(insight3Title)) bad.push('entrance titles');
+
+  const conclusionText = M.CONCLUSION.points.map(p => p.text).join(' ');
+  if (!conclusionText.includes(insight1Title) || !conclusionText.includes(insight2Title) || !conclusionText.includes(insight3Title)) bad.push('conclusion titles');
+  if (M.CONCLUSION.points.length !== 4) bad.push(`conclusion ${M.CONCLUSION.points.length}`);
+  if (M.ENTRANCE.teaser.length !== 3) bad.push(`teaser ${M.ENTRANCE.teaser.length}`);
+
+  const ownership = [w.time.headline, M.VENUES.time, M.DESIGN_NOTES.realm].join(' ');
+  if (!ownership.includes('Persistent ownership means that characters, gear, progress, status, power, and collections stay with a player.')) bad.push('ownership definition');
+  if (!ownership.includes('characters') || !ownership.includes('gear') || !ownership.includes('progress') || !ownership.includes('collections')) bad.push('saved ownership value');
+
+  const insight2 = M.PRICE_OF_A_MINUTE;
+  for (const phrase of ['some Chinese publishers', 'challenges', 'fellow players', 'costumes or artwork', 'collections', 'shared videos',
+    'return to the game', 'many teams elsewhere', 'booth', 'trailer or demo', 'collect attention', 'leave',
+    'extend a playable game world', 'more than an ad', 'repeatable event',
+    'challenge, quest, tournament, group goal, or creative role', 'in-game reward, story element, or social space',
+    'shareable', 'play, returns, invitations, and retention'])
+    if (!insight2.toLowerCase().includes(phrase.toLowerCase())) bad.push(`insight 2 ${phrase}`);
+
+  const insight3 = [ownership, w.speed.pair, M.VENUES.speed, M.DESIGN_NOTES.frontier, conclusionText,
+    read('src/scenes/FrontierScene.ts')].join(' ');
+  for (const phrase of ['some Chinese free-to-play strategy games', 'small competitive cohort',
+    'lasting personal power, status, progress, and alliance value', 'many games elsewhere', 'cosmetics or convenience', 'skill',
+    '¥648', '200 alliance members', '¥15,000 to ¥30,000 each month', 'bounded', 'useful free progress', 'useful group roles',
+    'time, planning, leadership, cooperation, and skill', 'spending controls', 'Money must not settle every result'])
+    if (!insight3.toLowerCase().includes(phrase.toLowerCase())) bad.push(`insight 3 ${phrase}`);
+
   if (!M.LICENSE_WALL.includes('12 months') || !M.LICENSE_WALL.includes('18 months') || !M.LICENSE_WALL.includes('Steam')) bad.push('license wall');
-  if (M.ENTRANCE.teaser.length !== 3) bad.push('teaser');
-  bad.length ? fail('P7 lessons', bad.join(' | ')) : pass('P7 lessons');
+  bad.length ? fail('P7 insights', bad.join(' | ')) : pass('P7 insights');
 }
 
 // Feature: lessons-from-china, Property 8: quote traceability

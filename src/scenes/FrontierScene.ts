@@ -24,8 +24,8 @@ export const INTRO: GameIntro = {
   number: '03',
   genre: 'SLG · STRATEGY',
   title: 'Frontier',
-  realWorld: 'China does this: some Chinese free-to-play strategy games let a small competitive cohort buy persistent personal power, status, progress, and alliance value. Many games elsewhere focus more on cosmetics or convenience, or make skill the main route to winning.',
-  pitch: 'Keep your town safe through three raids. A paid pack adds bounded power and alliance value. Free players gather, plan, lead, cooperate, and guard. Money must not settle every result.',
+  realWorld: 'Mr. Zhou\'s strategy game is the concrete version. He spends ¥15,000 to ¥30,000 each month on a faster army and more land. One ¥648 purchase can reward 200 alliance members with a gift chest, while the people who do not pay still scout and guard. An alliance is the player\'s team. In some Chinese strategy games, a small number of players who are willing to spend a lot can buy power, rank, faster progress, and a bigger role that stay on the account. Chen Wei\'s fighting cabinet is the contrast: the next person has to beat him, and money cannot take the machine. Many games in other places, such as Fortnite or League of Legends, sell clothes, decorations, or small conveniences, and leave winning mostly to how well the player plays.',
+  pitch: 'Keep your town safe through three raids. A paid pack adds power and sends a gift to the group, the way Mr. Zhou\'s ¥648 pack does. Players who do not pay can still gather, plan, lead, work together, and guard. Show the cost, let people limit their spending, and do not let money decide every fight.',
   controls: [['Mouse', 'Give jobs, build and buy'], ['+ / −', 'Move a worker to a job'], ['Esc', 'Pause']],
   goal: 'Keep your town safe through 3 raids. Build walls and towers, and put workers on guard. Make sure everyone has food.',
   accent: 'cyan',
@@ -869,10 +869,9 @@ export class FrontierScene extends Phaser.Scene {
       title: 'The last raid is the biggest one',
       accent: 'cyan',
       body: `
-        <p><strong>China does this.</strong> Some Chinese free-to-play strategy games let a small competitive cohort buy lasting personal power, status, progress, and alliance value. The raiders have strength <b>${RAID_STRENGTH[2]}</b>. Your defence is <b>${this.defence()}</b>.</p>
-        <p><strong>Many teams elsewhere do this.</strong> Many games elsewhere focus more on cosmetics or convenience, or make skill the primary route to winning.</p>
-        <p><strong>China-specific insight.</strong> Spending can fund a game when it creates lasting personal and group value. One ¥648 purchase can reward 200 alliance members.</p>
-        <p><strong>Adoption.</strong> Bound paid power. Give free players useful progress and group roles. Keep time, planning, leadership, cooperation, and skill meaningful. Add spending controls. Money must not settle every result. Friendly troops also come to guard your gate (+${ALLY_DEF} defence).</p>
+        <p>The last raid is the large one. The raiders have strength <b>${RAID_STRENGTH[2]}</b>. Your defence is <b>${this.defence()}</b>.</p>
+        <p>In some Chinese strategy games, a small number of players who are willing to spend a lot can buy power that stays on the account, and can also send a reward to their team. One ¥648 purchase can reward 200 alliance members. An alliance is that team. Mr. Zhou spends ¥15,000 to ¥30,000 each month on this kind of game. Many games in other places sell clothes, decorations, or small conveniences, and leave winning mostly to how well the player plays.</p>
+        <p>This pack is a small version of that idea. Friendly troops come to guard your gate (+${ALLY_DEF} defence). If a game sells this kind of help, it should show the cost and let people limit their spending. Time, planning, leadership, working together, and skill should still matter. Money should not decide every fight.</p>
       `,
       actions: [
         { label: 'No thanks', kind: 'ghost', key: 'Esc', onClick: () => closeModal() },
@@ -993,22 +992,21 @@ export class FrontierScene extends Phaser.Scene {
       insight = {
         quote: answer('mr-zhou-2').a,
         who: zhou,
-        point: `One ¥648 purchase rewarded 200 alliance members and added lasting group value. Mr. Zhou spends ¥15,000 to ¥30,000 each month. Bound paid power. Give free players useful progress, useful group roles, and spending controls. Money must not settle every result.`,
+        point: `The pack sent help to the group, in the same way that one ¥648 purchase can reward 200 alliance members. An alliance is the player's team. Mr. Zhou spends ¥15,000 to ¥30,000 each month on power, rank, and that larger role. Players who do not pay still need useful work, and the game should show the cost and let people limit their spending. Money should not decide every fight.`,
       };
     } else if (this.purchases >= 3) {
       insight = {
         quote: answer('xiao-mei-2').a,
         who: 'XIAO MEI · PLAYS THE CLAW MACHINES AT FENGYUN ZAIQI',
-        point: `You paid ${this.purchases} times and spent ¥${spent}. Easy payment can grow spending. Some strategy games sell lasting personal and group value to a small competitive cohort. Bound paid power. Keep planning, leadership, cooperation, and skill useful for free players.`,
+        point: `You paid ${this.purchases} times and spent ¥${spent}. When the next payment is only a tap away, spending can grow before you notice it. In some Chinese strategy games, a small number of players who are willing to spend a lot buy power and a team role that stay on the account. Planning, leadership, working together, and skill should still matter for everyone else.`,
       };
     } else {
-      const why = 'Mr. Zhou spends ¥15,000 to ¥30,000 each month on power and status.';
       insight = {
         quote: answer('mr-zhou-1').a,
         who: zhou,
         point: spent > 0
-          ? `Your ¥${spent} bought ${skipped} seconds. Mr. Zhou spends ¥15,000 to ¥30,000 each month on power and status. Bound paid power. Give free players useful progress and clear spending controls.`
-          : `You played without paying. Mr. Zhou spends ¥15,000 to ¥30,000 each month on power and status. Time, planning, leadership, cooperation, and skill must remain useful paths to progress.`,
+          ? `Your ¥${spent} bought ${skipped} seconds. Mr. Zhou spends ¥15,000 to ¥30,000 each month because the money buys power, rank, and a larger place in his team, and those things stay. Show the cost, and let people limit their spending.`
+          : `You played without paying. Mr. Zhou spends ¥15,000 to ¥30,000 each month on power and status that stay on the account. Time, planning, leadership, working together, and skill still need to be a real way forward.`,
       };
     }
 

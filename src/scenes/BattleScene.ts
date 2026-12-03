@@ -27,8 +27,8 @@ export const INTRO: GameIntro = {
   number: '01',
   genre: 'MOBA',
   title: 'Battle Arena',
-  realWorld: 'China does this: WeChat Mini Games can open inside WeChat without a separate download. Many teams elsewhere ask for an install first. The lesson is low-friction player testing.',
-  pitch: 'Break the red tower and earn a saved rank star. Treat this as one small test concept. Expand it only when opens, shares, returns, and purchases show that players choose it.',
+  realWorld: 'Honor of Kings is a team battle game that a huge number of people play on their phones in China. It sits inside WeChat, the app people already use for messages, paying, and daily tasks, so friends can compare rank without going looking for a new app. Alex did not search for it. A new friend asked his rank the same day. Jump Jump, a tiny hopping game, shows the even smaller version: a friend sends it in a chat, and you play one round before any download.',
+  pitch: 'Break the red tower and earn a rank star that stays saved. Think of this match as a small test, like trying Jump Jump for one round. In China, players could open a version inside WeChat without downloading a separate app. A lot of teams in other places still send people to the App Store or Google Play for a download and install first. Build this idea out only if opens, shares, returns, and purchases show that players keep choosing it.',
   controls: [['WASD', 'Move'], ['Space', 'Attack (hold it down)'], ['J', 'Slam (hits everyone near you)'], ['Esc', 'Pause']],
   goal: 'Break the red tower before the other team breaks yours.',
   accent: 'gold',
@@ -1110,7 +1110,7 @@ export class BattleScene extends Phaser.Scene {
           <div style="flex:1">
             <p>A skin is a new look for your hero. This one has gold armour and pink hair, and you leave a neon trail.</p>
             <p><strong>It also cuts the time between attacks from 520 ms to 430 ms. RMB ${SKIN_PRICE}.</strong></p>
-            <p style="font-size:14px;color:var(--muted)">This is paid competitive power. Insight 3 asks a team to state the effect clearly, bound its value, and keep a useful free path through time and skill.</p>
+            <p style="font-size:14px;color:var(--muted)">The shop calls this a new look, but the money also makes you stronger. Say that plainly. Keep the advantage from growing without a limit, and leave players who do not pay a real way to improve through time and skill.</p>
           </div>
         </div>`,
       actions: [
@@ -1134,7 +1134,7 @@ export class BattleScene extends Phaser.Scene {
       burst(this, p.x, p.y - 20, C.gold, 16, 120);
       floatText(this, p.x, p.y - 84, 'NEW SKIN', HEX.pink, 16);
     });
-    this.coach('skin', 'Your new skin is on. Its paid effect is clear. Free players still need a useful path through time and skill.');
+    this.coach('skin', 'The skin is on. The change is attack speed, not only a new look. Players who skip it still need a real way to improve through time and skill.');
   }
 
   /* ------------------------------------------------------------------ */
@@ -1276,12 +1276,12 @@ export class BattleScene extends Phaser.Scene {
       ? {
         quote: answer('alex-1').a,
         who: 'ALEX · HONOR OF KINGS PLAYER',
-        point: `China does this: a Mini Game can open inside WeChat without a separate download. Many teams elsewhere ask for an install first. The lesson is faster player testing. Use opens, shares, returns, and purchases to decide whether to expand this small concept.`,
+        point: `In China, a team could let players open a small version of this inside WeChat. That app is already where they message friends, pay, and open small tools, so the game does not need a separate download. A lot of teams in other places still ask for a download and install first. Watch opens, shares, returns, and purchases, and build this idea out only if players keep choosing it.`,
       }
       : {
         quote: answer('alex-3').a,
         who: 'ALEX · HONOR OF KINGS PLAYER',
-        point: `A lost star can give a player a reason to return. The paid skin adds attack speed. Bound paid power so money does not settle every result. Keep time and skill useful for free players.`,
+        point: `A lost star gives him a reason to play one more match. The paid skin also adds attack speed. Say what the money changes, keep that advantage within a limit, and leave time and skill useful for players who do not pay. Money should not decide every fight.`,
       };
 
     showDebrief({

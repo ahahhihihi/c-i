@@ -45,7 +45,7 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
 
 // Feature: lessons-from-china, Property 1: figure whitelist conformance
 {
-  const OK = new Set(['1','2','3','5','6','9','10','12','15','18','20','21','30','40','45','50','54','60','67','75','100','105','200','648','8000','15000','30000','100000']);
+  const OK = new Set(['1','2','3','4','5','6','8','9','10','12','15','18','20','21','30','40','45','50','54','60','67','75','100','105','200','648','8000','15000','30000','100000']);
   let bad = [];
   for (const src of [dlgSrc, musSrc]) {
     for (const lit of stringLiterals(src)) {
@@ -83,8 +83,8 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
   }
   const zhang = NPCS.find(n => n.id === 'dev-zhang')?.questions.find(q => q.id === 'dev-zhang-3');
   if (zhang?.q !== 'How does a small team decide which game to grow?') bad.push('dev-zhang-3 question');
-  if (zhang?.a !== 'We build several small WeChat Mini Games. They open inside WeChat without a separate download. Many teams elsewhere ask for an install first. We keep account, progress, friends, and payments in one game-only platform. We watch opens, shares, returns, and purchases. If players choose one idea, we expand it. If they do not, we keep it small.') bad.push('dev-zhang-3 answer');
-  if (zhang?.takeaway !== 'Use one-click player testing. Build small, test with players, keep what works, and repeat.') bad.push('dev-zhang-3 takeaway');
+  if (zhang?.a !== 'We make a few small games inside WeChat. People in China already live in that app. They message friends, pay for dinner by scanning a code, and open little tools for food or train tickets without installing them. Our games open the same way, so a player can try one without downloading a separate app. A lot of teams in other places still need that download and install before anyone can play. We keep the account, the progress, the friends, and the payments in the same place, and we watch who opens a game, who shares it, who comes back, and who pays. If people keep choosing one idea, we build that idea out. If they do not, we leave it small.') bad.push('dev-zhang-3 answer');
+  if (zhang?.takeaway !== 'A small team learns faster when players can try a game before they download it.') bad.push('dev-zhang-3 takeaway');
   bad.length ? fail('P3 takeaways', bad.join(' | ')) : pass('P3 takeaways');
 }
 
@@ -92,10 +92,10 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
 {
   const text = [M.WINGS.find(w => w.id === 'skill')?.headline, M.WINGS.find(w => w.id === 'backstage')?.headline,
     M.VENUES.skill, M.BUY_A_WIN, M.ITERATE_LOOP, M.DESIGN_NOTES.battle].join(' ');
-  const required = ['inside WeChat', 'without a separate download', 'many teams elsewhere', 'separate download',
-    'low-friction player testing', 'not easier development', 'game-only instant-play platform', 'one click away',
-    'account', 'progress', 'friends', 'payments', 'opens', 'shares', 'returns', 'purchases', 'Build several small',
-    'Expand the selected concept', 'Keep the concept small', 'Build small, test with players, keep what works, and repeat.'];
+  const required = ['Moments', 'WeChat Pay', 'Mini Programs', 'message friends', 'ordering food', 'train ticket',
+    'without downloading a separate app', 'A lot of teams in other places', 'download and install',
+    'does not make the game easier to build', 'account, the progress, the friends, and the payments',
+    'opens, shares, returns, and purchases', 'Build that idea out', 'Leave it small'];
   const bad = required.filter(s => !text.toLowerCase().includes(s.toLowerCase()));
   bad.length ? fail('P4 testing model', bad.join(' | ')) : pass('P4 testing model');
 }
@@ -145,15 +145,17 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
 // Feature: insights-one-and-three, Property 7: required insight copy and fixed shapes
 {
   let bad = [];
-  const insight1Title = 'Insight 1: WeChat Mini Programs as a Testing Ecosystem';
-  const insight2Title = 'Insight 2: Create the Moment, Not Just the Ad';
-  const insight3Title = 'Insight 3: Pay-to-Win Monetization with Persistent Ownership';
+  const insight1Title = 'Trying a game before a download';
+  const insight2Title = 'A gathering that belongs to the game';
+  const insight3Title = 'Spending that lasts, with limits';
   const w = Object.fromEntries(M.WINGS.map(x => [x.id, x]));
   if (w.skill.tag !== 'INSIGHT 1') bad.push('skill mapping');
   if (w.time.tag !== 'INSIGHT 3') bad.push('time mapping');
   if (w.speed.tag !== 'INSIGHT 3') bad.push('speed mapping');
   if (w.backstage.tag !== 'INSIGHT 1') bad.push('backstage mapping');
-  if (!M.ENTRANCE.thesis.includes(insight1Title) || !M.ENTRANCE.thesis.includes(insight2Title) || !M.ENTRANCE.thesis.includes(insight3Title)) bad.push('entrance titles');
+  const entrance = `${M.ENTRANCE.thesis} ${M.ENTRANCE.teaser.map(t => t.line).join(' ')}`;
+  for (const phrase of ['try a game', 'meet around it', 'pay for things that stay', 'try before a download', 'meet around the game', 'spending with limits'])
+    if (!entrance.toLowerCase().includes(phrase)) bad.push(`entrance ${phrase}`);
 
   const conclusionText = M.CONCLUSION.points.map(p => p.text).join(' ');
   if (!conclusionText.includes(insight1Title) || !conclusionText.includes(insight2Title) || !conclusionText.includes(insight3Title)) bad.push('conclusion titles');
@@ -161,23 +163,22 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
   if (M.ENTRANCE.teaser.length !== 3) bad.push(`teaser ${M.ENTRANCE.teaser.length}`);
 
   const ownership = [w.time.headline, M.VENUES.time, M.DESIGN_NOTES.realm].join(' ');
-  if (!ownership.includes('Persistent ownership means that characters, gear, progress, status, power, and collections stay with a player.')) bad.push('ownership definition');
+  if (!ownership.includes('characters, gear, progress, status, power, and collections stay on the account')) bad.push('ownership definition');
   if (!ownership.includes('characters') || !ownership.includes('gear') || !ownership.includes('progress') || !ownership.includes('collections')) bad.push('saved ownership value');
 
   const insight2 = M.PRICE_OF_A_MINUTE;
-  for (const phrase of ['some Chinese publishers', 'challenges', 'fellow players', 'costumes or artwork', 'collections', 'shared videos',
-    'return to the game', 'many teams elsewhere', 'booth', 'trailer or demo', 'collect attention', 'leave',
-    'extend a playable game world', 'more than an ad', 'repeatable event',
-    'challenge, quest, tournament, group goal, or creative role', 'in-game reward, story element, or social space',
-    'shareable', 'play, returns, invitations, and retention'])
+  for (const phrase of ['in person', 'part of the game', 'rent a booth', 'trailer and a demo', 'Genshin',
+    'meet other players', 'share what they did', 'local tournament', 'costumes and fan art', 'who brought a friend'])
     if (!insight2.toLowerCase().includes(phrase.toLowerCase())) bad.push(`insight 2 ${phrase}`);
 
-  const insight3 = [ownership, w.speed.pair, M.VENUES.speed, M.DESIGN_NOTES.frontier, conclusionText,
+  const insight3 = [ownership, w.speed.headline, M.VENUES.speed, M.DESIGN_NOTES.frontier, conclusionText,
     read('src/scenes/FrontierScene.ts')].join(' ');
-  for (const phrase of ['some Chinese free-to-play strategy games', 'small competitive cohort',
-    'lasting personal power, status, progress, and alliance value', 'many games elsewhere', 'cosmetics or convenience', 'skill',
-    '¥648', '200 alliance members', '¥15,000 to ¥30,000 each month', 'bounded', 'useful free progress', 'useful group roles',
-    'time, planning, leadership, cooperation, and skill', 'spending controls', 'Money must not settle every result'])
+  for (const phrase of ['small number of players who are willing to spend a lot',
+    'characters, gear, progress, status, power, and collections stay on the account',
+    'clothes, decorations, or small conveniences', 'how well the player plays',
+    '¥648', '200 alliance members', '¥15,000 to ¥30,000 each month', 'An alliance is',
+    'show the cost', 'limit their spending', 'time, planning, leadership, working together, and skill',
+    'Money should not decide every fight'])
     if (!insight3.toLowerCase().includes(phrase.toLowerCase())) bad.push(`insight 3 ${phrase}`);
 
   if (!M.LICENSE_WALL.includes('12 months') || !M.LICENSE_WALL.includes('18 months') || !M.LICENSE_WALL.includes('Steam')) bad.push('license wall');

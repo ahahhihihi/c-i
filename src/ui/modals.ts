@@ -295,7 +295,7 @@ export function showDebrief(d: Debrief): void {
           <p class="debrief-felt">${d.felt}</p>
         </div>
         <div class="debrief-col">
-          <h4>Player voice</h4>
+          <h4>What they said</h4>
           <p class="debrief-quote">“${d.insight.quote}”</p>
           <p class="debrief-who">${d.insight.who}</p>
           <p class="debrief-point">${d.insight.point}</p>

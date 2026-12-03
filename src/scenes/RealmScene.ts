@@ -23,8 +23,8 @@ export const INTRO: GameIntro = {
   number: '02',
   genre: 'RPG',
   title: 'Lost Realm',
-  realWorld: 'China does this: some free-to-play strategy games sell value that stays with a player. Many games elsewhere focus more on cosmetics or convenience, or make skill the main route to winning. The lesson is lasting personal value.',
-  pitch: 'Find three pieces of a heart and read the story. Your pages and best time stay saved. This shows useful free progress that lasts without a purchase.',
+  realWorld: 'Yuki pays for a Genshin Impact character that stays in her party for years, even when it is weak in a fight. She also bought Fantasy Westward Journey gear for ¥8,000 and can sell it later. In some Chinese games, characters, gear, progress, status, power, and collections stay on the account. A small number of players who are willing to spend a lot will pay for that. In Fortnite or League of Legends, money mostly buys a new look. Many games in other places sell clothes, decorations, or small conveniences, and leave winning mostly to how well the player plays.',
+  pitch: 'Find three pieces of a heart and read the story. Your pages and best time stay saved. That is progress you keep even if you never pay.',
   controls: [['WASD', 'Move'], ['SPACE / Click', 'Attack'], ['SHIFT', 'Roll out of the way'], ['E', 'Talk or pick up'], ['ESC', 'Pause']],
   accent: 'violet',
   goal: 'Beat the spirits and collect the three heart pieces. Then break Yue\'s shield and set Yue free. The game saves your story pages and your best time.',
@@ -1132,7 +1132,7 @@ export class RealmScene extends Phaser.Scene {
     return {
       quote: answer('yuki-1').a,
       who: `${yuki.name} · ${yuki.role}`,
-      point: 'China does this: persistent ownership can make characters, gear, story, progress, and collections last. Many games elsewhere focus more on cosmetics or convenience, or make skill the main route to winning. The lesson is lasting personal value. Bound paid value and keep free progress useful.',
+      point: 'The pages stay saved, which is why this kind of game can hold a player for years. In some Chinese games, characters, gear, progress, status, power, and collections stay on the account, and a small number of players who are willing to spend a lot will pay for that. Many games in other places sell clothes, decorations, or small conveniences instead. Players who do not pay still need a useful way forward.',
     };
   }
 

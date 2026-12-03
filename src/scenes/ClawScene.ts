@@ -145,7 +145,7 @@ export class ClawScene extends Phaser.Scene {
     // Draw above the paused hub, whatever order the scene list is in
     this.scene.bringToTop();
     fitToScreen(this);
-    setLocation('INSIGHT 3 · SPENDING AND POWER');
+    setLocation('INSIGHT 3 · WHEN PAYING GETS EASY');
     setHint('<kbd>A</kbd><kbd>D</kbd> Move <kbd>Space</kbd> Drop <kbd>T</kbd> Technician view <kbd>Esc</kbd> Leave');
     this.cameras.main.setBackgroundColor(C.night);
     cinematicCamera(this, { bloom: 0.9, vignette: 0.9 });
@@ -716,7 +716,7 @@ export class ClawScene extends Phaser.Scene {
       : '';
     const stat = (v: string, l: string) => `<div class="debrief-stat"><div class="v">${v}</div><div class="l">${l}</div></div>`;
     showModal({
-      kicker: 'INSIGHT 3 · BOUNDED SPENDING AND POWER',
+      kicker: 'INSIGHT 3 · WHEN PAYING GETS EASY',
       title: this.won ? 'You won the plush.' : 'The claw kept your money.',
       accent: 'pink',
       className: 'debrief-modal',
@@ -732,10 +732,10 @@ export class ClawScene extends Phaser.Scene {
               ${stat(String(this.nearMisses), 'ALMOST WON')}
             </div>
             <p class="debrief-felt" style="font-size:16px">${felt}${miss}</p>
-            <p class="debrief-point">Easy payment can grow repeated spending. Some free-to-play strategy games sell lasting personal power, status, progress, and group value. Bound paid value. Add spending controls. Keep free play rewarding through time, planning, leadership, cooperation, and skill. Money must not settle every result.</p>
+            <p class="debrief-point">Scanning a code with WeChat Pay, the wallet inside the app people in China use for messages and daily tasks, makes the next try easy. The same ease shows up when a small number of players who are willing to spend a lot buy power, rank, faster progress, and a bigger team role that stay on the account. The game should show the cost and let people limit their spending. Time, planning, leadership, working together, and skill should still matter. Money should not decide every fight.</p>
           </div>
           <div class="debrief-col">
-            <h4>In the field</h4>
+            <h4>What players said</h4>
             <p class="debrief-quote" style="font-size:14px;line-height:1.45">“${answer('xiao-mei-1').a}”</p>
             <p class="debrief-quote" style="font-size:14px;line-height:1.45;margin-top:6px">“${answer('xiao-mei-2').a}”</p>
             <p class="debrief-who">XIAO MEI · PLAYS THE CLAW MACHINES</p>

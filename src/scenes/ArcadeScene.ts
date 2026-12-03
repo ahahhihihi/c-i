@@ -80,6 +80,7 @@ export class ArcadeScene extends Phaser.Scene {
   private currentWing: Wing | null = null;
   private walkPhase = 0;
   private unsubWallet: (() => void) | null = null;
+  private guideKey: ((e: KeyboardEvent) => void) | null = null;
 
   constructor() { super('Arcade'); }
 
@@ -125,6 +126,9 @@ export class ArcadeScene extends Phaser.Scene {
       this.cameras.main.fadeIn(900, 7, 6, 15);
     }
     this.refreshTicks();
+    if (!this.from && !this.registry.get('welcomed')) {
+      window.setTimeout(() => { if (this.scene.isActive() && !isModalOpen()) this.showWelcome(); }, 700);
+    }
 
     this.events.on(Phaser.Scenes.Events.RESUME, this.onResume, this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.onShutdown, this);
@@ -626,6 +630,79 @@ export class ArcadeScene extends Phaser.Scene {
     });
   }
 
+  /** Opens one insight panel straight from the welcome screen. */
+  private openInsight(n: 1 | 2 | 3): void {
+    const back = () => this.showWelcome();
+    if (n === 1) {
+      showExhibit({ kicker: 'INSIGHT 1 · TRYING A GAME BEFORE A DOWNLOAD', title: 'Try the game before a download', accent: 'gold',
+        tabs: [{ id: 'baw', label: 'Try it first', content: BUY_A_WIN }],
+        onClose: () => { this.markVisited('buy-a-win'); back(); } });
+    } else if (n === 2) {
+      showExhibit({ kicker: 'INSIGHT 2 · A GATHERING THAT BELONGS TO THE GAME', title: 'When the gathering is part of the game', accent: 'violet',
+        tabs: [{ id: 'pom', label: 'The gathering', content: PRICE_OF_A_MINUTE }],
+        onClose: () => { this.markVisited('marbles'); back(); } });
+    } else {
+      showExhibit({ kicker: 'INSIGHT 3 · SPENDING THAT LASTS, WITH LIMITS', title: 'Paying for an edge that lasts', accent: 'pink',
+        tabs: [{ id: 'ven-speed', label: 'Spending that lasts', content: VENUES.speed }],
+        onClose: () => { this.markVisited('venue-speed'); back(); } });
+    }
+  }
+
+  /** First screen: shortcuts to the three insights, and how to get around. */
+  private showWelcome(): void {
+    this.target = null;
+    this.player?.setVelocity(0, 0);
+    const cards: [1 | 2 | 3, string, string, string][] = [
+      [1, 'var(--gold)', 'Trying a game before a download', 'How WeChat lets studios in China put a rough game in front of real players without anyone downloading it.'],
+      [2, 'var(--violet)', 'A gathering that belongs to the game', 'Why some Chinese studios run fan events as part of the game itself, and not as adverts.'],
+      [3, 'var(--pink)', 'Spending that lasts, with limits', 'Why a small group of competitive players pays for upgrades that last, and where that needs limits.'],
+    ];
+    showModal({
+      kicker: 'LESSONS FROM CHINA · WELCOME',
+      title: 'Three things Chinese game studios do differently',
+      accent: 'gold',
+      className: 'welcome-modal',
+      body: `
+        <p class="welcome-lead">This is a walk-through arcade. You can read the three insights straight away from here, or walk the hall to play the games and talk to the people behind them.</p>
+        <div class="welcome-point"><span class="finger">👇</span> Click us</div>
+        <div class="welcome-insights">
+          ${cards.map(([n, c, title, line]) => `
+            <button class="insight-card" type="button" data-n="${n}" style="--c:${c}">
+              <span class="ic-num">INSIGHT ${n}</span>
+              <span class="ic-title">${title}</span>
+              <span class="ic-line">${line}</span>
+              <span class="ic-key">Press ${n}</span>
+            </button>`).join('')}
+        </div>
+        <h4>Getting around</h4>
+        <div class="welcome-help">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Walk, or click the floor</span>
+          <span><kbd>E</kbd></span><span>Use anything that glows</span>
+          <span>Hall bar</span><span>Jump to any part of the hall</span>
+          <span><kbd>H</kbd></span><span>Open this screen again</span>
+          <span><kbd>Esc</kbd></span><span>Close a panel</span>
+          <span><kbd>F</kbd></span><span>Full screen</span>
+        </div>
+        <p class="welcome-foot">The machines, signs, and people in the hall all glow when you can use them. The coloured bar at the bottom left is the hall bar. Play the three machines, meet the ${NPCS.length} people, and pick up your receipt at the exit.</p>`,
+      actions: [{ label: 'Start walking', key: 'Enter', onClick: closeModal }],
+      onClose: () => this.registry.set('welcomed', true),
+      onMount: (el) => {
+        const open = (n: 1 | 2 | 3) => { audio.sfx('click'); this.openInsight(n); };
+        el.querySelectorAll<HTMLButtonElement>('.insight-card').forEach(b =>
+          b.addEventListener('click', () => open(Number(b.dataset.n) as 1 | 2 | 3)));
+        const keys = (e: KeyboardEvent) => {
+          if (!el.isConnected) { window.removeEventListener('keydown', keys, true); return; }
+          if (e.key === '1' || e.key === '2' || e.key === '3') {
+            e.preventDefault(); e.stopPropagation();
+            window.removeEventListener('keydown', keys, true);
+            open(Number(e.key) as 1 | 2 | 3);
+          }
+        };
+        window.addEventListener('keydown', keys, true);
+      },
+    });
+  }
+
   private teleport(x: number): void {
     this.cameras.main.fadeOut(400, 7, 6, 15);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
@@ -777,8 +854,19 @@ export class ArcadeScene extends Phaser.Scene {
           <span>${w.tag}</span></button>`).join('')}
         <div class="mm-dot"></div>
       </div>
-      <div class="mm-stats"></div>`;
+      <div class="mm-stats"></div>
+      <button class="guide-btn" type="button">★ Insights and help <kbd>H</kbd></button>`;
     document.getElementById('app')!.appendChild(hud);
+    hud.querySelector('.guide-btn')?.addEventListener('click', () => {
+      if (isModalOpen()) return;
+      this.showWelcome();
+    });
+    if (this.guideKey) window.removeEventListener('keydown', this.guideKey);
+    this.guideKey = (e: KeyboardEvent) => {
+      if ((e.key === 'h' || e.key === 'H') && !e.ctrlKey && !e.metaKey && !e.altKey
+        && this.scene.isActive() && !isModalOpen()) this.showWelcome();
+    };
+    window.addEventListener('keydown', this.guideKey);
     hud.querySelectorAll<HTMLButtonElement>('.mm-seg').forEach(b => b.addEventListener('click', () => {
       if (isModalOpen()) return;
       audio.sfx('click');
@@ -824,6 +912,8 @@ export class ArcadeScene extends Phaser.Scene {
     this.hud = null;
     this.unsubWallet?.();
     this.unsubWallet = null;
+    if (this.guideKey) window.removeEventListener('keydown', this.guideKey);
+    this.guideKey = null;
     this.input.setDefaultCursor('default');
     setHint('');
     setLocation('');
@@ -943,7 +1033,7 @@ export class ArcadeScene extends Phaser.Scene {
     }
     if (busy) setHint('');
     else if (best) setHint(`<kbd>E</kbd> <b style="color:${toHex(best.color)}">${best.verb} ${best.name}</b>`);
-    else if (wing.id === 'entrance') setHint('<kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd> to walk, or click where you want to go');
+    else if (wing.id === 'entrance') setHint('<kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd> to walk · <kbd>H</kbd> for the insights and help');
     else setHint('<kbd>WASD</kbd> to walk · <kbd>E</kbd> to use anything that glows');
 
     this.placeCamera();

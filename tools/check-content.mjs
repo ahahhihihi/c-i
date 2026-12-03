@@ -208,7 +208,7 @@ const stripHtml = (s) => s.replace(/style="[^"]*"/g, ' ').replace(/<[^>]+>/g, ' 
   const xr = M.WINGS.map(x => `${x.x0}-${x.x1}`).join(',');
   if (xr !== '0-760,760-1640,1640-2520,2520-3400,3400-3960,3960-4400') bad.push(`ranges ${xr}`);
   for (const k of ['skill', 'time', 'speed']) if (!M.VENUES[k]) bad.push(`venues ${k}`);
-  const stationIds = (src) => [...src.matchAll(/id: [`']([a-z][a-z0-9-]*)[`']/g)].map(m => m[1]).filter(i => !['battle', 'realm', 'frontier', 'map', 'test'].includes(i) && !i.startsWith('v-')).sort().join(',');
+  const stationIds = (src) => [...src.matchAll(/id: [`']([a-z][a-z0-9-]*)[`']/g)].map(m => m[1]).filter(i => !['battle', 'realm', 'frontier', 'map', 'test', 'baw', 'pom', 'tt', 'lic'].includes(i) && !i.startsWith('v-') && !i.startsWith('ven-')).filter((i, n, a) => a.indexOf(i) === n).sort().join(',');
   if (stationIds(oldArcade) !== stationIds(arcade)) bad.push('station ids changed');
   const noComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '').replace(/\s+/g, ' ').trim();
   const oldWallet = execSync('git show HEAD:src/wallet.ts', { encoding: 'utf8' });

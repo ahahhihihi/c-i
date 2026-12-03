@@ -413,3 +413,58 @@ body { font-family: var(--font-ui); color: var(--fg); -webkit-font-smoothing: an
 .conclusion-modal .modal-body { font-size: 15px; }
 .c-row p { font-size: 15.5px; line-height: 1.5; }
 .c-word { font-size: 21px; }
+
+/* ---------- Welcome guide ---------- */
+.welcome-modal { max-width: 900px; padding: 22px 28px; }
+.welcome-modal h3 { font-size: 24px; margin-bottom: 8px; }
+.welcome-modal .modal-body h4 { margin: 12px 0 6px; }
+.welcome-modal .modal-actions { margin-top: 12px; }
+.welcome-lead { font-size: 16px; color: var(--fg); margin-bottom: 4px !important; }
+.welcome-point {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin: 0 0 6px; font: 400 18px var(--font-display); color: var(--gold);
+  text-shadow: 0 0 16px #ffd07888;
+}
+.welcome-point .finger { display: inline-block; font-size: 28px; animation: point 0.9s ease-in-out infinite; }
+@keyframes point { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+.welcome-insights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 6px; }
+.insight-card {
+  display: flex; flex-direction: column; gap: 6px; text-align: left;
+  padding: 14px; border-radius: 12px; cursor: pointer;
+  font-family: var(--font-ui); color: var(--fg);
+  background: color-mix(in srgb, var(--c) 10%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--c) 60%, transparent);
+  box-shadow: 0 0 22px -10px var(--c);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  animation: cardGlow 2.4s ease-in-out infinite;
+}
+.insight-card:nth-child(2) { animation-delay: 0.4s; }
+.insight-card:nth-child(3) { animation-delay: 0.8s; }
+.insight-card:hover, .insight-card:focus-visible {
+  outline: none; transform: translateY(-3px);
+  background: color-mix(in srgb, var(--c) 20%, var(--panel));
+  box-shadow: 0 0 30px -4px var(--c);
+}
+@keyframes cardGlow { 0%, 100% { box-shadow: 0 0 22px -10px var(--c); } 50% { box-shadow: 0 0 30px -4px var(--c); } }
+.ic-num { font: 500 12px var(--font-mono); letter-spacing: 0.16em; color: var(--c); }
+.ic-title { font: 700 18px/1.25 var(--font-ui); }
+.ic-line { font-size: 14px; line-height: 1.45; color: var(--soft); }
+.ic-key { margin-top: auto; padding-top: 6px; font: 500 11px var(--font-mono); letter-spacing: 0.1em; color: var(--muted); }
+.welcome-help { display: grid; grid-template-columns: repeat(3, max-content 1fr); gap: 8px 12px; align-items: center; font-size: 14px; }
+.welcome-help > span:nth-child(odd) { color: var(--fg); font-size: 13px; white-space: nowrap; }
+.welcome-help kbd, .guide-btn kbd {
+  display: inline-block; min-width: 1.7em; padding: 2px 6px; margin-right: 3px; text-align: center;
+  font: 600 12px var(--font-mono); color: var(--ink); background: var(--gold); border-radius: 4px;
+}
+.welcome-foot { margin: 10px 0 0 !important; font-size: 14px; color: var(--muted); }
+.guide-btn {
+  align-self: flex-start; margin-bottom: 6px; padding: 7px 12px;
+  font: 500 13px var(--font-mono); color: var(--gold); cursor: pointer;
+  background: #0d0b1acc; border: 1px solid #ffd07866; border-radius: 8px;
+  backdrop-filter: blur(6px);
+}
+.guide-btn:hover { background: #ffd07822; border-color: var(--gold); }
+@media (max-width: 760px) {
+  .welcome-insights { grid-template-columns: 1fr; }
+  .welcome-help { grid-template-columns: max-content 1fr; }
+}
